@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+  <title>图解金融</title>
+  <rect width="36" height="36" rx="10" fill="#106554"/>
+  <path d="M7 24v-6h5v6zm8 0V13h5v11zm8 0V8h5v16z" fill="#fafff9"/>
+  <path d="M7 28h21" stroke="#91edc6" stroke-width="2"/>
+</svg>

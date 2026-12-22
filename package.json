@@ -1,0 +1,29 @@
+{
+  "name": "finance-visualized",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace @finance-visualized/web",
+    "build": "npm run check:content && npm run build --workspace @finance-visualized/web",
+    "start": "npm run start --workspace @finance-visualized/web",
+    "check:content": "node scripts/check-content.ts",
+    "lint": "biome check .",
+    "typecheck": "tsc --noEmit -p apps/web && tsc --noEmit",
+    "test": "node --test packages/knowledge/*.test.ts",
+    "check": "npm run check:content && npm test && npm run typecheck && npm run lint",
+    "format": "biome check --write ."
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
+    "@types/node": "^24.0.0",
+    "typescript": "~5.9.3"
+  }
+}

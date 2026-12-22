@@ -1,0 +1,16 @@
+{
+  "start": "bond-cash-flows",
+  "topics": {
+    "bonds": ["金融市场", "债券"]
+  },
+  "sources": {
+    "mof-2024-174": {
+      "title": "财政部 · 2024 年记账式附息（十六期）国债第一次续发行通知",
+      "url": "https://m.mof.gov.cn/tzgg/202408/t20240828_3942648.htm"
+    },
+    "sec-coupon-payment": {
+      "title": "Investor.gov · Coupon Payment",
+      "url": "https://www.investor.gov/introduction-investing/investing-basics/glossary/coupon-payment"
+    }
+  }
+}
