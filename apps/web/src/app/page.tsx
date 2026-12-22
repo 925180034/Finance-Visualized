@@ -4,7 +4,7 @@ import { getLibrary } from "../library";
 import { Experiment } from "./experiment";
 
 export default function Home() {
-  const { lessons, start } = getLibrary();
+  const { course: lessons, start } = getLibrary();
   return (
     <main id="main">
       <div className="spread">

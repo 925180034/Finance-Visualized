@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="300" viewBox="0 0 880 300" role="img" aria-labelledby="title desc">
+  <title id="title">年复利 3% 下的两年本息</title>
+  <desc id="desc">初始 10,000 元，一年末 10,300 元，两年末 10,609 元。第二年利息比第一年多 9 元。</desc>
+  <defs>
+    {{@cash}}
+    {{@arrow}}
+  </defs>
+  <rect width="880" height="300" fill="{{mist}}"/>
+  <g font-family="system-ui, sans-serif" text-anchor="middle" fill="{{deep}}">
+    <use href="#note" x="140" y="119"/>
+    <use href="#note" x="440" y="119"/>
+    <use href="#coin" x="440" y="74"/>
+    <use href="#note" x="740" y="119"/>
+    <use href="#interest" x="740" y="61"/>
+    <use href="#arrow" x="286" y="107"/>
+    <use href="#arrow" x="590" y="107"/>
+    <g font-size="22" fill="{{gold}}" font-weight="600">
+      <text x="286" y="83">+300 元</text><text x="590" y="83">+309 元</text>
+    </g>
+    <g font-size="21" fill="{{muted}}">
+      <text x="140" y="186">期初</text><text x="440" y="186">第 1 年末</text><text x="740" y="186">第 2 年末</text>
+    </g>
+    <g font-weight="700" font-size="29">
+      <text x="140" y="226">10,000 元</text><text x="440" y="226">10,300 元</text><text x="740" y="226">10,609 元</text>
+    </g>
+    <text x="440" y="275" font-size="20" fill="{{gold}}">每年按 3% 计息，第一年赚到的 300 元又产生了 9 元利息</text>
+  </g>
+</svg>

@@ -1,0 +1,12 @@
+<g id="certificate" stroke="{{primary}}" stroke-width="2">
+  <rect x="-59" y="-37" width="124" height="87" rx="6" fill="{{edge}}"/>
+  <rect x="-64" y="-43" width="124" height="87" rx="6" fill="{{white}}"/>
+  <path d="M-48-35H44Q44-26 52-26V27Q44 27 44 36H-48Q-48 27-56 27V-26Q-48-26-48-35Z" fill="{{ice}}" stroke-width="1.2"/>
+  <path d="M-35-21H30M-35 19H0M-35 25H-14" stroke-width="2.8" stroke-linecap="round"/>
+  <g transform="translate(36 27)" stroke="{{ochre}}" stroke-width="1.4">
+    <path d="m-11 6-5 23 9-5 5 7L3 8l4 22 5-7 9 4-8-24Z" fill="{{amber}}"/>
+    <circle r="16" fill="{{honey}}"/>
+    <circle r="11" fill="{{honey}}"/>
+    <path fill="{{ochre}}" stroke="none" d="m0-8 2.3 5 5.7.9-4 4 .8 5.7L0 5l-5 2.6L-4 2l-4-4 5.7-.9Z"/>
+  </g>
+</g>

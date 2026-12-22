@@ -14,7 +14,7 @@ sources:
     locator: 票息的计算
   - id: mof-2024-174
     locator: 一、债券要素（一）（三）（四）
-related: [bond-cash-flows]
+related: [yield-to-maturity]
 ---
 
 ## 利息按什么金额计算？

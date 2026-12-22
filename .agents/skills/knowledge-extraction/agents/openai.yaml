@@ -1,0 +1,4 @@
+interface:
+  display_name: "金融资料提取"
+  short_description: "将金融原始资料拆成可追溯的知识点，区分事实、假设和待核项"
+  default_prompt: "请用 $knowledge-extraction 从所给资料提取条款、知识点候选和出处，列出待核项。"

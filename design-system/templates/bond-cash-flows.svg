@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="300" viewBox="0 0 880 300" role="img" aria-labelledby="title desc">
+  <title id="title">三年期固定利率附息国债的持有期收款</title>
+  <desc id="desc">持有面值一万元，年票息一百六十二元。前两年每年收息，最后一年收息并收回本金。</desc>
+  <style>
+    @media (max-width: 560px) {
+      .label { font-size: 24px; }
+      .amount { font-size: 29px; }
+    }
+  </style>
+  <defs>
+    {{@dots}}
+    {{@cash}}
+    {{@certificate}}
+  </defs>
+
+  <rect width="880" height="300" fill="{{mist}}"/>
+  <rect width="880" height="300" fill="url(#dots)"/>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle" fill="{{ink}}">
+    <!-- 票面条件 -->
+    <g transform="translate(115 92) rotate(-8)">
+      <use href="#certificate"/>
+      <text y="7" x="-3" stroke="none" font-size="24" font-weight="750" fill="{{primary}}">1.62%</text>
+    </g>
+    <!-- 每期票息相等，到期另付本金 -->
+    <use href="#interest" x="322" y="112"/>
+    <use href="#interest" x="530" y="112"/>
+    <use href="#note" x="730" y="110"/>
+    <use href="#note" x="730" y="96"/>
+    <use href="#note" x="730" y="82"/>
+    <use href="#interest" x="787" y="115"/>
+
+    <path d="M60 182H825" stroke="{{line}}" stroke-width="2.3"/>
+    <path d="m817 175 12 7-12 7" fill="none" stroke="{{blue}}" stroke-width="2.5" stroke-linejoin="round"/>
+    <g fill="{{mist}}" stroke="{{primary}}" stroke-width="3.5">
+      <circle cx="115" cy="182" r="7"/>
+      <circle cx="322" cy="182" r="7"/>
+      <circle cx="530" cy="182" r="7"/>
+      <circle cx="746" cy="182" r="7" fill="{{primary}}"/>
+    </g>
+    <g class="label" font-size="17" fill="{{muted}}">
+      <text x="115" y="222">起息日 · 面值</text>
+      <text x="322" y="222">第 1 年 · 付息</text>
+      <text x="530" y="222">第 2 年 · 付息</text>
+      <text x="746" y="222">第 3 年 · 还本付息</text>
+    </g>
+    <g class="amount" font-size="24" font-weight="700">
+      <text x="115" y="256">10,000 元</text>
+      <text x="322" y="256" fill="{{primary}}">+162 元</text>
+      <text x="530" y="256" fill="{{primary}}">+162 元</text>
+      <text x="746" y="256" fill="{{primary}}">+10,162 元</text>
+    </g>
+  </g>
+</svg>

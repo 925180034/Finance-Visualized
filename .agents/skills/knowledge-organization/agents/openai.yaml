@@ -1,0 +1,4 @@
+interface:
+  display_name: "金融知识组织"
+  short_description: "整理知识点的领域、专题、前置关系和跨专题链接，检查学习路径"
+  default_prompt: "请用 $knowledge-organization 整理知识点分类和依赖，检查全景图与受影响的文章。"

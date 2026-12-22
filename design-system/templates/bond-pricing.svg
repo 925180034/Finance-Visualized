@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="300" viewBox="0 0 880 300" role="img" aria-labelledby="title desc">
+  <title id="title">三笔现金流如何合成一个价格</title>
+  <desc id="desc">假设按年折现 3%，三年末的现金流现值依次约为 157.28 元、152.70 元、9299.67 元，合计约 9609.65 元。</desc>
+  <rect width="880" height="300" fill="{{mist}}"/>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="128" y="46" font-size="22" font-weight="500" fill="{{primary}}" text-anchor="middle">收款时点</text>
+    <text x="332" y="46" font-size="22" font-weight="500" fill="{{primary}}" text-anchor="middle">收款金额</text>
+    <text x="542" y="46" font-size="22" font-weight="500" fill="{{primary}}" text-anchor="middle">折现后的金额</text>
+    <text x="128" y="103" font-size="22" font-weight="500" fill="{{muted}}" text-anchor="middle">第 1 年末</text>
+    <text x="380" y="103" font-size="25" font-weight="600" fill="{{gold}}" text-anchor="end">162</text>
+    <path d="M402 95h47l-9-7m9 7-9 7" fill="none" stroke="{{line}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="603" y="103" font-size="25" font-weight="700" fill="{{primary}}" text-anchor="end">157.28</text>
+    <text x="128" y="171" font-size="22" font-weight="500" fill="{{muted}}" text-anchor="middle">第 2 年末</text>
+    <text x="380" y="171" font-size="25" font-weight="600" fill="{{gold}}" text-anchor="end">162</text>
+    <path d="M402 163h47l-9-7m9 7-9 7" fill="none" stroke="{{line}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="603" y="171" font-size="25" font-weight="700" fill="{{primary}}" text-anchor="end">152.70</text>
+    <text x="128" y="239" font-size="22" font-weight="500" fill="{{muted}}" text-anchor="middle">第 3 年末</text>
+    <text x="380" y="239" font-size="25" font-weight="600" fill="{{gold}}" text-anchor="end">10,162</text>
+    <path d="M402 231h47l-9-7m9 7-9 7" fill="none" stroke="{{line}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="603" y="239" font-size="25" font-weight="700" fill="{{primary}}" text-anchor="end">9,299.67</text>
+    <path d="M625 84h10v58q0 20 19 20q-19 0-19 22v60h-10" fill="none" stroke="{{primary}}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="670" y="98" width="192" height="126" rx="10" fill="{{primary}}" stroke="{{primary}}"/>
+    <text x="766" y="140" font-size="20" font-weight="500" fill="{{white}}" text-anchor="middle">理论价格</text>
+    <text x="766" y="185" font-size="32" font-weight="700" fill="white" text-anchor="middle">9,609.65</text>
+    <text x="440" y="279" font-size="18" font-weight="500" fill="{{muted}}" text-anchor="middle">单位为元，假设年折现率 3%</text>
+  </g>
+</svg>

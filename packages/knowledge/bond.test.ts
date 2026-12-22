@@ -18,3 +18,12 @@ test("三档教学报价与图解一致，在试算区间内价格随利率上�
   );
   for (let bp = 1; bp <= 600; bp++) assert.ok(price(bp / 10000) < price((bp - 1) / 10000));
 });
+
+test("同一估值日的利率风险例题与年金公式一致", () => {
+  const rate = 0.03;
+  const annual = bond.face * bond.coupon;
+  const factor = (1 + rate) ** -bond.years;
+  const value = (annual * (1 - factor)) / rate + bond.face * factor;
+  assert.ok(Math.abs(price(rate) - value) < 1e-8);
+  assert.equal((price(bond.coupon) - value).toFixed(2), "390.35");
+});

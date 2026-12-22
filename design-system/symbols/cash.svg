@@ -1,0 +1,22 @@
+<g id="cash">
+  <g id="coin" stroke="{{ochre}}" stroke-width="1.6" stroke-linejoin="round">
+    <path fill="{{amber}}" d="M-35 0v10a35 13 0 0 0 70 0V0"/>
+    <path stroke="{{ochre}}" stroke-width="1.3" d="M-27 8v9m9-6v9m9-7v9m9-9v9m9-9v9m9-11v9m9-12v9"/>
+    <ellipse rx="35" ry="13" fill="{{honey}}"/>
+    <ellipse rx="27" ry="9" stroke-width="1" stroke="{{ochre}}" fill="{{honey}}"/>
+    <path d="M-10-5 0 0 10-5M0 0v6M-9 0h18M-9 3h18" fill="none"/>
+  </g>
+  <g id="interest">
+    <use href="#coin" y="12"/>
+    <use href="#coin"/>
+    <use href="#coin" y="-12"/>
+  </g>
+  <g id="note" stroke="{{primary}}" stroke-width="1.8" stroke-linejoin="round">
+    <path d="m-73-3 92-33 54 22v10L-19 30-73 7Z" fill="{{line}}"/>
+    <path d="M-73-3v10l54 23V19Z" fill="{{blue}}"/>
+    <path d="m-73-3 92-33 54 22-92 33Z" fill="{{edge}}"/>
+    <path d="m-56-3 75-27 38 16-76 27Z" fill="{{edge}}" stroke-width="1.2"/>
+    <ellipse rx="16" ry="7" cy="-8" fill="{{mist}}"/>
+    <path d="m-6-10 6 2 6-2m-6 2v4m-5-3h10"/>
+  </g>
+</g>

@@ -2,7 +2,7 @@
 id: yield-to-maturity
 title: 到期收益率
 titleEn: Yield to Maturity · YTM
-topic: bonds
+topic: bond-valuation
 order: 5
 summary: 如果知道买入价格，怎样反推让所有未来收款现值之和等于价格的年利率？
 diagram:
@@ -14,7 +14,8 @@ sources:
     locator: Yield to maturity (YTM)
   - id: mof-2024-174
     locator: 一、债券要素（三）（四）
-related: [coupon-rate, bond-pricing]
+prerequisites: [bond-pricing]
+related: [coupon-rate, interest-rate-risk]
 ---
 
 ## 从价格倒推利率

@@ -1,0 +1,3 @@
+<pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
+  <circle cx="9" cy="9" r="1" fill="{{rule}}"/>
+</pattern>

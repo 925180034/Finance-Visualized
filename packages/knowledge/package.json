@@ -5,6 +5,7 @@
   "type": "module",
   "exports": {
     ".": "./index.ts",
+    "./atlas": "./atlas.ts",
     "./bond": "./bond.ts"
   },
   "dependencies": {

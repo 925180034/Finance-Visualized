@@ -1,0 +1,26 @@
+/* 从 DESIGN.md 生成，执行 npm run diagrams 更新。 */
+:root {
+  --ink: #192841;
+  --primary: #234f9e;
+  --muted: #51617c;
+  --deep: #102954;
+  --gold: #88551a;
+  --accent: #af6817;
+  --rule: #d9e0ed;
+  --paper: #f6f8fc;
+  --canvas: #f0f4fc;
+  --white: #ffffff;
+  --cream: #fffaf0;
+  --selection: #d4e3ff;
+  --blue: #4975ba;
+  --line: #809cc9;
+  --edge: #b5c9e9;
+  --ice: #e3ecff;
+  --mist: #f6f9ff;
+  --amber: #edab40;
+  --honey: #ffdc8c;
+  --sand: #fff3d5;
+  --ochre: #98601c;
+  --bronze: #66390e;
+  --faint: #e3cc9c;
+}

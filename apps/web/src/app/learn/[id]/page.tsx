@@ -25,9 +25,19 @@ const components: Components = {
   },
 };
 export default async function LessonPage({ params }: Props) {
-  const { lessons, topics, sources } = getLibrary();
+  const { course, topics, sources, atlas, lessons: allLessons } = getLibrary();
   const lesson = findLesson((await params).id);
-  const { id, title, titleEn, summary, topic, diagram, body, related } = lesson;
+  const { id, title, titleEn, summary, topic, diagram, body } = lesson;
+  const inCourse = course.some((item) => item.id === id);
+  const levels = new Map(atlas.nodes.map((node) => [node.id, node.col]));
+  const lessons = inCourse
+    ? course
+    : allLessons
+        .filter((item) => item.topic === topic)
+        .sort((a, b) => (levels.get(a.id) ?? 0) - (levels.get(b.id) ?? 0));
+  const related = atlas.edges
+    .filter((edge) => edge.from === id || edge.to === id)
+    .map((edge) => (edge.from === id ? edge.to : edge.from));
   const index = lessons.findIndex((item) => item.id === id);
   const prev = lessons[index - 1],
     next = lessons[index + 1];
@@ -51,18 +61,19 @@ export default async function LessonPage({ params }: Props) {
   return (
     <main id="main" className="reader">
       <nav className="tree" aria-label="学习路径">
-        <h2>债券学习路径</h2>
+        <h2>{inCourse ? "债券学习路径" : topics[topic].at(-1)}</h2>
         {directory}
       </nav>
       <article>
         <details className="compact">
           <summary>
-            学习路径 · 第 {index + 1} 节，共 {lessons.length} 节
+            {inCourse ? "学习路径" : topics[topic].at(-1)} · 第 {index + 1} 节，共 {lessons.length}{" "}
+            节
           </summary>
           {directory}
         </details>
         <p className="trail">
-          <Link href="/#lessons">{topics[topic].join("　/　")}</Link>
+          <Link href={`/map#${id}`}>知识全景　/　{topics[topic].join("　/　")}</Link>
         </p>
         <h1>
           {title} <span lang="en">{titleEn}</span>
@@ -99,6 +110,9 @@ export default async function LessonPage({ params }: Props) {
             ))}
           </div>
         )}
+        <Link className="map-return" href={`/map#${id}`}>
+          在全景图中查看「{title}」的关联
+        </Link>
         <footer>
           {prev ? (
             <Link href={`/learn/${prev.id}`}>
@@ -113,8 +127,10 @@ export default async function LessonPage({ params }: Props) {
               <small>下一节</small>
               {next.title}
             </Link>
-          ) : (
+          ) : inCourse ? (
             <Link href="/#yield">试算债券价格</Link>
+          ) : (
+            <Link href="/gallery">浏览图解</Link>
           )}
         </footer>
       </article>

@@ -14,7 +14,8 @@ sources:
     locator: 一、债券要素（三）（四）
   - id: sec-coupon-payment
     locator: 票息的计算
-related: [coupon-rate]
+prerequisites: [coupon-rate]
+related: [present-value]
 ---
 
 ## 为什么最后一笔特别大？

@@ -2,6 +2,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { parse } from "yaml";
 import { z } from "zod";
+import { buildAtlas } from "./atlas.ts";
 
 const text = z.string().trim().min(1);
 const id = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
@@ -20,6 +21,7 @@ const metadata = z.strictObject({
   order: z.number().int().positive().optional(),
   diagram: z.strictObject({ id, caption: text, alt: text }).optional(),
   sources: z.array(z.strictObject({ id, locator: text })).min(1),
+  prerequisites: z.array(id).default([]),
   related: z.array(id).default([]),
 });
 
@@ -29,7 +31,7 @@ export function parseLesson(markdown: string) {
   return { ...metadata.parse(parse(match[1])), body: text.parse(match[2]) };
 }
 
-type Lesson = ReturnType<typeof parseLesson>;
+export type Lesson = ReturnType<typeof parseLesson>;
 
 export function checkLinks(lessons: Lesson[], catalog: z.infer<typeof catalogSchema>) {
   if (!lessons.length) throw new Error("没有可展示的知识点");
@@ -47,6 +49,8 @@ export function checkLinks(lessons: Lesson[], catalog: z.infer<typeof catalogSch
         throw new Error(`${id} 引用了未知来源 ${source.id}`);
       }
     }
+    if (new Set(lesson.prerequisites).size !== lesson.prerequisites.length)
+      throw new Error(`${id} 重复声明前置知识`);
     for (const target of related) {
       if (!ids.has(target) || target === id) throw new Error(`${id} 的关联无效：${target}`);
     }
@@ -76,5 +80,5 @@ export function readLibrary(contentDir: string, diagramDir: string) {
     });
   checkLinks(lessons, catalog);
   lessons.sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity));
-  return { ...catalog, lessons };
+  return { ...catalog, lessons, atlas: buildAtlas(lessons, catalog.topics) };
 }

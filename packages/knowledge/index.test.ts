@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { buildAtlas } from "./atlas.ts";
 import { checkLinks, parseLesson } from "./index.ts";
 
 const catalog = {
@@ -41,4 +42,27 @@ test("拒绝重复标识和悬空引用", () => {
   for (const id of ["missing", lesson.id]) {
     assert.throws(() => checkLinks([{ ...lesson, related: [id] }], catalog), /关联无效/);
   }
+});
+
+test("跨领域关联去重，树状目录保留任意深度，前置知识决定列序", () => {
+  const first = { ...lesson, related: ["pv"] };
+  const second = { ...lesson, id: "pv", topic: "valuation", related: [lesson.id] };
+  const third = { ...lesson, id: "price", prerequisites: ["pv", lesson.id] };
+  const atlas = buildAtlas([third, first, second], {
+    bonds: ["金融市场", "债券", "发行"],
+    valuation: ["估值", "现值"],
+  });
+  assert.equal(atlas.tree[0].children[0].children[0].label, "发行");
+  assert.equal(atlas.edges.filter((e) => e.kind === "related").length, 1);
+  assert.equal(atlas.edges.filter((e) => e.cross).length, 2);
+  assert.equal(atlas.nodes[0].col, 1);
+  assert.equal(atlas.nodes[1].col, 0);
+});
+test("前置关系禁止循环与失效引用，同领域同层级的节点不能重叠", () => {
+  const a = { ...lesson, prerequisites: ["pv"] };
+  const b = { ...lesson, id: "pv", prerequisites: [lesson.id] };
+  assert.throws(() => buildAtlas([a, b], catalog.topics), /循环/);
+  assert.throws(() => buildAtlas([a], catalog.topics), /未知前置/);
+  const { nodes } = buildAtlas([lesson, { ...lesson, id: "other" }], catalog.topics);
+  assert.notEqual(nodes[0].row, nodes[1].row);
 });

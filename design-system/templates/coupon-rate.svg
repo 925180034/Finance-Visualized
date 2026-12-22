@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="300" viewBox="0 0 880 300" role="img" aria-labelledby="title desc">
+  <title id="title">固定利率债券每年票息的计算</title>
+  <desc id="desc">一万元面值乘以百分之一点六二的票面年利率，每年利息为一百六十二元。</desc>
+  <style>
+    @media (max-width: 560px) {
+      .label { font-size: 28px; }
+      .amount { font-size: 34px; }
+    }
+  </style>
+  <defs>
+    {{@dots}}
+  </defs>
+  <rect width="880" height="300" fill="{{mist}}"/>
+  <rect width="880" height="300" fill="url(#dots)"/>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">
+    <g stroke="{{primary}}" stroke-width="2">
+      <rect x="51" y="78" width="216" height="144" rx="12" fill="{{selection}}"/>
+      <rect x="47" y="72" width="216" height="144" rx="12" fill="{{white}}"/>
+      <rect x="336" y="78" width="216" height="144" rx="12" fill="{{selection}}"/>
+      <rect x="332" y="72" width="216" height="144" rx="12" fill="{{white}}"/>
+    </g>
+    <g stroke="{{ochre}}" stroke-width="2">
+      <rect x="621" y="78" width="216" height="144" rx="12" fill="{{amber}}"/>
+      <rect x="617" y="72" width="216" height="144" rx="12" fill="{{honey}}"/>
+    </g>
+    <g fill="{{muted}}" class="label" font-size="20">
+      <text x="155" y="125">债券面值</text>
+      <text x="440" y="125">票面年利率</text>
+      <text x="725" y="125" fill="{{gold}}">每年利息</text>
+    </g>
+    <g fill="{{primary}}" class="amount" font-size="32" font-weight="700">
+      <text x="155" y="174">10,000 元</text>
+      <text x="440" y="174">1.62%</text>
+      <text x="725" y="174" fill="{{bronze}}">162 元</text>
+    </g>
+    <path d="m287 136 22 22m0-22-22 22m285-18h22m-22 14h22" fill="none" stroke="{{muted}}" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>

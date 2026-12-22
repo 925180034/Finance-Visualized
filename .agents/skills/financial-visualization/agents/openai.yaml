@@ -1,0 +1,4 @@
+interface:
+  display_name: "金融图解制作"
+  short_description: "使用项目配色及可复用符号制作金融原理图，检查图文数字和窄屏可读性"
+  default_prompt: "请用 $financial-visualization 按仓库规范把讲解制成可下载的 SVG 图解并核验。"

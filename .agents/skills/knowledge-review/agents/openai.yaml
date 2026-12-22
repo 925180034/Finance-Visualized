@@ -1,0 +1,4 @@
+interface:
+  display_name: "金融知识复核"
+  short_description: "核查金融原文、图解、公式与跨专题引用，按影响排序并给出修正依据"
+  default_prompt: "请用 $knowledge-review 独立复算这次变更并核对来源、图解与关联文章。"

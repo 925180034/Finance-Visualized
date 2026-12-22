@@ -2,7 +2,7 @@
 id: bond-pricing
 title: 债券定价
 titleEn: Bond Pricing
-topic: bonds
+topic: bond-valuation
 order: 4
 summary: 把每笔收款折算到今天，再相加，就得到这张债券的理论价格。
 diagram:
@@ -14,7 +14,7 @@ sources:
     locator: 10.2 Bond Valuation，图 10.4
   - id: mof-2024-174
     locator: 一、债券要素（三）（四）
-related: [present-value, yield-to-maturity]
+prerequisites: [bond-cash-flows, present-value]
 ---
 
 ## 每一笔收款值多少？

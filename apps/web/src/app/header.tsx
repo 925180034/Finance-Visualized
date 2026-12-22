@@ -45,6 +45,9 @@ export default function Header({ index }: { index: Entry[] }) {
             >
               学习路径
             </Link>
+            <Link href="/map" aria-current={path === "/map" ? "page" : undefined}>
+              知识全景
+            </Link>
             <Link href="/gallery" aria-current={path === "/gallery" ? "page" : undefined}>
               图解图库
             </Link>

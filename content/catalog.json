@@ -1,7 +1,10 @@
 {
   "start": "coupon-rate",
   "topics": {
-    "bonds": ["金融市场", "债券"]
+    "time-value": ["估值方法", "货币时间价值"],
+    "bonds": ["金融市场", "债券", "发行与付息"],
+    "bond-valuation": ["金融市场", "债券", "价格与收益"],
+    "market-risk": ["风险管理", "市场风险"]
   },
   "sources": {
     "mof-2024-174": {
@@ -19,6 +22,14 @@
     "finra-yield": {
       "title": "FINRA · Understanding Bond Yield and Return",
       "url": "https://www.finra.org/investors/insights/bond-yield-return"
+    },
+    "sec-compound": {
+      "title": "Investor.gov · Compound Interest",
+      "url": "https://www.investor.gov/introduction-investing/investing-basics/glossary/compound-interest"
+    },
+    "sec-bond-risk": {
+      "title": "Investor.gov · Bonds – FAQs",
+      "url": "https://www.investor.gov/introduction-investing/investing-basics/investment-products/bonds-or-fixed-income-products/bonds"
     }
   }
 }

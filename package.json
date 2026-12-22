@@ -14,16 +14,21 @@
     "dev": "npm run dev --workspace @finance-visualized/web",
     "build": "npm run check:content && npm run build --workspace @finance-visualized/web",
     "start": "npm run start --workspace @finance-visualized/web",
-    "check:content": "node scripts/check-content.ts",
+    "check:content": "npm run check:diagrams && node scripts/check-content.ts",
     "lint": "biome check .",
     "typecheck": "tsc --noEmit -p apps/web && tsc --noEmit",
-    "test": "node --test packages/knowledge/*.test.ts",
+    "test": "node --test packages/knowledge/*.test.ts scripts/*.test.ts",
     "check": "npm run check:content && npm test && npm run typecheck && npm run lint",
-    "format": "biome check --write ."
+    "format": "biome check --write .",
+    "diagrams": "node scripts/diagrams.ts",
+    "impact": "node scripts/impact.ts",
+    "check:diagrams": "node scripts/diagrams.ts --check"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.11",
     "@types/node": "^24.0.0",
-    "typescript": "~5.9.3"
+    "saxes": "^6.0.0",
+    "typescript": "~5.9.3",
+    "yaml": "^2.9.1"
   }
 }

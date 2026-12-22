@@ -2,7 +2,7 @@
 id: present-value
 title: 现金流折现
 titleEn: Present Value
-topic: bonds
+topic: time-value
 order: 3
 summary: 同样是 162 元，明年收到和三年后收到，今天各值多少钱？
 diagram:
@@ -14,7 +14,8 @@ sources:
     locator: 10.2 Bond Valuation，现金流现值
   - id: mof-2024-174
     locator: 一、债券要素（三）（四）
-related: [bond-cash-flows, bond-pricing]
+prerequisites: [compound-interest]
+related: [bond-cash-flows]
 ---
 
 ## 怎样把明年的钱换成今天的钱？

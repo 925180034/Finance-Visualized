@@ -1,12 +1,6 @@
+@import "./palette.css";
+
 :root {
-  --ink: #153832;
-  --teal: #105d4e;
-  --muted: #526c64;
-  --deep: #0c4437;
-  --gold: #946521;
-  --accent: #ae7225;
-  --rule: #dbe5dd;
-  --paper: #f7f9f5;
   --book: "Noto Serif SC", "Songti SC", "SimSun", serif;
   --page: min(1152px, 100% - 96px);
   scroll-padding-top: 28px;
@@ -25,7 +19,7 @@ body {
   font-variant-numeric: tabular-nums;
 }
 ::selection {
-  background: #c3e9da;
+  background: var(--selection);
 }
 :focus-visible {
   outline: 3px solid var(--accent);
@@ -33,7 +27,7 @@ body {
 }
 a,
 button {
-  color: var(--teal);
+  color: var(--primary);
   text-decoration: none;
 }
 button,
@@ -147,7 +141,7 @@ footer,
 }
 :where(.bar nav) a:where(:hover),
 :where(.bar nav) a:where([aria-current]) {
-  color: var(--teal);
+  color: var(--primary);
 }
 :where(.bar nav) a:where([aria-current])::after {
   content: "";
@@ -189,7 +183,7 @@ footer,
   height: 15px;
 }
 .spread {
-  background: #f3f7ef;
+  background: var(--canvas);
   border-bottom: 1px solid var(--rule);
 }
 .cover {
@@ -214,7 +208,7 @@ footer,
 }
 .begin {
   width: fit-content;
-  background: var(--teal);
+  background: var(--primary);
   color: white;
   gap: 22px;
   font-weight: 550;
@@ -229,7 +223,7 @@ footer,
   width: 100%;
   height: auto;
   display: block;
-  filter: drop-shadow(4px 14px 10px #1b513528);
+  filter: drop-shadow(4px 14px 10px #15295729);
 }
 .home-grid {
   width: var(--page);
@@ -294,7 +288,7 @@ footer,
   margin-top: 5px;
 }
 :where(.path-list) a:where(:hover) h3 {
-  color: var(--teal);
+  color: var(--primary);
 }
 .lab {
   background: var(--paper);
@@ -320,13 +314,13 @@ footer,
 .lab output {
   font-weight: 650;
   font-size: 22px;
-  color: var(--teal);
+  color: var(--primary);
 }
 :where(.lab) > p:where(:first-of-type) {
   margin-bottom: 25px;
 }
 .lab input {
-  accent-color: var(--teal);
+  accent-color: var(--primary);
   width: 100%;
   margin: 0;
   height: 32px;
@@ -347,13 +341,13 @@ footer,
 :where(.lab) strong {
   display: block;
   line-height: 1.45;
-  color: var(--teal);
+  color: var(--primary);
   font-size: 38px;
   font-weight: 600;
   letter-spacing: -0.02em;
 }
 .lab summary {
-  color: var(--teal);
+  color: var(--primary);
   padding-top: 10px;
 }
 .lab details .rate {
@@ -388,7 +382,7 @@ footer,
 :where(.reader nav) a:where([aria-current]),
 :where(.compact) a:where([aria-current]) {
   font-weight: 660;
-  color: var(--teal);
+  color: var(--primary);
 }
 :where(.tree a) span,
 :where(.compact a) span {
@@ -442,7 +436,7 @@ article .trail {
   margin: 32px 0 12px;
 }
 strong {
-  color: var(--teal);
+  color: var(--primary);
 }
 figure {
   border: 1px solid var(--rule);
@@ -521,7 +515,7 @@ dialog {
   max-width: 94vw;
 }
 dialog::backdrop {
-  background: #0d2720a8;
+  background: #121c39ad;
 }
 body:has(dialog[open]) {
   overflow: hidden;
@@ -618,7 +612,7 @@ body:has(dialog[open]) {
     font-size: 15px;
     padding-bottom: 12px;
     margin-bottom: 22px;
-    color: var(--teal);
+    color: var(--primary);
     border-bottom: 1px solid var(--rule);
   }
   .reader {
@@ -762,6 +756,11 @@ body:has(dialog[open]) {
     padding: 12px;
   }
 }
+@media (max-width: 432px) {
+  :where(.bar nav) a:where([href="/#lessons"]) {
+    display: none;
+  }
+}
 @media (max-width: 370px) {
   :root {
     --page: calc(100% - 28px);
@@ -779,4 +778,11 @@ body:has(dialog[open]) {
   :where(.path-list h3) span {
     display: block;
   }
+}
+.map-return {
+  display: inline-block;
+  margin-top: 16px;
+  font-size: 15px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }

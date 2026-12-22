@@ -3,14 +3,14 @@
   <desc id="desc">面值一万元，年利率百分之一点六二，每年付息一次。</desc>
   <defs>
     <pattern id="engraving" width="34" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
-      <path fill="none" stroke="#9bc6ad" opacity=".45" stroke-width=".55" d="M0 1 Q8.5 12 17 7T34 1M0 8 Q8.5 19 17 14T34 8M0-6Q8.5 5 17 0T34-6"/>
+      <path fill="none" stroke="#b5c9e9" opacity=".45" stroke-width=".55" d="M0 1 Q8.5 12 17 7T34 1M0 8 Q8.5 19 17 14T34 8M0-6Q8.5 5 17 0T34-6"/>
     </pattern>
     <pattern id="chain" width="15" height="15" patternUnits="userSpaceOnUse">
-      <path d="M0 0 15 15M0 15 15 0" stroke="#f7efcc" stroke-width=".65"/>
-      <circle cx="7.5" cy="7.5" r="5.8" fill="none" stroke="#b9daa7" stroke-width=".55"/>
+      <path d="M0 0 15 15M0 15 15 0" stroke="#fffaf0" stroke-width=".65"/>
+      <circle cx="7.5" cy="7.5" r="5.8" fill="none" stroke="#d4e3ff" stroke-width=".55"/>
     </pattern>
-    <g id="edge"><rect width="496" height="223" rx="3" fill="#216857"/><rect width="496" height="223" rx="3" fill="url(#chain)"/>
-      <path d="M37 12H459Q459 37 484 37V186Q459 186 459 211H37Q37 186 12 186V37Q37 37 37 12Z" fill="#f6f7e6" stroke="#f6efd7" stroke-width="1.5"/>
+    <g id="edge"><rect width="496" height="223" rx="3" fill="#234f9e"/><rect width="496" height="223" rx="3" fill="url(#chain)"/>
+      <path d="M37 12H459Q459 37 484 37V186Q459 186 459 211H37Q37 186 12 186V37Q37 37 37 12Z" fill="#fffaf0" stroke="#fffaf0" stroke-width="1.5"/>
     </g>
     <g id="petals" fill="none" stroke="currentColor" stroke-width=".82">
       <ellipse rx="68" ry="20"/><ellipse rx="68" ry="20" transform="rotate(5)"/>
@@ -18,36 +18,36 @@
     </g>
     <g id="fan"><use href="#petals"/><use href="#petals" transform="rotate(20)"/><use href="#petals" transform="rotate(40)"/></g>
     <g id="seal"><use href="#fan"/><use href="#fan" transform="rotate(60)"/><use href="#fan" transform="rotate(120)"/></g>
-    <g id="mini" color="#f8e4a1"><circle r="58" fill="#155844" stroke="#f8e4a1" stroke-width="3"/><use href="#seal"/></g>
-    <g id="line" fill="none" stroke="#4a9e80" stroke-width=".68">
+    <g id="mini" color="#fff3d5"><circle r="58" fill="#102954" stroke="#fff3d5" stroke-width="3"/><use href="#seal"/></g>
+    <g id="line" fill="none" stroke="#4975ba" stroke-width=".68">
       <path d="M14 138Q78 111 150 146T300 146T390 146"/>
       <path d="M14 141Q78 114 150 149T300 149T390 149"/>
       <path d="M14 144Q78 117 150 152T300 152T390 152"/>
     </g>
     <path id="paper" d="M0 0H396A12 12 0 0 0 420 0H522V247H420A12 12 0 0 0 396 247H0Z"/>
-    <linearGradient id="shade" x2=".9" y2="1"><stop stop-color="#d8ecce"/><stop offset=".46" stop-color="#fbfae8"/><stop offset="1" stop-color="#e1ecd0"/></linearGradient>
+    <linearGradient id="shade" x2=".9" y2="1"><stop stop-color="#d4e3ff"/><stop offset=".46" stop-color="#fffaf0"/><stop offset="1" stop-color="#e3ecff"/></linearGradient>
   </defs>
   <g transform="translate(40 44) rotate(7 261 123)">
-    <use href="#paper" fill="#c7e2cf" stroke="#3b876a"/>
+    <use href="#paper" fill="#d4e3ff" stroke="#4975ba"/>
     <use href="#edge" x="13" y="12"/>
     <rect x="22" y="20" width="478" height="207" fill="url(#engraving)"/>
   </g>
-  <g transform="translate(33 40) rotate(-6 261 123)" font-family="'Songti SC', SimSun, 'Noto Serif SC', serif" fill="#114f40" text-anchor="middle">
-    <use href="#paper" fill="#235943" transform="translate(0 3)"/>
-    <use href="#paper" fill="url(#shade)" stroke="#32664c"/>
+  <g transform="translate(33 40) rotate(-6 261 123)" font-family="'Songti SC', SimSun, 'Noto Serif SC', serif" fill="#102954" text-anchor="middle">
+    <use href="#paper" fill="#102954" transform="translate(0 3)"/>
+    <use href="#paper" fill="url(#shade)" stroke="#102954"/>
     <use href="#edge" x="13" y="12"/>
-    <path d="M56 27H466Q466 52 493 52V195Q466 195 466 220H56Q56 195 28 195V52Q56 52 56 27Z" fill="url(#shade)" stroke="#346c53" stroke-width="1.3"/>
+    <path d="M56 27H466Q466 52 493 52V195Q466 195 466 220H56Q56 195 28 195V52Q56 52 56 27Z" fill="url(#shade)" stroke="#234f9e" stroke-width="1.3"/>
     <rect x="37" y="39" width="450" height="168" fill="url(#engraving)" opacity=".6"/>
     <g opacity=".45"><use href="#line" x="14" y="-20"/><use href="#line" x="14" y="-11"/><use href="#line" x="14" y="-2"/><use href="#line" x="14" y="7"/></g>
     <use href="#mini" transform="translate(32 31) scale(.26)"/>
     <use href="#mini" transform="translate(490 31) scale(.26)"/>
     <use href="#mini" transform="translate(32 216) scale(.26)"/>
     <use href="#mini" transform="translate(490 216) scale(.26)"/>
-    <path d="M408 13V234" stroke="#f6f6de" stroke-width="5"/><path d="M408 14V232" stroke="#3f7964" stroke-width="1.5" stroke-dasharray="4 5"/>
+    <path d="M408 13V234" stroke="#fffaf0" stroke-width="5"/><path d="M408 14V232" stroke="#234f9e" stroke-width="1.5" stroke-dasharray="4 5"/>
     <g transform="translate(215 124)">
-      <path d="M-131-61h56m150 0h56M-131-57h48m166 0h48" stroke="#886621"/>
+      <path d="M-131-61h56m150 0h56M-131-57h48m166 0h48" stroke="#88551a"/>
       <text y="-52" font-size="22" letter-spacing="3" font-weight="700">附息债券</text>
-      <text x="-20" y="16" font-size="64" font-family="Georgia,'Times New Roman',serif" font-weight="700" stroke="#fffcec" stroke-width="6" paint-order="stroke">10,000</text>
+      <text x="-20" y="16" font-size="64" font-family="Georgia,'Times New Roman',serif" font-weight="700" stroke="#fffaf0" stroke-width="6" paint-order="stroke">10,000</text>
       <text x="-20" y="42" font-size="15" letter-spacing="2">面值（元）</text>
       <text y="76" font-family="system-ui,sans-serif" font-size="16" font-weight="600">票面年利率  1.62%　 ·　 每年付息</text>
     </g>
@@ -56,15 +56,15 @@
       <text y="-39" font-size="15" font-weight="700">示例</text>
       <text y="14" font-size="40" font-weight="700">3</text>
       <text y="44" font-size="15">年期</text>
-      <path d="M-15 61H15M-11 65H11M-15-29H15" stroke="#806320"/>
+      <path d="M-15 61H15M-11 65H11M-15-29H15" stroke="#88551a"/>
     </g>
     <g transform="translate(356 128) rotate(12) scale(.78)">
-      <circle r="57" fill="#427158" opacity=".15" cy="6"/>
-      <circle r="54" fill="#f8dda0" stroke="#ae7225" stroke-width="2"/>
-      <use href="#seal" color="#a26718" transform="scale(.78)"/>
-      <circle r="32" fill="#f7da94" stroke="#996622" stroke-width="2"/>
-      <circle r="28.5" fill="none" stroke="#996622" stroke-dasharray="1.5 2"/>
-      <text y="9" font-weight="bold" font-size="24" fill="#805117">票息</text>
+      <circle r="57" fill="#102954" opacity=".15" cy="6"/>
+      <circle r="54" fill="#ffdc8c" stroke="#98601c" stroke-width="2"/>
+      <use href="#seal" color="#98601c" transform="scale(.78)"/>
+      <circle r="32" fill="#ffdc8c" stroke="#98601c" stroke-width="2"/>
+      <circle r="28.5" fill="none" stroke="#98601c" stroke-dasharray="1.5 2"/>
+      <text y="9" font-weight="bold" font-size="24" fill="#66390e">票息</text>
     </g>
   </g>
 </svg>

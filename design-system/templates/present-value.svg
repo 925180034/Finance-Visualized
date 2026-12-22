@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="300" viewBox="0 0 880 300" role="img" aria-labelledby="title desc">
+  <title id="title">同一笔票息在不同时点的现值</title>
+  <desc id="desc">按年折现率 3% 计算，一、二、三年后各收取的 162 元分别折合今天的 157.28、152.70、148.25 元。</desc>
+  <rect width="880" height="300" fill="{{mist}}"/>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="142" y="45" font-size="22" font-weight="500" fill="{{primary}}" text-anchor="middle">今天的现值</text>
+    <text x="440" y="45" font-size="22" font-weight="500" fill="{{primary}}" text-anchor="middle">每年折现 3%</text>
+    <text x="742" y="45" font-size="22" font-weight="500" fill="{{primary}}" text-anchor="middle">未来的票息</text>
+    <rect x="36" y="67" width="210" height="54" rx="10" fill="{{ice}}" stroke="{{edge}}"/>
+    <text x="141" y="102" font-size="26" font-weight="700" fill="{{primary}}" text-anchor="middle">157.28 元</text>
+    <path d="M606 95H274l9-8m-9 8 9 8" fill="none" stroke="{{line}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="358" y="75" width="164" height="40" rx="10" fill="{{mist}}" stroke="{{mist}}"/>
+    <text x="440" y="102" font-size="23" font-weight="500" fill="{{muted}}" text-anchor="middle">÷ 1.03</text>
+    <rect x="632" y="67" width="220" height="54" rx="10" fill="{{sand}}" stroke="{{faint}}"/>
+    <text x="742" y="102" font-size="23" font-weight="500" fill="{{gold}}" text-anchor="middle">1 年后  162 元</text>
+    <rect x="36" y="141" width="210" height="54" rx="10" fill="{{ice}}" stroke="{{edge}}"/>
+    <text x="141" y="176" font-size="26" font-weight="700" fill="{{primary}}" text-anchor="middle">152.70 元</text>
+    <path d="M606 169H274l9-8m-9 8 9 8" fill="none" stroke="{{line}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="358" y="149" width="164" height="40" rx="10" fill="{{mist}}" stroke="{{mist}}"/>
+    <text x="440" y="176" font-size="23" font-weight="500" fill="{{muted}}" text-anchor="middle">÷ 1.03²</text>
+    <rect x="632" y="141" width="220" height="54" rx="10" fill="{{sand}}" stroke="{{faint}}"/>
+    <text x="742" y="176" font-size="23" font-weight="500" fill="{{gold}}" text-anchor="middle">2 年后  162 元</text>
+    <rect x="36" y="215" width="210" height="54" rx="10" fill="{{ice}}" stroke="{{edge}}"/>
+    <text x="141" y="250" font-size="26" font-weight="700" fill="{{primary}}" text-anchor="middle">148.25 元</text>
+    <path d="M606 243H274l9-8m-9 8 9 8" fill="none" stroke="{{line}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="358" y="223" width="164" height="40" rx="10" fill="{{mist}}" stroke="{{mist}}"/>
+    <text x="440" y="250" font-size="23" font-weight="500" fill="{{muted}}" text-anchor="middle">÷ 1.03³</text>
+    <rect x="632" y="215" width="220" height="54" rx="10" fill="{{sand}}" stroke="{{faint}}"/>
+    <text x="742" y="250" font-size="23" font-weight="500" fill="{{gold}}" text-anchor="middle">3 年后  162 元</text>
+  </g>
+</svg>
