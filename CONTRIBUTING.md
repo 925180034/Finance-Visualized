@@ -4,7 +4,7 @@
 2. 在 `content/catalog.json` 查找或增加专题与来源。专题用从上到下的名称数组表示。来源按文件或版本分配 ID，链接指向能核对原文的页面。同一份文件可在不同文章中引用不同条款。
 3. 参考 [票面利率](content/financial-markets/bonds/coupon-rate.md)，在相应专题目录创建 Markdown，第一行从 `---` 开始。正文从二级标题开始，页面会生成一级标题。
 4. 有图解时，将原创 SVG 放入 `apps/web/public/diagrams/<图解 ID>.svg`，可供多个知识点共用。图解应有 `viewBox`、标题和描述，避免脚本、事件处理器和外部资源。确认窄屏文字可读，点击原图能查看细节。
-5. 在项目根目录运行 `npm run check` 和 `npm run build`，用 `npm run dev` 打开知识目录检查新文章、图解和关联跳转。
+5. 在项目根目录运行 `npm run check` 和 `npm run build`，用 `npm run dev` 打开学习路径检查新文章、图解和关联跳转。
 
 ## 内容约定
 
@@ -13,6 +13,7 @@
 | `id` | 全局唯一的小写英文、数字和连字符，例如 `bond-cash-flows`。网址为 `/learn/bond-cash-flows` |
 | `title`、`titleEn`、`summary` | 中文标题、可选英文名、一句话解释或引导问题 |
 | `topic` | 引用目录中的专题 ID，路径搬迁时可保持原有链接 |
+| `order` | 可选的正整数，按从小到大的顺序阅读。未设置的排在最后。目录中 `start` 指定开始学习的知识点 |
 | `diagram` | 可选。填写 `id`、简短图题 `caption` 和概述核心信息的 `alt` |
 | `sources` | 至少一项，每项写来源 `id` 和具体位置 `locator`，例如章、页、条款 |
 | `related` | 可选的知识点 ID 列表。需要双向跳转时，在两篇文章中分别引用 |

@@ -1,6 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 38 38">
   <title>图解金融</title>
-  <rect width="36" height="36" rx="10" fill="#106554"/>
-  <path d="M7 24v-6h5v6zm8 0V13h5v11zm8 0V8h5v16z" fill="#fafff9"/>
-  <path d="M7 28h21" stroke="#91edc6" stroke-width="2"/>
+  <path fill="#105d4e" d="M1 8 17 14V35L1 29ZM37 8 21 14V35L37 29Z"/>
+  <path fill="#529883" d="M6 3 17 8v4L6 7Z"/>
+  <path fill="#c28b3b" d="M32 3 21 8v4l11-5Z"/>
+  <path fill="none" stroke="white" stroke-width="1.5" d="m5 16 8 3m-8 2 8 3m12 1V21m4 2V17m4 5v-9"/>
 </svg>

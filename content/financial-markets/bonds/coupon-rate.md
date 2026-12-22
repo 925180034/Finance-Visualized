@@ -4,6 +4,7 @@ title: 票面利率
 titleEn: Coupon Rate
 summary: 对固定利率附息债券，票面利率决定了每年按面值计算的利息。
 topic: bonds
+order: 1
 diagram:
   id: coupon-rate
   caption: 每年能收到多少利息？

@@ -1,11 +1,11 @@
-import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import Markdown from "react-markdown";
+import Markdown, { type Components } from "react-markdown";
 import { getLibrary } from "../../../library";
+import { Figure } from "../../figure";
 
 type Props = { params: Promise<{ id: string }> };
 export const dynamicParams = false;
-
 export function generateStaticParams() {
   return getLibrary().lessons.map(({ id }) => ({ id }));
 }
@@ -19,109 +19,111 @@ export async function generateMetadata({ params }: Props) {
   return { title, description: summary };
 }
 
+const components: Components = {
+  h2({ node, children }) {
+    return <h2 id={`section-${node?.position?.start.line}`}>{children}</h2>;
+  },
+};
 export default async function LessonPage({ params }: Props) {
   const { lessons, topics, sources } = getLibrary();
   const lesson = findLesson((await params).id);
   const { id, title, titleEn, summary, topic, diagram, body, related } = lesson;
-  const image = diagram && `/diagrams/${diagram.id}.svg`;
-
+  const index = lessons.findIndex((item) => item.id === id);
+  const prev = lessons[index - 1],
+    next = lessons[index + 1];
+  const contents = body.split("\n").map((line, i) =>
+    line.startsWith("## ") ? (
+      <a key={line} href={`#section-${i + 1}`}>
+        {line.slice(3)}
+      </a>
+    ) : null,
+  );
+  const directory = lessons.map((item, i) => (
+    <Link
+      key={item.id}
+      aria-current={item.id === id ? "page" : undefined}
+      href={`/learn/${item.id}`}
+    >
+      <span>{String(i + 1).padStart(2, "0")}</span>
+      {item.title}
+    </Link>
+  ));
   return (
-    <>
-      <header>
-        <nav aria-label="主导航">
-          <a href="/" className="brand">
-            <Image unoptimized width="34" height="34" src="/icon.svg" alt="" />
-            图解金融
-            <span lang="en">Finance Visualized</span>
-          </a>
-          <details>
-            <summary>
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M4 6h1m4 0h11M4 12h1m4 0h11M4 18h1m4 0h11" />
-              </svg>
-              知识目录
-            </summary>
-            <div className="menu">
-              {lessons.map((item) => (
-                <a
-                  key={item.id}
-                  href={`/learn/${item.id}`}
-                  aria-current={id === item.id ? "page" : undefined}
-                >
-                  {item.title}
-                </a>
-              ))}
-            </div>
-          </details>
-        </nav>
-      </header>
-      <main>
-        <article>
-          <p className="trail">{topics[topic].join("　/　")}</p>
-          <h1>
-            {title}{" "}
-            {titleEn && (
-              <span className="subtitle" lang="en">
-                {titleEn}
-              </span>
-            )}
-          </h1>
-          <p className="lead">{summary}</p>
-          {diagram && image && (
-            <figure>
-              <a href={image} target="_blank" rel="noreferrer" aria-label="打开 SVG 原图">
-                <Image
-                  width={880}
-                  height={300}
-                  unoptimized
-                  loading="eager"
-                  className="diagram"
-                  src={image}
-                  alt={diagram.alt}
-                />
-              </a>
-              <figcaption>
-                <span>{diagram.caption}</span>
-                <div className="actions">
-                  <a href={image} target="_blank" rel="noreferrer">
-                    查看原图
-                  </a>
-                  <a className="download" href={image} download>
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
-                    </svg>
-                    下载 SVG
-                  </a>
-                </div>
-              </figcaption>
-            </figure>
+    <main id="main" className="reader">
+      <nav className="tree" aria-label="学习路径">
+        <h2>债券学习路径</h2>
+        {directory}
+      </nav>
+      <article>
+        <details className="compact">
+          <summary>
+            学习路径 · 第 {index + 1} 节，共 {lessons.length} 节
+          </summary>
+          {directory}
+        </details>
+        <p className="trail">
+          <Link href="/#lessons">{topics[topic].join("　/　")}</Link>
+        </p>
+        <h1>
+          {title} <span lang="en">{titleEn}</span>
+        </h1>
+        <p className="lead">{summary}</p>
+        {diagram && (
+          <div id="diagram">
+            <Figure diagram={diagram} />
+          </div>
+        )}
+        <Markdown skipHtml components={components}>
+          {body}
+        </Markdown>
+        <section className="sources" id="sources">
+          <h2>参考来源</h2>
+          <ol>
+            {lesson.sources.map(({ id, locator }) => (
+              <li key={`${id}-${locator}`}>
+                <a href={sources[id].url} rel="noreferrer" target="_blank">
+                  {sources[id].title}
+                </a>{" "}
+                <small>{locator}</small>
+              </li>
+            ))}
+          </ol>
+        </section>
+        {related.length > 0 && (
+          <div className="related">
+            相关知识
+            {related.map((id) => (
+              <Link href={`/learn/${id}`} key={id}>
+                {findLesson(id).title}
+              </Link>
+            ))}
+          </div>
+        )}
+        <footer>
+          {prev ? (
+            <Link href={`/learn/${prev.id}`}>
+              <small>上一节</small>
+              {prev.title}
+            </Link>
+          ) : (
+            <Link href="/#lessons">返回学习路径</Link>
           )}
-          <Markdown skipHtml>{body}</Markdown>
-          <section>
-            <h2>参考来源</h2>
-            <ol>
-              {lesson.sources.map(({ id, locator }) => (
-                <li key={`${id}-${locator}`}>
-                  <a href={sources[id].url} rel="noreferrer" target="_blank">
-                    {sources[id].title} ↗
-                  </a>
-                  <small>{locator}</small>
-                </li>
-              ))}
-            </ol>
-          </section>
-          {related.length > 0 && (
-            <footer>
-              <span>相关知识</span>
-              {related.map((id) => (
-                <a className="related" href={`/learn/${id}`} key={id}>
-                  {findLesson(id).title} →
-                </a>
-              ))}
-            </footer>
+          {next ? (
+            <Link href={`/learn/${next.id}`}>
+              <small>下一节</small>
+              {next.title}
+            </Link>
+          ) : (
+            <Link href="/#yield">试算债券价格</Link>
           )}
-        </article>
-      </main>
-    </>
+        </footer>
+      </article>
+      <nav className="toc" aria-label="本页目录">
+        <h2>本页目录</h2>
+        {diagram && <a href="#diagram">核心图解</a>}
+        {contents}
+        <a href="#sources">参考来源</a>
+      </nav>
+    </main>
   );
 }

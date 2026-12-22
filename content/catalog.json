@@ -1,5 +1,5 @@
 {
-  "start": "bond-cash-flows",
+  "start": "coupon-rate",
   "topics": {
     "bonds": ["金融市场", "债券"]
   },
@@ -11,6 +11,14 @@
     "sec-coupon-payment": {
       "title": "Investor.gov · Coupon Payment",
       "url": "https://www.investor.gov/introduction-investing/investing-basics/glossary/coupon-payment"
+    },
+    "openstax-bonds": {
+      "title": "OpenStax · Principles of Finance",
+      "url": "https://openstax.org/books/principles-finance/pages/10-2-bond-valuation"
+    },
+    "finra-yield": {
+      "title": "FINRA · Understanding Bond Yield and Return",
+      "url": "https://www.finra.org/investors/insights/bond-yield-return"
     }
   }
 }

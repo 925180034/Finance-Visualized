@@ -17,6 +17,7 @@ const metadata = z.strictObject({
   titleEn: text.optional(),
   summary: text,
   topic: id,
+  order: z.number().int().positive().optional(),
   diagram: z.strictObject({ id, caption: text, alt: text }).optional(),
   sources: z.array(z.strictObject({ id, locator: text })).min(1),
   related: z.array(id).default([]),
@@ -74,5 +75,6 @@ export function readLibrary(contentDir: string, diagramDir: string) {
       }
     });
   checkLinks(lessons, catalog);
+  lessons.sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity));
   return { ...catalog, lessons };
 }

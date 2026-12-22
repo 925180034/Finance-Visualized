@@ -4,6 +4,7 @@ title: 债券现金流
 titleEn: Bond Cash Flows
 summary: 一张每年付息、到期还本的债券，持有人在哪些时间能收到多少钱？
 topic: bonds
+order: 2
 diagram:
   id: bond-cash-flows
   caption: 三年期国债的本息兑付
