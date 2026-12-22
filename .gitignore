@@ -1,0 +1,22 @@
+node_modules/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+*.log
+.env
+.env.*
+!.env.example
+.vercel/
+.DS_Store
+# 仅供本地参考的原始资料和工作草稿
+/private/
+/drafts/
+*.pdf
+next-env.d.ts
+
+# 本机安装的第三方设计工具与评审输出，复现方式见 docs/design-tools.md
+/.agents/skills/design-taste-frontend/
+/.agents/skills/impeccable/
+/.taste-skill/
+/.impeccable/
