@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="300" viewBox="0 0 880 300" role="img" aria-labelledby="title desc">
+  <title id="title">约定偿付与实际回收</title>
+  <desc id="desc">假设债务人违约后，原本应偿还的 1,000 元本金最终只收回 650 元，未收回部分为 350 元。</desc>
+  <defs><g id="book" stroke="#9dc2ff" stroke-width="2.4" fill="#111e34" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M0-18Q-14-27-33-24v48q19-3 33 6 14-9 33-6v-48q-19-3-33 6Z" fill="#213e66"/><path d="M0-18v48M-24-12l16 4M-24-2l16 4m-16 6 16 4M9 2l15-4M9 12l15-4"/><path d="M9-22V-7l6-5 6 2v-15Z" fill="#edab40"/>
+</g>
+    <g id="wallet" stroke="#9dc2ff" stroke-width="2.4" fill="#111e34" stroke-linejoin="round" stroke-linecap="round">
+  <path d="m-28-18 43-13 6 19" fill="#ffdc8c"/><rect x="-33" y="-18" width="62" height="46" rx="7" fill="#47658b"/><path d="M-29-10H27M-24 19H19" stroke-dasharray="3 5"/><rect x="6" y="-5" width="28" height="19" rx="6" fill="#503918"/><circle cx="15" cy="4" r="3" fill="#edab40"/>
+</g>
+    <g id="coins" stroke="#9dc2ff" stroke-width="2.4" fill="#111e34" stroke-linejoin="round" stroke-linecap="round">
+  <g fill="#ffdc8c" stroke="#98601c"><path d="M-25-11v33a25 8 0 0 0 50 0v-33Z" fill="#edab40"/><path d="M-25 1a25 8 0 0 0 50 0m-50 11a25 8 0 0 0 50 0" fill="none"/><ellipse cy="-11" rx="25" ry="8"/><circle cx="9" cy="-11" r="20"/><path d="m1-19 8 8 8-8m-8 8v11M1-11h16M1-6h16"/></g>
+</g></defs>
+  <rect width="880" height="300" fill="#182941"/>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle" fill="#e6eeff">
+    <text x="440" y="42" font-size="23" font-weight="600">约定偿付与实际回收</text>
+    <rect x="42" y="70" width="230" height="194" rx="12" fill="#111e34" stroke="#47658b" stroke-width="1.6"/>
+    <use href="#book" transform="translate(157 116) scale(0.96)"/>
+    <text x="157" y="188" font-size="22" font-weight="500" fill="#b3c3dd">到期应还本金</text>
+    <text x="157" y="231" font-size="29" font-weight="700" fill="#9dc2ff">1,000 元</text>
+    <rect x="325" y="70" width="230" height="194" rx="12" fill="#111e34" stroke="#47658b" stroke-width="1.6"/>
+    <use href="#wallet" transform="translate(440 116) scale(0.96)"/>
+    <text x="440" y="188" font-size="22" font-weight="500" fill="#b3c3dd">最终收回</text>
+    <text x="440" y="231" font-size="29" font-weight="700" fill="#9dc2ff">650 元</text>
+    <rect x="608" y="70" width="230" height="194" rx="12" fill="#503918" stroke="#9b743e" stroke-width="1.6"/>
+    <use href="#coins" transform="translate(723 116) scale(0.96)"/>
+    <text x="723" y="188" font-size="22" font-weight="500" fill="#b3c3dd">未收回本金</text>
+    <text x="723" y="231" font-size="29" font-weight="700" fill="#ffd486">350 元</text>
+  </g>
+</svg>

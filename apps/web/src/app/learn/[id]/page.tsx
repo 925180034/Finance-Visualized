@@ -3,7 +3,9 @@ import { notFound } from "next/navigation";
 import Markdown, { type Components } from "react-markdown";
 import { getLibrary } from "../../../library";
 import { Figure } from "../../figure";
+import { Mark } from "../../study/controls";
 import { Navigation } from "./navigation";
+import { Contents, Reading, Toolbar } from "./reading";
 
 type Props = { params: Promise<{ id: string }> };
 export const dynamicParams = false;
@@ -47,15 +49,17 @@ export default async function LessonPage({ params }: Props) {
   const related = atlas.edges
     .filter((edge) => edge.from === id || edge.to === id)
     .map((edge) => (edge.from === id ? edge.to : edge.from));
-  const contents = body.split("\n").map((line, i) =>
-    line.startsWith("## ") ? (
-      <a key={line} href={`#section-${i + 1}`}>
-        {line.slice(3)}
-      </a>
-    ) : null,
-  );
+  const sections = [
+    ...(diagram ? [{ id: "diagram", label: "核心图解" }] : []),
+    ...body
+      .split("\n")
+      .flatMap((line, i) =>
+        line.startsWith("## ") ? [{ id: `section-${i + 1}`, label: line.slice(3) }] : [],
+      ),
+    { id: "sources", label: "参考来源" },
+  ];
   return (
-    <main id="main" className="reader">
+    <Reading key={id} id={id}>
       <Navigation id={id} paths={paths} position="side" />
       <article>
         <Navigation id={id} paths={paths} position="compact" />
@@ -66,9 +70,10 @@ export default async function LessonPage({ params }: Props) {
           {title} <span lang="en">{titleEn}</span>
         </h1>
         <p className="lead">{summary}</p>
+        <Toolbar id={id} title={title} />
         {diagram && (
           <div id="diagram">
-            <Figure diagram={diagram} />
+            <Figure diagram={diagram} lesson={id} />
           </div>
         )}
         <Markdown skipHtml components={components}>
@@ -117,14 +122,13 @@ export default async function LessonPage({ params }: Props) {
         <Link className="map-return" href={`/map#${id}`}>
           在全景图中查看「{title}」的关联
         </Link>
+        <div className="finish-row">
+          <Mark id={id} kind="done" />
+          <Link href="/study">我的学习 →</Link>
+        </div>
         <Navigation id={id} paths={paths} position="bottom" />
       </article>
-      <nav className="toc" aria-label="本页目录">
-        <h2>本页目录</h2>
-        {diagram && <a href="#diagram">核心图解</a>}
-        {contents}
-        <a href="#sources">参考来源</a>
-      </nav>
-    </main>
+      <Contents sections={sections} />
+    </Reading>
   );
 }

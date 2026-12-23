@@ -1,7 +1,29 @@
 "use client";
+import { lastLesson, lessonUrl } from "@finance-visualized/knowledge/study";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { Icon } from "./study/icons";
+import { useStudy } from "./study/store";
+
+export function Resume({ lessons }: { lessons: { id: string; title: string }[] }) {
+  const data = useStudy();
+  const id = lastLesson(
+    data,
+    lessons.map((l) => l.id),
+  );
+  if (!id) return null;
+  return (
+    <div className="resume">
+      <Link href={lessonUrl(id, data.entries[id].path)}>
+        <Icon name="book" />
+        继续学习 <b>{lessons.find((l) => l.id === id)?.title}</b>
+        <Icon name="arrow" />
+      </Link>
+      <Link href="/study">我的学习</Link>
+    </div>
+  );
+}
 
 const icons: Record<string, string> = {
   money: "coins",
@@ -30,6 +52,7 @@ export function StartSearch() {
   );
 }
 export function PathPicker({ paths }: { paths: Path[] }) {
+  const { entries } = useStudy();
   const [index, setIndex] = useState(0);
   const path = paths[index];
   if (!path) return null;
@@ -64,6 +87,11 @@ export function PathPicker({ paths }: { paths: Path[] }) {
             {path.items.map(({ id, title }) => (
               <li key={id}>
                 <Link href={url(id)}>{title}</Link>
+                {entries[id]?.done && (
+                  <span className="learned" role="img" aria-label="已学完">
+                    <Icon name="check" />
+                  </span>
+                )}
               </li>
             ))}
           </ol>

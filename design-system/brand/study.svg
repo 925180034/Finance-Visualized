@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 190">
+<title>图解笔记</title><desc>翻开的笔记本上画着一组柱形图，书页间夹着金色书签。</desc>
+<defs>
+  <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M-1 1 1-1M0 5 5 0M4 6 6 4" stroke="{{blue}}" stroke-width=".8"/></pattern>
+</defs>
+<g stroke-linejoin="round" stroke-linecap="round">
+  <ellipse cx="127" cy="161" rx="120" ry="8" fill="{{edge}}" opacity=".45"/>
+  <path d="M18 86C48 6 154 5 232 63" fill="none" stroke="{{line}}" stroke-dasharray="2 5"/>
+  <g transform="rotate(-6 130 98)" stroke="{{primary}}" stroke-width="1.8">
+    <path d="M9 147 27 51Q82 40 132 67Q178 44 232 50L249 148Q195 142 141 164Q131 175 119 164Q72 143 9 147Z" fill="{{primary}}"/>
+    <path d="M12 142 29 47Q83 37 132 64Q181 39 230 46L246 143Q192 134 139 159Q129 169 120 159Q68 136 12 142Z" fill="{{ice}}"/>
+    <path d="M17 134 33 46Q86 34 132 62Q179 33 226 46L241 135Q188 127 130 156Q74 125 17 134Z" fill="{{white}}"/>
+    <path d="M23 128 41 38Q89 31 132 61L130 155Q83 118 23 128Z" fill="{{white}}"/>
+    <path d="M132 61Q178 29 222 39L236 128Q175 120 130 155Z" fill="{{white}}"/>
+    <path d="M132 62Q146 51 163 47L153 140Q139 146 130 154ZM131 63 130 154 119 146 121 56Z" stroke="none" fill="url(#hatch)" opacity=".65"/>
+    <path d="M53 57Q73 55 88 62" stroke-width="4"/>
+    <path d="M51 70Q81 68 111 84M49 78Q80 76 110 92M47 86Q78 84 109 100M45 94Q77 92 108 108M43 102Q62 101 79 105" fill="none" stroke="{{line}}" stroke-width="1.6"/>
+    <path d="M64 125Q73 126 82 128L73 177 65 163 53 173Z" fill="{{honey}}" stroke="{{ochre}}"/>
+    <path d="M65 130 58 163 66 157 72 167 78 131Z" fill="{{amber}}" stroke="none"/>
+    <path d="M159 118V96L170 93V114ZM200 108 196 48 208 46 214 107Z" fill="{{ice}}"/>
+    <path d="M159 118V96L170 93V114ZM200 108 196 48 208 46 214 107Z" fill="url(#hatch)"/>
+    <path d="M179 111 178 76 189 74 191 109Z" fill="{{honey}}" stroke="{{ochre}}"/>
+    <path d="M153 127Q188 112 222 115" fill="none"/>
+    <path d="M150 85 175 57 184 60 202 22M190 27 202 22 204 35" fill="none" stroke="{{accent}}" stroke-width="3"/>
+  </g>
+  <path d="M64 12Q64 24 53 25Q64 26 64 38Q65 26 76 25Q65 24 64 12ZM238 65Q238 73 231 74Q238 75 238 83Q239 75 246 74Q239 73 238 65Z" fill="{{amber}}" stroke="{{ochre}}"/>
+  <path d="M18 50v10m-5-5h10m112-44v10m-5-5h10" stroke="{{blue}}" stroke-width="1.8"/>
+</g>
+</svg>

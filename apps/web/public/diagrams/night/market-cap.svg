@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="300" viewBox="0 0 880 300" role="img" aria-labelledby="title desc">
+  <title id="title">同一时点的股价和股数</title>
+  <desc id="desc">同一时点，股价 20 元乘以发行在外的 500 万股，股票总市值为 1 亿元。</desc>
+  <defs><g id="ticket" stroke="#9dc2ff" stroke-width="2.4" fill="#111e34" stroke-linejoin="round" stroke-linecap="round">
+  <g transform="rotate(-16)"><path d="M-34-19H9L35 0 9 19h-43Z" fill="#503918"/><circle cx="19" r="4"/><path d="m-21-9 8 8 8-8m-8 8v12m-8-11h16m-16 5h16"/></g>
+</g>
+    <g id="stock" stroke="#9dc2ff" stroke-width="2.4" fill="#111e34" stroke-linejoin="round" stroke-linecap="round">
+  <g transform="rotate(-8)"><rect x="-32" y="-24" width="64" height="47" rx="4" fill="#213e66"/><path d="M-24-16h48v31h-48Z"/><path d="M-15-7H14M-15 1h12m-12 7h7"/><path d="m9 18-3 14 9-5 7 5-2-14" fill="#edab40"/><circle cx="14" cy="10" r="10" fill="#ffdc8c"/></g>
+</g>
+    <g id="company" stroke="#9dc2ff" stroke-width="2.4" fill="#111e34" stroke-linejoin="round" stroke-linecap="round">
+  <path fill="#47658b" d="M-31 30v-42h26v42zm25 0v-60h32v60Z"/><path d="M-6 30v-60H5v60Z" fill="#213e66"/><path d="M-36 30h72M-23-2h9m-9 10h9m-9 10h9M12-19h7m-7 10h7M12 1h7m-7 10h7m-7 10h7" fill="none"/>
+</g></defs>
+  <rect width="880" height="300" fill="#182941"/>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle" fill="#e6eeff">
+    <text x="440" y="42" font-size="23" font-weight="600">同一时点的股价和股数</text>
+    <rect x="42" y="70" width="230" height="194" rx="12" fill="#111e34" stroke="#47658b" stroke-width="1.6"/>
+    <text x="298" y="180" font-size="34" font-weight="700" fill="#99b9ff">×</text>
+    <use href="#ticket" transform="translate(157 116) scale(0.96)"/>
+    <text x="157" y="188" font-size="22" font-weight="500" fill="#b3c3dd">每股市价</text>
+    <text x="157" y="231" font-size="29" font-weight="700" fill="#9dc2ff">20 元</text>
+    <rect x="325" y="70" width="230" height="194" rx="12" fill="#111e34" stroke="#47658b" stroke-width="1.6"/>
+    <text x="581" y="180" font-size="34" font-weight="700" fill="#99b9ff">=</text>
+    <use href="#stock" transform="translate(440 116) scale(0.96)"/>
+    <text x="440" y="188" font-size="22" font-weight="500" fill="#b3c3dd">发行在外</text>
+    <text x="440" y="231" font-size="29" font-weight="700" fill="#9dc2ff">500 万股</text>
+    <rect x="608" y="70" width="230" height="194" rx="12" fill="#503918" stroke="#9b743e" stroke-width="1.6"/>
+    <use href="#company" transform="translate(723 116) scale(0.96)"/>
+    <text x="723" y="188" font-size="22" font-weight="500" fill="#b3c3dd">股票总市值</text>
+    <text x="723" y="231" font-size="29" font-weight="700" fill="#ffd486">1 亿元</text>
+  </g>
+</svg>

@@ -1,0 +1,25 @@
+const shapes = {
+  bookmark: "M6 4Q6 3 7 3H17Q18 3 18 4V21L12 17L6 21Z",
+  note: "M12 5H5Q3 5 3 7V19Q3 21 5 21H17Q19 21 19 19V13 M9 12L18 3Q19 2 20 3L21 4Q22 5 21 6L12 15L8 16Z M16 5L19 8",
+  review: "M3 10a9 9 0 1 1 1 7 M3 5V10H8 M12 7V12L15 14",
+  check: "M4 12L10 18L20 6",
+  focus: "M3 9V4H8 M16 4H21V9 M3 15V20H8 M16 20H21V15",
+  exit: "M8 4V9H3 M21 9H16V4 M3 15H8V20 M21 15H16V20",
+  home: "M2 11L12 3L22 11M5 10V21H10V14H14V21H19V10",
+  map: "M9 5a3 3 0 1 0 6 0a3 3 0 1 0-6 0 M2 18a3 3 0 1 0 6 0a3 3 0 1 0-6 0 M16 18a3 3 0 1 0 6 0a3 3 0 1 0-6 0M10 8L6 15M14 8L18 15M8 18H16",
+  book: "M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20",
+  picture:
+    "M4 4H20Q21 4 21 5V19Q21 20 20 20H4Q3 20 3 19V5Q3 4 4 4M3 16L9 10L15 16L18 13L21 16M15 9a1 1 0 1 0 2 0a1 1 0 1 0-2 0",
+  lab: "M8 3H16M10 3V10L4 19Q3 21 6 21H18Q21 21 20 19L14 10V3M8 14H16",
+  user: "M8 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0M4 21a8 7 0 0 1 16 0Z",
+  arrow: "M3 12H21L14 5M21 12L14 19",
+  close: "M5 5L19 19M5 19L19 5",
+  zoom: "M4 10a6 6 0 1 0 12 0a6 6 0 1 0-12 0M15 15L21 21M7 10H13M10 7V13",
+};
+export function Icon({ name }: { name: keyof typeof shapes }) {
+  return (
+    <svg className="study-icon" aria-hidden="true" viewBox="0 0 24 24">
+      <path d={shapes[name]} />
+    </svg>
+  );
+}

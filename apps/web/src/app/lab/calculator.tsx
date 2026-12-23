@@ -8,6 +8,7 @@ import {
   tools,
 } from "@finance-visualized/knowledge/lab";
 import { useState } from "react";
+import Amount from "../amount";
 
 type Field = {
   key: keyof Params;
@@ -224,7 +225,7 @@ export default function Calculator({ id }: { id: LabId }) {
           {result ? (
             <>
               <p>{result.label}（元）</p>
-              <strong aria-live="polite">{money(result.value)}</strong>
+              <Amount text={money(result.value)} />
               <p>{result.comparison}</p>
               <Chart id={id} result={result} />
             </>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="300" viewBox="0 0 880 300" role="img" aria-labelledby="title desc">
+  <title id="title">每股价格与账面价值对照</title>
+  <desc id="desc">在简化资产负债表中，平均每股资产 13 元，减去每股负债 5 元，得到每股净资产 8 元。</desc>
+  <defs><g id="book" stroke="#9dc2ff" stroke-width="2.4" fill="#111e34" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M0-18Q-14-27-33-24v48q19-3 33 6 14-9 33-6v-48q-19-3-33 6Z" fill="#213e66"/><path d="M0-18v48M-24-12l16 4M-24-2l16 4m-16 6 16 4M9 2l15-4M9 12l15-4"/><path d="M9-22V-7l6-5 6 2v-15Z" fill="#edab40"/>
+</g>
+    <g id="bank" stroke="#9dc2ff" stroke-width="2.4" fill="#111e34" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M-31 23H31V29H-31Z M-36 29H36V34H-36Z M-31-11H31V-5H-31Z"/><path fill="#47658b" d="M-26-5h8v28h-8zm14 0h8v28h-8zM4-5h8v28H4zm14 0h8v28h-8z"/><path fill="#213e66" d="M-36-11 0-32 36-11Z"/><circle cy="-19" r="4.5" fill="#edab40"/>
+</g>
+    <g id="company" stroke="#9dc2ff" stroke-width="2.4" fill="#111e34" stroke-linejoin="round" stroke-linecap="round">
+  <path fill="#47658b" d="M-31 30v-42h26v42zm25 0v-60h32v60Z"/><path d="M-6 30v-60H5v60Z" fill="#213e66"/><path d="M-36 30h72M-23-2h9m-9 10h9m-9 10h9M12-19h7m-7 10h7M12 1h7m-7 10h7m-7 10h7" fill="none"/>
+</g></defs>
+  <rect width="880" height="300" fill="#182941"/>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle" fill="#e6eeff">
+    <text x="440" y="42" font-size="23" font-weight="600">每股价格与账面价值对照</text>
+    <rect x="42" y="70" width="230" height="194" rx="12" fill="#111e34" stroke="#47658b" stroke-width="1.6"/>
+    <text x="298" y="180" font-size="34" font-weight="700" fill="#99b9ff">−</text>
+    <use href="#book" transform="translate(157 116) scale(0.96)"/>
+    <text x="157" y="188" font-size="22" font-weight="500" fill="#b3c3dd">每股资产</text>
+    <text x="157" y="231" font-size="29" font-weight="700" fill="#9dc2ff">13 元</text>
+    <rect x="325" y="70" width="230" height="194" rx="12" fill="#111e34" stroke="#47658b" stroke-width="1.6"/>
+    <text x="581" y="180" font-size="34" font-weight="700" fill="#99b9ff">=</text>
+    <use href="#bank" transform="translate(440 116) scale(0.96)"/>
+    <text x="440" y="188" font-size="22" font-weight="500" fill="#b3c3dd">每股负债</text>
+    <text x="440" y="231" font-size="29" font-weight="700" fill="#9dc2ff">5 元</text>
+    <rect x="608" y="70" width="230" height="194" rx="12" fill="#503918" stroke="#9b743e" stroke-width="1.6"/>
+    <use href="#company" transform="translate(723 116) scale(0.96)"/>
+    <text x="723" y="188" font-size="22" font-weight="500" fill="#b3c3dd">每股净资产</text>
+    <text x="723" y="231" font-size="29" font-weight="700" fill="#ffd486">8 元</text>
+  </g>
+</svg>

@@ -2,6 +2,8 @@
 
 [DESIGN.md](../DESIGN.md) 中的 `colors` 同时生成网站的 CSS 变量和可独立下载的 SVG。页面通过 `var(--primary)` 引用主色，图解中写 `{{primary}}`。图稿、符号和品牌插图都保留在这个目录。
 
+`npm run diagrams` 使用 `night` 覆盖相应颜色，把同一份模板的深色版写入 `apps/web/public/diagrams/night/`。两种配色共用一组读图提示。调整图中对象或数字时，同步核对 [diagram-guide.ts](../apps/web/src/app/diagram-guide.ts) 里对应 ID 的矩形范围和讲解顺序。坐标按 880 × 300 的画布填写。未配置提示的新图仍可查看、收藏和下载。
+
 ## 两种图稿来源
 
 `templates/` 下每个图解 ID 只选一种源文件。需要精细布局时直接编写带变量的 SVG。三项式图解用 JSON 表达数据，由 [graphic.ts](../packages/knowledge/graphic.ts) 排版，参考[市盈率](templates/pe-ratio.json)。两者均由 `npm run diagrams` 生成独立图。图题和替代文字在 JSON 与正文中保持一致。

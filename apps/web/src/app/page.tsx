@@ -2,7 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { getLibrary } from "../library";
 import { Experiment } from "./experiment";
-import { PathPicker, StartSearch } from "./start";
+import { Plate } from "./plate";
+import { PathPicker, Resume, StartSearch } from "./start";
 import "./home.css";
 
 export default function Home() {
@@ -17,6 +18,17 @@ export default function Home() {
   return (
     <main id="main">
       <section className="opening">
+        <svg className="street" aria-hidden="true" viewBox="0 0 460 370">
+          <use href="/left.svg#street" />
+          <use className="front-coin" href="/left.svg#front-coin" />
+          <use href="/left.svg#glints" />
+        </svg>
+        <svg className="market" aria-hidden="true" viewBox="0 0 460 370">
+          <use href="/right.svg#market" />
+          <use className="trend" href="/right.svg#curve" />
+          <use href="/right.svg#quotes" />
+          <use className="airplane" href="/right.svg#plane" />
+        </svg>
         <div className="intro">
           <h1>
             用图解，读懂<span>金融</span>
@@ -34,6 +46,7 @@ export default function Home() {
         </div>
       </section>
       <div className="shelf">
+        <Resume lessons={lessons.map(({ id, title }) => ({ id, title }))} />
         <section id="paths">
           <div className="heading">
             <h2>专题学习</h2>
@@ -52,13 +65,7 @@ export default function Home() {
               if (!lesson?.diagram) return null;
               return (
                 <Link key={id} href={`/learn/${id}`}>
-                  <Image
-                    unoptimized
-                    width={880}
-                    height={300}
-                    src={`/diagrams/${lesson.diagram.id}.svg`}
-                    alt={lesson.diagram.alt}
-                  />
+                  <Plate id={lesson.diagram.id} alt={lesson.diagram.alt} />
                   <h3>{lesson.title}</h3>
                   <p>{lesson.summary}</p>
                 </Link>

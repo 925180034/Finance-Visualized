@@ -24,3 +24,23 @@
   --bronze: #66390e;
   --faint: #e3cc9c;
 }
+:root[data-theme="dark"] {
+  --ink: #e6eeff;
+  --deep: #f1f5ff;
+  --muted: #b3c3dd;
+  --white: #111e34;
+  --rule: #334863;
+  --primary: #9dc2ff;
+  --gold: #ffd486;
+  --accent: #e7b360;
+  --canvas: #162945;
+  --paper: #1a2d48;
+  --selection: #434f73;
+  --mist: #182941;
+  --line: #87a8d8;
+  --edge: #47658b;
+  --ice: #213e66;
+  --blue: #99b9ff;
+  --sand: #503918;
+  --faint: #9b743e;
+}

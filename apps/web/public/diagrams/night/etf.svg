@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="300" viewBox="0 0 880 300" role="img" aria-labelledby="title desc">
+  <title id="title">一份 ETF 的两种价格</title>
+  <desc id="desc">假设按可比时点的每份净值 2 元和市场价格 2.04 元计算，溢价率为 2%。</desc>
+  <defs><g id="book" stroke="#9dc2ff" stroke-width="2.4" fill="#111e34" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M0-18Q-14-27-33-24v48q19-3 33 6 14-9 33-6v-48q-19-3-33 6Z" fill="#213e66"/><path d="M0-18v48M-24-12l16 4M-24-2l16 4m-16 6 16 4M9 2l15-4M9 12l15-4"/><path d="M9-22V-7l6-5 6 2v-15Z" fill="#edab40"/>
+</g>
+    <g id="ticket" stroke="#9dc2ff" stroke-width="2.4" fill="#111e34" stroke-linejoin="round" stroke-linecap="round">
+  <g transform="rotate(-16)"><path d="M-34-19H9L35 0 9 19h-43Z" fill="#503918"/><circle cx="19" r="4"/><path d="m-21-9 8 8 8-8m-8 8v12m-8-11h16m-16 5h16"/></g>
+</g>
+    <g id="percent" stroke="#9dc2ff" stroke-width="2.4" fill="#111e34" stroke-linejoin="round" stroke-linecap="round">
+  <circle r="31" fill="#ffdc8c"/><circle cx="-10" cy="-10" r="6"/><circle cx="10" cy="10" r="6"/><path d="M-12 15 12-15" stroke-width="4"/>
+</g></defs>
+  <rect width="880" height="300" fill="#182941"/>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle" fill="#e6eeff">
+    <text x="440" y="42" font-size="23" font-weight="600">一份 ETF 的两种价格</text>
+    <rect x="42" y="70" width="230" height="194" rx="12" fill="#111e34" stroke="#47658b" stroke-width="1.6"/>
+    <use href="#book" transform="translate(157 116) scale(0.96)"/>
+    <text x="157" y="188" font-size="22" font-weight="500" fill="#b3c3dd">每份净值</text>
+    <text x="157" y="231" font-size="29" font-weight="700" fill="#9dc2ff">2.00 元</text>
+    <rect x="325" y="70" width="230" height="194" rx="12" fill="#111e34" stroke="#47658b" stroke-width="1.6"/>
+    <use href="#ticket" transform="translate(440 116) scale(0.96)"/>
+    <text x="440" y="188" font-size="22" font-weight="500" fill="#b3c3dd">市场成交价</text>
+    <text x="440" y="231" font-size="29" font-weight="700" fill="#9dc2ff">2.04 元</text>
+    <rect x="608" y="70" width="230" height="194" rx="12" fill="#503918" stroke="#9b743e" stroke-width="1.6"/>
+    <use href="#percent" transform="translate(723 116) scale(0.96)"/>
+    <text x="723" y="188" font-size="22" font-weight="500" fill="#b3c3dd">相对净值</text>
+    <text x="723" y="231" font-size="29" font-weight="700" fill="#ffd486">溢价 2%</text>
+  </g>
+</svg>

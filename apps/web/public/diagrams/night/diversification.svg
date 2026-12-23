@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="300" viewBox="0 0 880 300" role="img" aria-labelledby="title desc">
+  <title id="title">同一只股票下跌时的两种持仓</title>
+  <desc id="desc">假设某只股票下跌 20%，其他资产价格不变。全部持有它的组合损失 20%，只持有一半的组合损失 10%。</desc>
+  <defs><g id="stock" stroke="#9dc2ff" stroke-width="2.4" fill="#111e34" stroke-linejoin="round" stroke-linecap="round">
+  <g transform="rotate(-8)"><rect x="-32" y="-24" width="64" height="47" rx="4" fill="#213e66"/><path d="M-24-16h48v31h-48Z"/><path d="M-15-7H14M-15 1h12m-12 7h7"/><path d="m9 18-3 14 9-5 7 5-2-14" fill="#edab40"/><circle cx="14" cy="10" r="10" fill="#ffdc8c"/></g>
+</g>
+    <g id="wallet" stroke="#9dc2ff" stroke-width="2.4" fill="#111e34" stroke-linejoin="round" stroke-linecap="round">
+  <path d="m-28-18 43-13 6 19" fill="#ffdc8c"/><rect x="-33" y="-18" width="62" height="46" rx="7" fill="#47658b"/><path d="M-29-10H27M-24 19H19" stroke-dasharray="3 5"/><rect x="6" y="-5" width="28" height="19" rx="6" fill="#503918"/><circle cx="15" cy="4" r="3" fill="#edab40"/>
+</g>
+    <g id="fund" stroke="#9dc2ff" stroke-width="2.4" fill="#111e34" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M-3-28a30 30 0 1 0 30 30H-3Z" fill="#47658b"/><path d="M3-34a30 30 0 0 1 30 30H3Z" fill="#ffdc8c"/><path d="M-3 2l-21 21A30 30 0 0 0 27 2Z" fill="#213e66"/>
+</g></defs>
+  <rect width="880" height="300" fill="#182941"/>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle" fill="#e6eeff">
+    <text x="440" y="42" font-size="23" font-weight="600">同一只股票下跌时的两种持仓</text>
+    <rect x="42" y="70" width="230" height="194" rx="12" fill="#111e34" stroke="#47658b" stroke-width="1.6"/>
+    <use href="#stock" transform="translate(157 116) scale(0.96)"/>
+    <text x="157" y="188" font-size="22" font-weight="500" fill="#b3c3dd">个股下跌</text>
+    <text x="157" y="231" font-size="29" font-weight="700" fill="#9dc2ff">20%</text>
+    <rect x="325" y="70" width="230" height="194" rx="12" fill="#111e34" stroke="#47658b" stroke-width="1.6"/>
+    <use href="#wallet" transform="translate(440 116) scale(0.96)"/>
+    <text x="440" y="188" font-size="22" font-weight="500" fill="#b3c3dd">全部持有该股</text>
+    <text x="440" y="231" font-size="29" font-weight="700" fill="#9dc2ff">组合跌 20%</text>
+    <rect x="608" y="70" width="230" height="194" rx="12" fill="#503918" stroke="#9b743e" stroke-width="1.6"/>
+    <use href="#fund" transform="translate(723 116) scale(0.96)"/>
+    <text x="723" y="188" font-size="22" font-weight="500" fill="#b3c3dd">该股占一半</text>
+    <text x="723" y="231" font-size="29" font-weight="700" fill="#ffd486">组合跌 10%</text>
+  </g>
+</svg>

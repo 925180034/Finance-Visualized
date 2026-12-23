@@ -130,8 +130,9 @@ footer,
 }
 .bar nav {
   height: 100%;
-  margin-left: 22px;
-  gap: 36px;
+  margin-left: 10px;
+  gap: clamp(16px, 2.1vw, 34px);
+  white-space: nowrap;
 }
 :where(.bar nav) a {
   height: 100%;
@@ -168,18 +169,13 @@ footer,
 }
 .search kbd {
   font: 12px / 1.6 system-ui;
-  margin-left: 40px;
+  margin-left: 18px;
   border: 1px solid var(--rule);
   padding: 0 5px;
   border-radius: 4px;
   background: var(--white);
 }
-.menu {
-  place-items: center;
-  color: var(--ink);
-  padding: 8px;
-  display: none;
-}
+
 .begin {
   width: fit-content;
   background: var(--primary);
@@ -555,8 +551,8 @@ body:has(dialog[open]) {
     gap: 22px;
   }
   .bar nav {
-    margin-left: 14px;
-    gap: 25px;
+    margin-left: 4px;
+    gap: 16px;
   }
   .search kbd {
     margin-left: 10px;
@@ -713,9 +709,7 @@ body:has(dialog[open]) {
   :root {
     --page: calc(100% - 28px);
   }
-  .bar nav {
-    gap: 11px;
-  }
+
   .bar {
     gap: 6px;
   }
@@ -735,31 +729,11 @@ body:has(dialog[open]) {
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --ink: #e6eeff;
-  --deep: #f1f5ff;
-  --muted: #b3c3dd;
-  --white: #111e34;
-  --rule: #334863;
-  --primary: #9dc2ff;
-  --gold: #ffd486;
-  --accent: #e7b360;
-  --canvas: #162945;
-  --paper: #1a2d48;
-  --selection: #434f73;
-  --mist: #182941;
-  --line: #87a8d8;
-  --edge: #47658b;
-  --ice: #213e66;
-  --blue: #99b9ff;
-  --sand: #503918;
 }
-:root[data-theme="dark"] :is(.opening)::before,
-:root[data-theme="dark"] :is(.opening)::after {
+:root[data-theme="dark"] :is(.street, .market) {
   opacity: 0.78;
 }
-:root[data-theme="dark"] :is(.diagram, .featured img, .canvas img) {
-  filter: brightness(0.88);
-}
+
 dialog {
   background: var(--white);
 }
@@ -780,13 +754,13 @@ dialog {
 .site-end a {
   margin-left: auto;
 }
-@media (max-width: 960px) {
+@media (max-width: 1020px) {
   .bar {
     gap: 12px;
   }
   .bar nav {
-    gap: 18px;
-    margin-left: 4px;
+    gap: 14px;
+    margin-left: 0;
   }
   .search kbd,
   .search span {
@@ -794,11 +768,6 @@ dialog {
   }
 }
 @media (max-width: 780px) {
-  .mast {
-    position: relative;
-    z-index: 2;
-    background: var(--white);
-  }
   .bar {
     height: 64px;
     gap: 6px;
@@ -808,28 +777,6 @@ dialog {
     border: none;
     background: none;
     color: var(--ink);
-  }
-  .menu {
-    display: grid;
-  }
-  .bar nav {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    width: 100%;
-    margin: 0;
-    padding: 10px 22px 18px;
-    height: auto;
-    background: var(--white);
-    display: none;
-    box-shadow: 0 12px 18px #10295420;
-  }
-  .bar nav[data-open="true"] {
-    display: block;
-  }
-  .bar nav a {
-    padding: 10px 0;
-    font-size: 16px;
   }
   .site-end span {
     order: 3;

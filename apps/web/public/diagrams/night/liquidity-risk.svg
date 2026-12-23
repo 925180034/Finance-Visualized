@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="300" viewBox="0 0 880 300" role="img" aria-labelledby="title desc">
+  <title id="title">卖单遇上两档买盘</title>
+  <desc id="desc">立即卖出 1,000 股，400 股按 10 元成交，剩下 600 股按 9.80 元成交，合计 9,880 元。</desc>
+  <defs><g id="ticket" stroke="#9dc2ff" stroke-width="2.4" fill="#111e34" stroke-linejoin="round" stroke-linecap="round">
+  <g transform="rotate(-16)"><path d="M-34-19H9L35 0 9 19h-43Z" fill="#503918"/><circle cx="19" r="4"/><path d="m-21-9 8 8 8-8m-8 8v12m-8-11h16m-16 5h16"/></g>
+</g>
+    <g id="wallet" stroke="#9dc2ff" stroke-width="2.4" fill="#111e34" stroke-linejoin="round" stroke-linecap="round">
+  <path d="m-28-18 43-13 6 19" fill="#ffdc8c"/><rect x="-33" y="-18" width="62" height="46" rx="7" fill="#47658b"/><path d="M-29-10H27M-24 19H19" stroke-dasharray="3 5"/><rect x="6" y="-5" width="28" height="19" rx="6" fill="#503918"/><circle cx="15" cy="4" r="3" fill="#edab40"/>
+</g></defs>
+  <rect width="880" height="300" fill="#182941"/>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle" fill="#e6eeff">
+    <text x="440" y="42" font-size="23" font-weight="600">卖单遇上两档买盘</text>
+    <rect x="510" y="127" width="320" height="86" rx="12" fill="#503918" stroke="#9b743e" stroke-width="1.6"/>
+    <use href="#wallet" transform="translate(562 171) scale(0.86)"/>
+    <text x="705" y="160" font-size="20" font-weight="500" fill="#b3c3dd">合计成交</text>
+    <text x="705" y="193" font-size="25" font-weight="700" fill="#ffd486">9,880 元</text>
+    <rect x="50" y="70" width="320" height="86" rx="12" fill="#111e34" stroke="#47658b" stroke-width="1.6"/>
+    <use href="#ticket" transform="translate(102 114) scale(0.86)"/>
+    <text x="245" y="103" font-size="20" font-weight="500" fill="#b3c3dd">第一档 400 股</text>
+    <text x="245" y="136" font-size="25" font-weight="700" fill="#9dc2ff">每股 10 元</text>
+    <rect x="50" y="183" width="320" height="86" rx="12" fill="#111e34" stroke="#47658b" stroke-width="1.6"/>
+    <use href="#ticket" transform="translate(102 227) scale(0.86)"/>
+    <text x="245" y="216" font-size="20" font-weight="500" fill="#b3c3dd">第二档 600 股</text>
+    <text x="245" y="249" font-size="24" font-weight="700" fill="#9dc2ff">每股 9.80 元</text>
+    <path d="M370 113H440V226H370M440 170H510" fill="none" stroke="#99b9ff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+</svg>

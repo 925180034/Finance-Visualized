@@ -6,7 +6,10 @@ import { checkSvg, renderSvg } from "./svg.ts";
 
 const check = process.argv.includes("--check");
 const read = (path: string) => readFileSync(path, "utf8").replaceAll("\r\n", "\n");
-const colors: Record<string, string> = parse(read("DESIGN.md").split("---")[1]).colors;
+const {
+  colors,
+  night,
+}: Record<string, Record<string, string>> = parse(read("DESIGN.md").split("---")[1]);
 const target = "apps/web/public/diagrams";
 function collection(dir: string): Record<string, string> {
   const root = `design-system/${dir}`;
@@ -27,18 +30,21 @@ for (const file of readdirSync("design-system/templates").filter((name) =>
   templates[key] = graphicTemplate(spec);
 }
 const files = new Map<string, string>();
-const vars = Object.entries(colors).map(([key, value]) => {
-  if (!/^[a-z][a-z0-9-]*$/.test(key) || !/^#[0-9a-f]{6}$/.test(value))
-    throw new Error(`请检查颜色 ${key}`);
-  return `  --${key}: ${value};`;
-});
+const vars = (palette: Record<string, string>) =>
+  Object.entries(palette)
+    .map(([key, value]) => {
+      if (!/^[a-z][a-z0-9-]*$/.test(key) || !/^#[0-9a-f]{6}$/.test(value))
+        throw new Error(`请检查颜色 ${key}`);
+      return `  --${key}: ${value};`;
+    })
+    .join("\n");
 files.set(
   "apps/web/src/app/palette.css",
-  `/* 从 DESIGN.md 生成，执行 npm run diagrams 更新。 */\n:root {\n${vars.join("\n")}\n}\n`,
+  `/* 从 DESIGN.md 生成，执行 npm run diagrams 更新。 */\n:root {\n${vars(colors)}\n}\n:root[data-theme="dark"] {\n${vars(night)}\n}\n`,
 );
-function add(path: string, template: string, icon = false) {
+function add(path: string, template: string, icon = false, palette = colors) {
   try {
-    const svg = renderSvg(template, colors, symbols);
+    const svg = renderSvg(template, palette, symbols);
     checkSvg(svg, icon);
     files.set(path, svg);
   } catch (error) {
@@ -47,14 +53,19 @@ function add(path: string, template: string, icon = false) {
 }
 for (const [id, template] of Object.entries(examples))
   add(`design-system/examples/${id}.svg`, template);
-for (const [id, template] of Object.entries(templates)) add(`${target}/${id}.svg`, template);
+const dark = { ...colors, ...night };
+for (const [id, template] of Object.entries(templates)) {
+  add(`${target}/${id}.svg`, template);
+  add(`${target}/night/${id}.svg`, template, false, dark);
+}
 add("apps/web/src/app/icon.svg", read("design-system/brand/icon.svg"), true);
 add("apps/web/public/bond.svg", read("design-system/brand/bond.svg"));
-for (const side of ["left", "right"])
-  add(`apps/web/public/${side}.svg`, read(`design-system/brand/${side}.svg`));
+for (const name of ["left", "right", "study"])
+  add(`apps/web/public/${name}.svg`, read(`design-system/brand/${name}.svg`));
 if (!check) {
   mkdirSync("design-system/examples", { recursive: true });
   mkdirSync(target, { recursive: true });
+  mkdirSync(`${target}/night`, { recursive: true });
   mkdirSync("apps/web/public/symbols", { recursive: true });
 }
 for (const [name, fragment] of Object.entries(symbols)) {
@@ -65,10 +76,11 @@ for (const [name, fragment] of Object.entries(symbols)) {
     true,
   );
 }
-for (const file of readdirSync(target)) {
-  if (file.endsWith(".svg") && !files.has(`${target}/${file}`))
-    throw new Error(`${file} 缺少对应的源模板`);
-}
+for (const folder of [target, `${target}/night`])
+  for (const file of readdirSync(folder)) {
+    if (file.endsWith(".svg") && !files.has(`${folder}/${file}`))
+      throw new Error(`${file} 缺少对应的源模板`);
+  }
 for (const [path, content] of files) {
   if (existsSync(path) && read(path) === content) continue;
   if (check) throw new Error(`${path} 与源文件不同步，请执行 npm run diagrams`);

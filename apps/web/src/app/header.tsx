@@ -4,34 +4,34 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
+import Finder, { type SearchItem } from "./finder";
+import { Icon } from "./study/icons";
 import ThemeSwitch from "./theme-switch";
 
-type Entry = { id: string; title: string; titleEn?: string; terms: string[]; keywords: string };
-
-export default function Header({ index }: { index: Entry[] }) {
+export default function Header({ index }: { index: SearchItem[] }) {
   const path = usePathname();
+  const [topics, setTopics] = useState(false);
+  useEffect(() => {
+    if (path !== "/") {
+      setTopics(false);
+      return;
+    }
+    function sync() {
+      const section = document.getElementById("paths")?.getBoundingClientRect();
+      setTopics(!!section && section.top <= 90 && section.bottom > 90);
+    }
+    sync();
+    window.addEventListener("scroll", sync, { passive: true });
+    return () => window.removeEventListener("scroll", sync);
+  }, [path]);
   const modal = useRef<HTMLDialogElement>(null);
-  const input = useRef<HTMLInputElement>(null);
-  const [query, setQuery] = useState("");
-  const [menu, setMenu] = useState(false);
-  const inputText = query.trim().toLowerCase();
-  function rank(item: Entry) {
-    if (!inputText) return 0;
-    if (item.terms.includes(inputText)) return 3;
-    if (item.terms.some((term) => term.startsWith(inputText))) return 2;
-    return Number(item.terms.some((term) => term.includes(inputText)));
-  }
-  const matches = index
-    .filter((item) => inputText.split(/\s+/).every((part) => item.keywords.includes(part)))
-    .sort((a, b) => rank(b) - rank(a));
-
   const search = useCallback(() => {
     if (!modal.current?.open) modal.current?.showModal();
-    input.current?.focus();
+    modal.current?.querySelector("input")?.focus();
   }, []);
   useEffect(() => {
     function key(e: KeyboardEvent) {
-      if (e.key === "Escape") setMenu(false);
+      if (document.querySelector("dialog[open]")) return;
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         search();
@@ -44,43 +44,40 @@ export default function Header({ index }: { index: Entry[] }) {
     <>
       <header className="mast">
         <div className="bar">
-          <Link onClick={() => setMenu(false)} className="brand" href="/">
+          <Link className="brand" href="/">
             <Image src="/icon.svg" width={35} height={35} unoptimized alt="" />
             图解金融
           </Link>
-          <nav aria-label="主导航" id="navigation" data-open={menu}>
-            {[
-              ["/", "首页"],
-              ["/map", "知识全景"],
-              ["/#paths", "专题学习"],
-              ["/gallery", "图解图库"],
-              ["/lab", "金融实验室"],
-            ].map(([url, name]) => (
+          <nav aria-label="主导航" id="navigation">
+            {(
+              [
+                ["/", "首页", "首页", "home"],
+                ["/map", "知识全景", "全景", "map"],
+                ["/#paths", "专题学习", "专题", "book"],
+                ["/gallery", "图解图库", "图库", "picture"],
+                ["/lab", "金融实验室", "实验室", "lab"],
+                ["/study", "我的学习", "我的", "user"],
+              ] as const
+            ).map(([url, name, short, icon]) => (
               <Link
                 key={url}
-                onClick={() => setMenu(false)}
+                aria-label={name}
                 href={url}
                 aria-current={
-                  path === url || path.startsWith(`${url}/`)
+                  (path === url && !topics) || path.startsWith(`${url}/`)
                     ? "page"
-                    : path.startsWith("/learn/") && url === "/#paths"
+                    : (topics || path.startsWith("/learn/")) && url === "/#paths"
                       ? "location"
                       : undefined
                 }
               >
-                {name}
+                <Icon name={icon} />
+                <span>{name}</span>
+                <span>{short}</span>
               </Link>
             ))}
           </nav>
-          <button
-            type="button"
-            className="search"
-            onClick={() => {
-              setMenu(false);
-              search();
-            }}
-            aria-label="搜索知识点"
-          >
+          <button type="button" className="search" onClick={search} aria-label="搜索知识点">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <circle cx="10.5" cy="10.5" r="7" />
               <path d="m16 16 5 5" />
@@ -89,48 +86,9 @@ export default function Header({ index }: { index: Entry[] }) {
             <kbd>Ctrl K</kbd>
           </button>
           <ThemeSwitch />
-          <button
-            type="button"
-            className="menu"
-            aria-controls="navigation"
-            aria-expanded={menu}
-            aria-label="导航菜单"
-            onClick={() => setMenu(!menu)}
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d={menu ? "M5 5L19 19M19 5L5 19" : "M2 5h20M2 12h20M2 19h20"} />
-            </svg>
-          </button>
         </div>
       </header>
-      <dialog className="finder" ref={modal} onClose={() => setQuery("")} aria-label="搜索知识点">
-        <div className="query">
-          <input
-            type="search"
-            ref={input}
-            aria-label="输入关键词"
-            placeholder="搜索中文、英文或正文"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" && !e.nativeEvent.isComposing)
-                modal.current?.querySelector<HTMLAnchorElement>("a")?.click();
-            }}
-          />
-          <button type="button" onClick={() => modal.current?.close()}>
-            关闭
-          </button>
-        </div>
-        <div aria-live="polite">
-          {matches.length === 0 && <p>没有匹配的知识点。试试“票息”或“YTM”。</p>}
-          {matches.map((item) => (
-            <Link key={item.id} href={`/learn/${item.id}`} onClick={() => modal.current?.close()}>
-              {item.title}
-              <span>{item.titleEn}</span>
-            </Link>
-          ))}
-        </div>
-      </dialog>
+      <Finder index={index} modal={modal} />
     </>
   );
 }

@@ -16,6 +16,7 @@ export default function ThemeSwitch() {
       const next = root.dataset.theme !== "dark";
       const mode = next ? "dark" : "light";
       root.dataset.theme = mode;
+      window.dispatchEvent(new Event("finance-theme"));
       setDark(next);
       try {
         localStorage.setItem("finance-mode", mode);

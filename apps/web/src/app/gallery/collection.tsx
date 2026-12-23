@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Figure } from "../figure";
+import { StorageNotice } from "../study/controls";
 
 type Props = {
   items: { id: string; title: string; diagram: { caption: string; id: string; alt: string } }[];
@@ -26,6 +27,7 @@ export default function Collection({ items, paths }: Props) {
         ))}
         <span aria-live="polite">共 {visible.length} 张</span>
       </div>
+      <StorageNotice />
       <div className="plates">
         {visible.map(({ id, title, diagram }) => (
           <section key={id}>
@@ -33,7 +35,7 @@ export default function Collection({ items, paths }: Props) {
               <h2>{title}</h2>
               <Link href={`/learn/${id}${selected ? `?path=${selected}` : ""}`}>阅读讲解 →</Link>
             </div>
-            <Figure diagram={diagram} />
+            <Figure diagram={diagram} lesson={id} />
           </section>
         ))}
       </div>

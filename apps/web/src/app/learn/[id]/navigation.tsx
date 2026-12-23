@@ -2,10 +2,13 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense } from "react";
+import { Icon } from "../../study/icons";
+import { useStudy } from "../../study/store";
 
 type Route = { id: string; title: string; items: { id: string; title: string }[] };
 type Props = { id: string; paths: Route[]; position: "side" | "compact" | "bottom" };
 function Menu({ id, position, path }: Omit<Props, "paths"> & { path: Route }) {
+  const { entries } = useStudy();
   const index = path.items.findIndex((item) => item.id === id);
   const href = (key: string) => `/learn/${key}${path.id ? `?path=${path.id}` : ""}`;
   const prev = path.items[index - 1],
@@ -37,6 +40,11 @@ function Menu({ id, position, path }: Omit<Props, "paths"> & { path: Route }) {
     <Link key={item.id} href={href(item.id)} aria-current={item.id === id ? "page" : undefined}>
       <span>{String(i + 1).padStart(2, "0")}</span>
       {item.title}
+      {entries[item.id]?.done && (
+        <span className="learned" role="img" aria-label="已学完">
+          <Icon name="check" />
+        </span>
+      )}
     </Link>
   ));
   if (position === "compact")

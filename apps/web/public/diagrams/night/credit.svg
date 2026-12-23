@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="300" viewBox="0 0 880 300" role="img" aria-labelledby="title desc">
+  <title id="title">借款和还款的资金方向</title>
+  <desc id="desc">出借人今天交付 1,000 元。假设一年期满偿还本金和 50 元利息，1,050 元流回出借人。</desc>
+  <defs><g id="bank" stroke="#9dc2ff" stroke-width="2.4" fill="#111e34" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M-31 23H31V29H-31Z M-36 29H36V34H-36Z M-31-11H31V-5H-31Z"/><path fill="#47658b" d="M-26-5h8v28h-8zm14 0h8v28h-8zM4-5h8v28H4zm14 0h8v28h-8z"/><path fill="#213e66" d="M-36-11 0-32 36-11Z"/><circle cy="-19" r="4.5" fill="#edab40"/>
+</g>
+    <g id="person" stroke="#9dc2ff" stroke-width="2.4" fill="#111e34" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M-29 29q2-24 29-24t29 24v3h-58Z" fill="#47658b"/><circle cy="-14" r="15"/><path d="M-14-17q12 4 21-9l8 10Q14-30 0-30t-14 13" fill="#9dc2ff"/><path d="m-6 6 6 7 6-7-2 25h-8Z" fill="#ffdc8c"/>
+</g>
+    <g id="coins" stroke="#9dc2ff" stroke-width="2.4" fill="#111e34" stroke-linejoin="round" stroke-linecap="round">
+  <g fill="#ffdc8c" stroke="#98601c"><path d="M-25-11v33a25 8 0 0 0 50 0v-33Z" fill="#edab40"/><path d="M-25 1a25 8 0 0 0 50 0m-50 11a25 8 0 0 0 50 0" fill="none"/><ellipse cy="-11" rx="25" ry="8"/><circle cx="9" cy="-11" r="20"/><path d="m1-19 8 8 8-8m-8 8v11M1-11h16M1-6h16"/></g>
+</g></defs>
+  <rect width="880" height="300" fill="#182941"/>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle" fill="#e6eeff">
+    <text x="440" y="42" font-size="23" font-weight="600">借款和还款的资金方向</text>
+    <path d="M234 116h129l-10-8m10 8-10 8" fill="none" stroke="#99b9ff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+    <use href="#bank" transform="translate(157 116) scale(0.96)"/>
+    <text x="157" y="188" font-size="22" font-weight="500" fill="#b3c3dd">出借人</text>
+    <text x="157" y="231" font-size="22" font-weight="700" fill="#9dc2ff">出借 1,000 元</text>
+    <path d="M517 116h129l-10-8m10 8-10 8" fill="none" stroke="#99b9ff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+    <use href="#person" transform="translate(440 116) scale(0.96)"/>
+    <text x="440" y="188" font-size="22" font-weight="500" fill="#b3c3dd">借款人</text>
+    <text x="440" y="231" font-size="29" font-weight="700" fill="#9dc2ff">一年后归还</text>
+    <use href="#coins" transform="translate(723 116) scale(0.96)"/>
+    <text x="723" y="188" font-size="22" font-weight="500" fill="#b3c3dd">本金加利息</text>
+    <text x="723" y="231" font-size="29" font-weight="700" fill="#ffd486">1,050 元</text>
+    <path d="M723 246V271H157V246l-8 9m8-9 8 9" fill="none" stroke="#99b9ff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+</svg>

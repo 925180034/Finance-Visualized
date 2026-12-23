@@ -2,6 +2,7 @@
 import { bond, payments, price } from "@finance-visualized/knowledge/bond";
 import Link from "next/link";
 import { useState } from "react";
+import Amount from "./amount";
 
 const money = (n: number) =>
   n.toLocaleString("zh-CN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -33,7 +34,7 @@ export function Experiment() {
         <span>6%</span>
       </div>
       <p className="result">起息日理论价格（元）</p>
-      <strong aria-live="polite">{money(price(rate))}</strong>
+      <Amount text={money(price(rate))} />
       <details>
         <summary>查看折现过程</summary>
         {payments(rate).map((p) => (

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="300" viewBox="0 0 880 300" role="img" aria-labelledby="title desc">
+  <title id="title">从总股数看持股比例</title>
+  <desc id="desc">假设公司只有同权普通股，发行在外一万股，持有一百股对应百分之一的权益。</desc>
+  <defs><g id="stock" stroke="#9dc2ff" stroke-width="2.4" fill="#111e34" stroke-linejoin="round" stroke-linecap="round">
+  <g transform="rotate(-8)"><rect x="-32" y="-24" width="64" height="47" rx="4" fill="#213e66"/><path d="M-24-16h48v31h-48Z"/><path d="M-15-7H14M-15 1h12m-12 7h7"/><path d="m9 18-3 14 9-5 7 5-2-14" fill="#edab40"/><circle cx="14" cy="10" r="10" fill="#ffdc8c"/></g>
+</g>
+    <g id="company" stroke="#9dc2ff" stroke-width="2.4" fill="#111e34" stroke-linejoin="round" stroke-linecap="round">
+  <path fill="#47658b" d="M-31 30v-42h26v42zm25 0v-60h32v60Z"/><path d="M-6 30v-60H5v60Z" fill="#213e66"/><path d="M-36 30h72M-23-2h9m-9 10h9m-9 10h9M12-19h7m-7 10h7M12 1h7m-7 10h7m-7 10h7" fill="none"/>
+</g>
+    <g id="person" stroke="#9dc2ff" stroke-width="2.4" fill="#111e34" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M-29 29q2-24 29-24t29 24v3h-58Z" fill="#47658b"/><circle cy="-14" r="15"/><path d="M-14-17q12 4 21-9l8 10Q14-30 0-30t-14 13" fill="#9dc2ff"/><path d="m-6 6 6 7 6-7-2 25h-8Z" fill="#ffdc8c"/>
+</g></defs>
+  <rect width="880" height="300" fill="#182941"/>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle" fill="#e6eeff">
+    <text x="440" y="42" font-size="23" font-weight="600">从总股数看持股比例</text>
+    <rect x="42" y="70" width="230" height="194" rx="12" fill="#111e34" stroke="#47658b" stroke-width="1.6"/>
+    <text x="298" y="180" font-size="34" font-weight="700" fill="#99b9ff">÷</text>
+    <use href="#stock" transform="translate(157 116) scale(0.96)"/>
+    <text x="157" y="188" font-size="22" font-weight="500" fill="#b3c3dd">持有股数</text>
+    <text x="157" y="231" font-size="29" font-weight="700" fill="#9dc2ff">100 股</text>
+    <rect x="325" y="70" width="230" height="194" rx="12" fill="#111e34" stroke="#47658b" stroke-width="1.6"/>
+    <text x="581" y="180" font-size="34" font-weight="700" fill="#99b9ff">=</text>
+    <use href="#company" transform="translate(440 116) scale(0.96)"/>
+    <text x="440" y="188" font-size="22" font-weight="500" fill="#b3c3dd">发行在外</text>
+    <text x="440" y="231" font-size="28" font-weight="700" fill="#9dc2ff">10,000 股</text>
+    <rect x="608" y="70" width="230" height="194" rx="12" fill="#503918" stroke="#9b743e" stroke-width="1.6"/>
+    <use href="#person" transform="translate(723 116) scale(0.96)"/>
+    <text x="723" y="188" font-size="22" font-weight="500" fill="#b3c3dd">持股比例</text>
+    <text x="723" y="231" font-size="29" font-weight="700" fill="#ffd486">1%</text>
+  </g>
+</svg>

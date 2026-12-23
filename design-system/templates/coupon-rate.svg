@@ -26,7 +26,7 @@
     <g fill="{{muted}}" class="label" font-size="20">
       <text x="155" y="125">债券面值</text>
       <text x="440" y="125">票面年利率</text>
-      <text x="725" y="125" fill="{{gold}}">每年利息</text>
+      <text x="725" y="125" fill="{{bronze}}">每年利息</text>
     </g>
     <g fill="{{primary}}" class="amount" font-size="32" font-weight="700">
       <text x="155" y="174">10,000 元</text>

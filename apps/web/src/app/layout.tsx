@@ -6,6 +6,7 @@ import BackToTop from "./back-to-top";
 import Header from "./header";
 import "./globals.css";
 import "./reading-controls.css";
+import "./study/controls.css";
 
 export const metadata: Metadata = {
   title: { default: "图解金融 · 用图解，读懂金融", template: "%s · 图解金融" },
@@ -19,17 +20,15 @@ export default function Layout({ children }: { children: ReactNode }) {
     title,
     titleEn,
     terms: [title, titleEn ?? "", ...(aliases ?? [])].map((x) => x.toLowerCase()),
-    keywords: [
+    description: [
       title,
       titleEn,
       ...(aliases ?? []),
       summary,
-      body,
+      body.replace(/^#{1,6} +/gm, "").replaceAll("**", ""),
       ...topics[topic],
       diagram?.caption,
-    ]
-      .join(" ")
-      .toLowerCase(),
+    ].join("\n"),
   }));
   return (
     <html lang="zh-CN" suppressHydrationWarning>

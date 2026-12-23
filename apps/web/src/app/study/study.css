@@ -1,0 +1,330 @@
+.overview {
+  background: var(--mist);
+  border-bottom: 1px solid var(--rule);
+}
+.overview > div,
+.desk {
+  display: grid;
+  width: var(--page);
+  margin: auto;
+  gap: clamp(40px, 7vw, 116px);
+}
+.overview > div {
+  grid-template-columns: 1fr min(41%, 420px);
+  align-items: center;
+  padding: 42px 0 45px;
+}
+.study-book {
+  display: none;
+}
+@media (min-width: 1100px) {
+  .summary {
+    position: relative;
+  }
+  .study-book {
+    display: block;
+    position: absolute;
+    right: -20px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: min(39%, 244px);
+    height: auto;
+    pointer-events: none;
+  }
+  .summary .begin {
+    max-width: 61%;
+  }
+}
+.summary h1 {
+  font-size: clamp(32px, 3vw, 42px);
+  color: var(--deep);
+}
+.summary dl {
+  display: flex;
+  gap: clamp(28px, 4vw, 70px);
+  margin: 22px 0 26px;
+}
+.summary dl div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 3px;
+}
+.summary dt,
+.activity > :where(div) > span,
+.record-line > span,
+.local-info,
+.record-line button,
+.show-dates {
+  font-size: 14px;
+  color: var(--muted);
+}
+.summary dd {
+  margin: 0;
+  font: 600 34px / 1.25 system-ui;
+  color: var(--primary);
+}
+.summary :where(dd) span {
+  font: 500 16px / 1 system-ui;
+  color: var(--muted);
+}
+.summary .begin {
+  padding: 10px 18px;
+}
+.activity h2,
+.path-progress h2 {
+  font-size: 22px;
+}
+.activity > div:not(.calendar),
+.record-line,
+.path-progress :where(a) > span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.calendar {
+  display: grid;
+  grid-template-rows: repeat(7, 1fr);
+  grid-auto-flow: column;
+  grid-template-columns: 18px repeat(16, minmax(0, 1fr));
+  gap: 4px;
+  aspect-ratio: 2.55;
+  margin: 15px 0 12px;
+  font-size: 12px;
+  line-height: 1;
+  color: var(--muted);
+  align-items: stretch;
+}
+.calendar span {
+  align-self: center;
+}
+.calendar button,
+.scale i {
+  background: var(--ice);
+  border-radius: 3px;
+}
+.calendar button:where(:disabled) {
+  opacity: 1;
+}
+.calendar button:where([data-level="1"]),
+.scale i:where(:nth-child(2)) {
+  background: var(--edge);
+}
+.calendar button:where([data-level="2"]),
+.scale i:where(:nth-child(3)) {
+  background: var(--line);
+}
+.calendar button:where([data-level="3"]),
+.scale i:where(:nth-child(4)) {
+  background: var(--blue);
+}
+.calendar button:where([data-level="4"]),
+.scale i:where(:nth-child(5)) {
+  background: var(--primary);
+}
+.calendar button:where(:enabled:hover, [aria-pressed="true"]) {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.scale span:where(:last-child) {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.scale i {
+  width: 12px;
+  height: 12px;
+  display: block;
+}
+.desk {
+  grid-template-columns: minmax(0, 1fr) min(33%, 350px);
+  margin: 42px auto 80px;
+}
+.record-tabs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--rule);
+}
+.record-tabs button,
+.path-progress h2 {
+  padding: 0 0 14px;
+  line-height: 32px;
+}
+.record-tabs button {
+  font-size: 17px;
+  color: var(--muted);
+  font-weight: 550;
+}
+.record-tabs button:where([aria-pressed="true"]) {
+  color: var(--primary);
+  box-shadow: inset 0 -3px var(--primary);
+  font-weight: 650;
+}
+.record-tabs button:where(:hover) {
+  color: var(--primary);
+}
+.records ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.records li {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.record-line > a,
+.show-dates {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.record-line > a {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.record-line .study-icon {
+  color: var(--primary);
+}
+.record-line button {
+  min-height: 32px;
+  white-space: nowrap;
+}
+.saved-chart {
+  margin-top: 5px;
+  padding-left: 29px;
+}
+.saved-chart a {
+  font-size: 15px;
+  color: var(--primary);
+  font-weight: 500;
+}
+.record-day h2 {
+  font: 500 14px / 1.6 system-ui;
+  margin-top: 28px;
+  color: var(--gold);
+}
+.records :where(li) p {
+  padding-left: 29px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+  margin: 6px 0;
+}
+.show-dates {
+  margin-top: 20px;
+  color: var(--primary);
+}
+.empty {
+  padding: 38px 0;
+  text-align: center;
+  border-bottom: 1px solid var(--rule);
+}
+.empty p {
+  margin: 8px 0;
+  color: var(--muted);
+}
+.local-info {
+  margin-top: 22px;
+}
+.path-progress h2 {
+  border-bottom: 1px solid var(--rule);
+}
+.path-progress > a {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 6px 16px;
+  margin: 19px 0;
+  color: var(--ink);
+  font-weight: 550;
+}
+.path-progress img {
+  grid-row: span 2;
+}
+.path-progress :where(a) > span > span {
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 450;
+}
+.segments i {
+  flex: 1;
+  height: 5px;
+  background: var(--rule);
+  border-radius: 3px;
+}
+.segments i[data-done="true"] {
+  background: var(--primary);
+}
+@media (max-width: 970px) {
+  .record-tabs button {
+    font-size: 15px;
+  }
+  .desk {
+    gap: 36px;
+  }
+  .record-tabs {
+    gap: 6px;
+  }
+  .calendar {
+    gap: 3px;
+  }
+}
+@media (max-width: 780px) {
+  .overview > div,
+  .desk {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  .overview > div {
+    padding: 26px 0;
+  }
+  .summary dl {
+    gap: 0;
+    justify-content: space-between;
+    margin: 15px 0 20px;
+  }
+  .summary dd {
+    font-size: 29px;
+  }
+  .summary .begin {
+    margin: 0;
+  }
+  .activity h2,
+  .path-progress h2 {
+    font-size: 19px;
+  }
+  .calendar {
+    max-height: 160px;
+    aspect-ratio: auto;
+    grid-auto-rows: auto;
+    grid-template-rows: repeat(7, clamp(13px, 4vw, 19px));
+  }
+  .desk {
+    margin-top: 28px;
+  }
+  .record-tabs {
+    gap: 5px;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    column-gap: 18px;
+  }
+  .record-tabs button {
+    padding-bottom: 6px;
+  }
+}
+@media (max-width: 440px) {
+  .record-tabs {
+    justify-content: space-between;
+    gap: 0;
+  }
+  .record-tabs button {
+    font-size: clamp(12px, 3.7vw, 15px);
+  }
+  .activity > :where(div) > span,
+  .local-info {
+    font-size: 13px;
+  }
+}

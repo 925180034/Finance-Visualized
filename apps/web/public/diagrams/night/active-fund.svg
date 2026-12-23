@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="300" viewBox="0 0 880 300" role="img" aria-labelledby="title desc">
+  <title id="title">从投资目标到持仓调整</title>
+  <desc id="desc">基金合同限定投资范围，管理人根据研究选择资产和比例，再按策略调整持仓。</desc>
+  <defs><g id="book" stroke="#9dc2ff" stroke-width="2.4" fill="#111e34" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M0-18Q-14-27-33-24v48q19-3 33 6 14-9 33-6v-48q-19-3-33 6Z" fill="#213e66"/><path d="M0-18v48M-24-12l16 4M-24-2l16 4m-16 6 16 4M9 2l15-4M9 12l15-4"/><path d="M9-22V-7l6-5 6 2v-15Z" fill="#edab40"/>
+</g>
+    <g id="person" stroke="#9dc2ff" stroke-width="2.4" fill="#111e34" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M-29 29q2-24 29-24t29 24v3h-58Z" fill="#47658b"/><circle cy="-14" r="15"/><path d="M-14-17q12 4 21-9l8 10Q14-30 0-30t-14 13" fill="#9dc2ff"/><path d="m-6 6 6 7 6-7-2 25h-8Z" fill="#ffdc8c"/>
+</g>
+    <g id="fund" stroke="#9dc2ff" stroke-width="2.4" fill="#111e34" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M-3-28a30 30 0 1 0 30 30H-3Z" fill="#47658b"/><path d="M3-34a30 30 0 0 1 30 30H3Z" fill="#ffdc8c"/><path d="M-3 2l-21 21A30 30 0 0 0 27 2Z" fill="#213e66"/>
+</g></defs>
+  <rect width="880" height="300" fill="#182941"/>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle" fill="#e6eeff">
+    <text x="440" y="42" font-size="23" font-weight="600">从投资目标到持仓调整</text>
+    <path d="M234 116h129l-10-8m10 8-10 8" fill="none" stroke="#99b9ff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+    <use href="#book" transform="translate(157 116) scale(0.96)"/>
+    <text x="157" y="188" font-size="22" font-weight="500" fill="#b3c3dd">投资约定</text>
+    <text x="157" y="231" font-size="29" font-weight="700" fill="#9dc2ff">可投哪些资产</text>
+    <path d="M517 116h129l-10-8m10 8-10 8" fill="none" stroke="#99b9ff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+    <use href="#person" transform="translate(440 116) scale(0.96)"/>
+    <text x="440" y="188" font-size="22" font-weight="500" fill="#b3c3dd">管理人研究</text>
+    <text x="440" y="231" font-size="29" font-weight="700" fill="#9dc2ff">选择与定权</text>
+    <use href="#fund" transform="translate(723 116) scale(0.96)"/>
+    <text x="723" y="188" font-size="22" font-weight="500" fill="#b3c3dd">持仓组合</text>
+    <text x="723" y="231" font-size="29" font-weight="700" fill="#ffd486">持续调整</text>
+  </g>
+</svg>

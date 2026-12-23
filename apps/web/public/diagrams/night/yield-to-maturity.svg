@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="300" viewBox="0 0 880 300" role="img" aria-labelledby="title desc">
+  <title id="title">由债券价格反查到期收益率</title>
+  <desc id="desc">其他条件不变，收益率为 1.62% 时价格为一万元，3% 时约为 9609.65 元，5% 时约为 9079.54 元。</desc>
+  <rect width="880" height="300" fill="#182941"/>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="39" y="29" font-size="18" font-weight="500" fill="#9dc2ff" text-anchor="start">价格（元）</text>
+    <path d="M108 46V245H834" fill="none" stroke="#87a8d8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M108 221H834" fill="none" stroke="#334863" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="94" y="227" font-size="17" font-weight="500" fill="#b3c3dd" text-anchor="end">9,000</text>
+    <path d="M108 167H834" fill="none" stroke="#334863" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="94" y="173" font-size="17" font-weight="500" fill="#b3c3dd" text-anchor="end">9,500</text>
+    <path d="M108 113H834" fill="none" stroke="#334863" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="94" y="119" font-size="17" font-weight="500" fill="#b3c3dd" text-anchor="end">10,000</text>
+    <path d="M108 59H834" fill="none" stroke="#334863" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="94" y="65" font-size="17" font-weight="500" fill="#b3c3dd" text-anchor="end">10,500</text>
+    <path d="M126.0 60.91 L137.4 64.25 L148.8 67.58 L160.2 70.89 L171.6 74.19 L183.0 77.47 L194.4 80.74 L205.8 84.00 L217.2 87.25 L228.6 90.49 L240.0 93.71 L251.4 96.92 L262.8 100.11 L274.2 103.30 L285.6 106.47 L297.0 109.63 L308.4 112.77 L319.8 115.91 L331.2 119.03 L342.6 122.14 L354.0 125.24 L365.4 128.32 L376.8 131.39 L388.2 134.46 L399.6 137.51 L411.0 140.54 L422.4 143.57 L433.8 146.58 L445.2 149.59 L456.6 152.58 L468.0 155.56 L479.4 158.53 L490.8 161.48 L502.2 164.43 L513.6 167.36 L525.0 170.28 L536.4 173.20 L547.8 176.10 L559.2 178.99 L570.6 181.86 L582.0 184.73 L593.4 187.59 L604.8 190.43 L616.2 193.27 L627.6 196.09 L639.0 198.90 L650.4 201.71 L661.8 204.50 L673.2 207.28 L684.6 210.05 L696.0 212.81 L707.4 215.56 L718.8 218.30 L730.2 221.03 L741.6 223.75 L753.0 226.45 L764.4 229.15 L775.8 231.84 L787.2 234.52 L798.6 237.19 L810.0 239.84" fill="none" stroke="#9dc2ff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="824" y="279" font-size="18" font-weight="500" fill="#9dc2ff" text-anchor="end">到期收益率</text>
+    <path d="M310.7 113V244" stroke="#87a8d8" stroke-dasharray="5 5" stroke-width="1.5"/>
+    <circle cx="310.7" cy="113" r="7" fill="#edab40" stroke="#66390e" stroke-width="2"/>
+    <text x="310.7" y="94" font-size="23" font-weight="700" fill="#9dc2ff" text-anchor="middle">10,000.00</text>
+    <text x="310.7" y="277" font-size="21" font-weight="700" fill="#ffd486" text-anchor="middle">1.62%</text>
+    <path d="M468.0 156V244" stroke="#87a8d8" stroke-dasharray="5 5" stroke-width="1.5"/>
+    <circle cx="468.0" cy="156" r="7" fill="#edab40" stroke="#66390e" stroke-width="2"/>
+    <text x="468.0" y="137" font-size="23" font-weight="700" fill="#9dc2ff" text-anchor="middle">9,609.65</text>
+    <text x="468.0" y="277" font-size="21" font-weight="700" fill="#ffd486" text-anchor="middle">3%</text>
+    <path d="M696.0 213V244" stroke="#87a8d8" stroke-dasharray="5 5" stroke-width="1.5"/>
+    <circle cx="696.0" cy="213" r="7" fill="#edab40" stroke="#66390e" stroke-width="2"/>
+    <text x="696.0" y="194" font-size="23" font-weight="700" fill="#9dc2ff" text-anchor="middle">9,079.54</text>
+    <text x="696.0" y="277" font-size="21" font-weight="700" fill="#ffd486" text-anchor="middle">5%</text>
+  </g>
+</svg>

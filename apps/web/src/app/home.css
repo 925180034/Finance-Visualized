@@ -5,20 +5,17 @@
   background: linear-gradient(to bottom, var(--mist), var(--canvas));
   border-bottom: 1px solid var(--rule);
 }
-.opening::before,
-.opening::after {
-  content: "";
+.street,
+.market {
   position: absolute;
   inset: auto auto 0 0;
   width: min(33%, 545px);
   aspect-ratio: 46 / 37;
   z-index: -1;
-  background: url(/left.svg) no-repeat bottom left / contain;
+  pointer-events: none;
 }
-.opening::after {
+.market {
   inset: auto 0 0 auto;
-  background-image: url(/right.svg);
-  background-position: bottom right;
 }
 .intro {
   text-align: center;
@@ -269,8 +266,8 @@
   .start-search {
     width: min(380px, 55vw);
   }
-  .opening::before,
-  .opening::after {
+  .street,
+  .market {
     width: 29%;
   }
 }
@@ -299,8 +296,8 @@
     gap: 11px;
     margin-top: 14px;
   }
-  .opening::before,
-  .opening::after {
+  .street,
+  .market {
     width: min(46%, 228px);
   }
   .path-picker {
@@ -361,9 +358,45 @@
   }
 }
 
-.opening::before {
+.street {
   mask-image: linear-gradient(90deg, black 84%, transparent);
 }
-.opening::after {
+.market {
   mask-image: linear-gradient(270deg, black 86%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .opening:is(:hover, :focus-within) .airplane {
+    animation: launch 940ms ease-in-out;
+  }
+  .opening:is(:hover, :focus-within) .trend {
+    animation: trace 820ms ease-out;
+  }
+  .opening:is(:hover, :focus-within) .front-coin {
+    transform-origin: 222px 294px;
+    animation: roll 880ms ease-in-out;
+  }
+  @keyframes launch {
+    22% {
+      transform: translate(-5px, 4px);
+    }
+    65% {
+      transform: translate(21px, -16px);
+    }
+  }
+  @keyframes trace {
+    from {
+      stroke-dasharray: 0 420;
+    }
+    to {
+      stroke-dasharray: 420 420;
+    }
+  }
+  @keyframes roll {
+    40% {
+      transform: translateX(9px) rotate(12deg);
+    }
+    78% {
+      transform: translateX(-2px) rotate(-3deg);
+    }
+  }
 }
