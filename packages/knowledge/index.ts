@@ -50,6 +50,22 @@ export function parseLesson(markdown: string) {
 
 export type Lesson = ReturnType<typeof parseLesson>;
 
+const selection = z.strictObject({
+  context: text.optional(),
+  choices: z.tuple([text, text, text]).refine((a) => new Set(a).size === 3, "选项不能重复"),
+  correct: z.number().int().min(0).max(2),
+});
+
+export function makeQuestions(lessons: Lesson[], bank: unknown) {
+  const entries = z.record(id, selection).parse(bank);
+  return Object.entries(entries).map(([id, item]) => {
+    const lesson = lessons.find((l) => l.id === id);
+    if (!lesson?.exercise) throw new Error(`练习缺少对应自测：${id}`);
+    return { id, title: lesson.title, ...lesson.exercise, ...item };
+  });
+}
+export type Question = ReturnType<typeof makeQuestions>[number];
+
 export function checkLinks(lessons: Lesson[], catalog: z.infer<typeof catalogSchema>) {
   if (!lessons.length) throw new Error("没有可展示的知识点");
   const ids = new Set<string>();
@@ -127,10 +143,19 @@ export function readLibrary(contentDir: string, diagramDir: string) {
       }
     });
   checkLinks(lessons, catalog);
+  const questions = makeQuestions(
+    lessons,
+    JSON.parse(readFileSync(join(contentDir, "practice.json"), "utf8")),
+  );
+  for (const path of catalog.paths ?? []) {
+    if (path.id === "mistakes" || path.ids.some((id) => !questions.some((q) => q.id === id)))
+      throw new Error(`请核对章节 ID 和练习覆盖范围：${path.id}`);
+  }
   lessons.sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity));
   return {
     ...catalog,
     paths: catalog.paths ?? [],
+    questions,
     lessons,
     atlas: buildAtlas(lessons, catalog.topics),
   };

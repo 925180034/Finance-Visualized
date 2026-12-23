@@ -1,0 +1,278 @@
+.practice {
+  width: min(var(--page), 1000px);
+  margin: 36px auto 84px;
+}
+.practice h1 {
+  font-size: clamp(30px, 3vw, 40px);
+  color: var(--deep);
+}
+.practice h2 {
+  font-size: clamp(21px, 2vw, 26px);
+}
+.back-track,
+.practice-hint,
+.practice small,
+:where(.practice-title) > span,
+.item-heading span,
+.test-empty p,
+.practice :where(#mistakes) > p,
+.report p {
+  color: var(--muted);
+}
+.back-track,
+.practice-hint,
+.practice small {
+  font-size: 14px;
+}
+.practice-title,
+.item-heading,
+.mistake-row,
+.report-actions,
+.score-line,
+.practice-stats {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+}
+.practice-title {
+  margin: 16px 0 20px;
+}
+.practice-title h1:focus {
+  outline: none;
+}
+.practice-stats {
+  padding: 22px 28px;
+  background: var(--mist);
+  border-block: 1px solid var(--rule);
+  margin: 20px 0 34px;
+  color: var(--muted);
+}
+.practice-stats b {
+  display: inline-block;
+  font-size: 26px;
+  font-weight: 620;
+  color: var(--primary);
+  margin-inline: 5px;
+}
+.chapters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 48px;
+  margin-top: 12px;
+}
+.chapters a {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 16px;
+  align-items: center;
+  padding: 18px 6px;
+  border-bottom: 1px solid var(--rule);
+}
+.chapters a:where(:hover) {
+  background: var(--mist);
+  text-decoration: none;
+}
+.chapters small {
+  display: block;
+  margin-top: 3px;
+}
+.chapters b {
+  color: var(--ink);
+  font-size: 18px;
+}
+.chapters span:where(:last-child) {
+  font-size: 15px;
+}
+#mistakes {
+  margin: 40px 0 20px;
+  scroll-margin-top: 16px;
+}
+#mistakes .practice-title {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 0;
+}
+.practice :where(#mistakes) > p,
+.continue-review {
+  display: block;
+  margin: 20px 0;
+}
+.practice .begin {
+  margin: 0;
+  padding: 10px 18px;
+  font-size: 16px;
+  gap: 10px;
+}
+.mistake-row {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.mistake-row small {
+  display: inline-block;
+  margin-left: 14px;
+}
+.mistake-row p {
+  margin-top: 4px;
+}
+.mistake-row > a:where(:last-child) {
+  flex: none;
+}
+.practice-hint {
+  margin-top: 26px;
+}
+.session {
+  max-width: 740px;
+}
+.test-steps {
+  list-style: none;
+  display: flex;
+  padding: 0;
+  margin: 14px 0 30px;
+  gap: 5px;
+}
+.test-steps li {
+  height: 5px;
+  border-radius: 3px;
+  flex: 1;
+  background: var(--rule);
+}
+.test-steps [aria-current] {
+  background: var(--line);
+}
+.test-steps [data-state="答对"] {
+  background: var(--primary);
+}
+.test-steps [data-state="答错"] {
+  background: var(--amber);
+}
+.item-heading {
+  font-size: 15px;
+  color: var(--primary);
+}
+.session .challenge {
+  font-size: 17px;
+}
+.session .challenge legend {
+  font-size: clamp(20px, 2vw, 24px);
+  line-height: 1.55;
+}
+.session .challenge label {
+  min-height: 59px;
+  margin-top: 13px;
+}
+.score-line {
+  justify-content: flex-start;
+  gap: 26px;
+  background: var(--mist);
+  padding: 28px;
+  border-radius: 10px;
+}
+.result-ring {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 100px;
+  position: relative;
+}
+.result-ring svg {
+  display: block;
+  width: 100%;
+  fill: none;
+  stroke-width: 6;
+}
+.result-ring b {
+  position: absolute;
+  color: var(--primary);
+  font-size: 23px;
+}
+.score-line p,
+.test-empty p {
+  margin-top: 6px;
+}
+.report-actions {
+  justify-content: flex-start;
+  margin: 25px 0;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.report details {
+  border-top: 1px solid var(--rule);
+  padding: 16px 0;
+}
+.report summary {
+  font-weight: 550;
+}
+.report summary > span {
+  color: var(--primary);
+  margin: 0 12px 0 5px;
+  font-size: 15px;
+}
+.report summary [data-right="false"] {
+  color: var(--gold);
+}
+.report summary svg {
+  margin-right: 5px;
+}
+.report details p {
+  margin: 10px 0;
+}
+@media (max-width: 760px) {
+  .practice {
+    margin: 22px auto 56px;
+  }
+  .chapters {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 4px;
+  }
+  .chapters a {
+    padding: 13px 0;
+    gap: 12px;
+  }
+  .practice-stats {
+    gap: 6px;
+    padding: 14px 8px;
+    justify-content: space-around;
+    font-size: 13px;
+  }
+  .practice-stats span {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .practice-stats b {
+    line-height: 1.5;
+    font-size: 23px;
+  }
+  .practice-title a,
+  .practice-title span,
+  .item-heading {
+    font-size: 14px;
+  }
+  .practice-title {
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .score-line {
+    padding: 18px 12px;
+    gap: 14px;
+  }
+  .result-ring {
+    width: 76px;
+  }
+  .result-ring b {
+    font-size: 18px;
+  }
+  .report-actions {
+    gap: 16px;
+  }
+  .session .challenge {
+    font-size: 16px;
+  }
+  .session .challenge label {
+    min-height: 52px;
+  }
+  .test-steps {
+    margin-bottom: 22px;
+  }
+}

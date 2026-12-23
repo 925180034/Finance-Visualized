@@ -56,6 +56,7 @@ export default function Header({ index }: { index: SearchItem[] }) {
                 ["/#paths", "专题学习", "专题", "book"],
                 ["/gallery", "图解图库", "图库", "picture"],
                 ["/lab", "金融实验室", "实验室", "lab"],
+                ["/practice", "练习与错题", "练习", "practice"],
                 ["/study", "我的学习", "我的", "user"],
               ] as const
             ).map(([url, name, short, icon]) => (

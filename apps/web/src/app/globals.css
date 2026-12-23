@@ -754,7 +754,7 @@ dialog {
 .site-end a {
   margin-left: auto;
 }
-@media (max-width: 1020px) {
+@media (max-width: 1140px) {
   .bar {
     gap: 12px;
   }
@@ -765,6 +765,14 @@ dialog {
   .search kbd,
   .search span {
     display: none;
+  }
+}
+@media (min-width: 841px) and (max-width: 915px) {
+  .bar nav {
+    gap: 10px;
+  }
+  .bar nav a {
+    font-size: 14px;
   }
 }
 @media (max-width: 780px) {

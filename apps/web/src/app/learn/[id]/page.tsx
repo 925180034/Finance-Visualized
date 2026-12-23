@@ -1,8 +1,10 @@
+import { models } from "@finance-visualized/knowledge/models";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Markdown, { type Components } from "react-markdown";
 import { getLibrary } from "../../../library";
 import { Figure } from "../../figure";
+import { SelfTest } from "../../practice/question";
 import { Mark } from "../../study/controls";
 import { Navigation } from "./navigation";
 import { Contents, Reading, Toolbar } from "./reading";
@@ -31,6 +33,8 @@ export default async function LessonPage({ params }: Props) {
   const { course, topics, sources, atlas, lessons: allLessons } = getLibrary();
   const lesson = findLesson((await params).id);
   const { id, title, titleEn, summary, topic, diagram, body } = lesson;
+  const model = lesson.lab ?? Object.entries(models).find(([, m]) => m.lesson === id)?.[0];
+  const question = getLibrary().questions.find((q) => q.id === id);
   const compact = ({ id, title }: { id: string; title: string }) => ({ id, title });
   const paths = getLibrary()
     .paths.filter((path) => path.ids.includes(id))
@@ -56,6 +60,7 @@ export default async function LessonPage({ params }: Props) {
       .flatMap((line, i) =>
         line.startsWith("## ") ? [{ id: `section-${i + 1}`, label: line.slice(3) }] : [],
       ),
+    ...(question ? [{ id: "exercise", label: "随堂自测" }] : []),
     { id: "sources", label: "参考来源" },
   ];
   return (
@@ -79,18 +84,25 @@ export default async function LessonPage({ params }: Props) {
         <Markdown skipHtml components={components}>
           {body}
         </Markdown>
-        {lesson.lab && (
-          <Link className="try-example" href={`/lab/${lesson.lab}`}>
+        {model && (
+          <Link className="try-example" href={`/lab/${model}`}>
             在实验室试算 →
           </Link>
         )}
-        {lesson.exercise && (
-          <details className="exercise">
-            <summary>
-              <b>随堂自测</b> {lesson.exercise.question}
-            </summary>
-            <p>{lesson.exercise.answer}</p>
-          </details>
+        {question ? (
+          <SelfTest
+            q={question}
+            chapter={getLibrary().paths.find((path) => path.ids.includes(id))?.id}
+          />
+        ) : (
+          lesson.exercise && (
+            <details className="exercise">
+              <summary>
+                <b>随堂自测</b> {lesson.exercise.question}
+              </summary>
+              <p>{lesson.exercise.answer}</p>
+            </details>
+          )
         )}
         <section className="sources" id="sources">
           <h2>参考来源</h2>

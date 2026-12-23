@@ -14,7 +14,29 @@ const record = z.object({
   position: z.optional(z.number().check(z.gte(0), z.lte(1))),
 });
 export type Entry = z.infer<typeof record>;
+const natural = z.number().check(z.int(), z.gte(0));
+const choice = natural.check(z.lte(2));
+const attempt = z.object({ choice, total: natural, misses: natural, at: natural });
+const round = z
+  .object({
+    ids: z.array(key),
+    answers: z.array(choice),
+    index: natural,
+  })
+  .check(
+    z.refine(
+      ({ ids, answers, index }) =>
+        ids.length > 0 &&
+        new Set(ids).size === ids.length &&
+        index <= answers.length &&
+        answers.length <= ids.length &&
+        answers.length <= index + 1,
+    ),
+  );
+export type Round = z.infer<typeof round>;
 const schema = z.object({
+  attempts: z.optional(z.record(key, attempt)),
+  rounds: z.optional(z.record(key, round)),
   entries: z.record(key, record),
   days: z.record(z.iso.date(), z.array(key)),
   searches: z.array(z.string()),

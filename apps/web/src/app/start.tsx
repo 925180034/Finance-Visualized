@@ -3,6 +3,7 @@ import { lastLesson, lessonUrl } from "@finance-visualized/knowledge/study";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { pathIcons as icons } from "./path-icons";
 import { Icon } from "./study/icons";
 import { useStudy } from "./study/store";
 
@@ -25,14 +26,6 @@ export function Resume({ lessons }: { lessons: { id: string; title: string }[] }
   );
 }
 
-const icons: Record<string, string> = {
-  money: "coins",
-  time: "clock",
-  stocks: "chart",
-  bonds: "stock",
-  funds: "fund",
-  risk: "shield",
-};
 type Path = { id: string; title: string; summary: string; items: { id: string; title?: string }[] };
 
 export function StartSearch() {
@@ -96,9 +89,14 @@ export function PathPicker({ paths }: { paths: Path[] }) {
             ))}
           </ol>
         </div>
-        <Link className="begin" href={url(path.items[0].id)}>
-          开始学习 <span aria-hidden="true">→</span>
-        </Link>
+        <div className="path-actions">
+          <Link className="begin" href={url(path.items[0].id)}>
+            开始学习 <span aria-hidden="true">→</span>
+          </Link>
+          <Link href={`/practice/${path.id}`}>
+            章节测试 <Icon name="arrow" />
+          </Link>
+        </div>
       </div>
     </>
   );

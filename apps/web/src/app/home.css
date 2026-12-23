@@ -169,6 +169,26 @@
 .chosen .begin {
   white-space: nowrap;
 }
+.path-actions {
+  display: flex;
+  gap: 12px;
+  flex-direction: column;
+  align-items: center;
+  white-space: nowrap;
+  font-size: 15px;
+}
+@media (max-width: 780px) {
+  .path-actions {
+    flex-direction: row;
+    width: 100%;
+    gap: 22px;
+    flex-wrap: wrap;
+  }
+  .path-actions .begin {
+    width: fit-content;
+    margin: 0;
+  }
+}
 .featured {
   display: grid;
   grid-template-columns: 1fr 1fr;

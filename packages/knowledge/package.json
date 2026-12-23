@@ -7,6 +7,8 @@
     ".": "./index.ts",
     "./atlas": "./atlas.ts",
     "./lab": "./lab.ts",
+    "./models": "./models.ts",
+    "./practice": "./practice.ts",
     "./study": "./study.ts",
     "./bond": "./bond.ts"
   },

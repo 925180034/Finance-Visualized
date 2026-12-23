@@ -18,12 +18,12 @@
   margin: 21px 0 30px;
   border-bottom: 1px solid var(--rule);
 }
-.workspace nav a {
+.workspace :where(nav) a {
   padding: 8px 0;
   color: var(--muted);
   font-size: 17px;
 }
-.workspace nav a[aria-current] {
+.workspace :where(nav) a[aria-current] {
   color: var(--primary);
   border-bottom: 3px solid;
   font-weight: 650;
@@ -44,7 +44,7 @@
 }
 .controls p,
 .readout p,
-.plot div,
+.plot .legend,
 .explain p,
 .breakdown caption {
   color: var(--muted);
@@ -81,7 +81,7 @@
 .parameter small {
   color: var(--gold);
 }
-.controls button {
+.scenario-title button {
   font-weight: 550;
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -97,19 +97,19 @@
   margin-bottom: 6px;
   overflow-wrap: anywhere;
 }
-.plot div {
+.plot .legend {
   display: flex;
   gap: 24px;
   margin: 18px 0 0;
 }
-.plot span::before {
+.legend span::before {
   content: "";
   display: inline-block;
   width: 22px;
   margin: 0 9px 4px 0;
   border-top: 3px solid var(--primary);
 }
-.plot span:last-child::before {
+.legend span:last-child::before {
   border-top: 3px dashed var(--accent);
 }
 .plot svg {
@@ -130,7 +130,7 @@
   padding-top: 8px;
   font-weight: 550;
 }
-.breakdown details div {
+.breakdown :where(details) div {
   overflow: auto;
   max-height: 350px;
 }
@@ -157,14 +157,148 @@
 .explain h2 {
   margin-bottom: 12px;
 }
+
+.lab-title,
+.result-title,
+.allocation > div,
+.scenario-title,
+.compare > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.lab-title a {
+  font-size: 15px;
+}
+.scenario-title {
+  border-top: 1px solid var(--rule);
+  padding-top: 17px;
+  margin: 20px 0 10px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.scenarios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.scenarios button,
+.pin {
+  background: var(--white);
+  border: 1px solid var(--edge);
+  padding: 6px 11px;
+  border-radius: 6px;
+  font-size: 14px;
+  min-height: 36px;
+}
+.scenarios button:where(:hover),
+.pin:hover {
+  border-color: var(--primary);
+  background: var(--ice);
+}
+.allocation {
+  font-size: 14px;
+  color: var(--primary);
+}
+.allocation span {
+  color: var(--gold);
+}
+.allocation div:last-child {
+  background: var(--amber);
+  border-radius: 6px;
+  overflow: hidden;
+  height: 7px;
+  margin-top: 6px;
+}
+.allocation i {
+  height: 100%;
+  background: var(--primary);
+}
+.compare {
+  margin: 16px 0;
+  border-left: 3px solid var(--primary);
+  padding: 10px 14px;
+  background: var(--paper);
+  font-size: 14px;
+}
+.compare button {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.compare small {
+  color: var(--muted);
+  font-size: 13px;
+}
+.compare p {
+  margin: 3px 0;
+  font-size: 14px;
+}
+.result-title p {
+  margin: 0;
+}
+.plot-area {
+  position: relative;
+}
+.plot-area:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.trace {
+  position: absolute;
+  appearance: none;
+  top: 6%;
+  height: 80%;
+  margin: 0;
+  left: calc(100% * 66 / 520 - 8px);
+  width: calc(100% * 418 / 520 + 16px);
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.trace::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 100%;
+  cursor: ew-resize;
+}
+.trace::-moz-range-thumb {
+  width: 16px;
+  border: 0;
+}
+.probe {
+  display: flex;
+  gap: 5px 16px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  background: var(--mist);
+  color: var(--muted);
+  padding: 9px 12px;
+  border-block: 1px solid var(--rule);
+  font-size: 14px;
+}
+.probe b {
+  color: var(--ink);
+}
+.probe span:first-of-type {
+  color: var(--primary);
+}
+.probe span:last-child {
+  color: var(--gold);
+}
+.plot .probe + p {
+  margin-top: 8px;
+}
 @media (max-width: 840px) {
   .calc-grid {
     grid-template-columns: 100%;
   }
   .workspace nav {
-    gap: 6px 20px;
+    gap: 3px 16px;
+    margin: 14px 0 19px;
   }
-  .workspace nav a {
+  .workspace :where(nav) a {
     font-size: 15px;
   }
   .workspace {
@@ -182,6 +316,16 @@
   }
   .plot svg {
     font-size: 17px;
+  }
+  .probe {
+    font-size: 13px;
+    gap: 4px 12px;
+  }
+  .probe b {
+    width: 100%;
+  }
+  .lab-title a {
+    font-size: 13px;
   }
   .parameter {
     margin: 14px 0;

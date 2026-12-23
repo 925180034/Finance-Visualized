@@ -1,0 +1,151 @@
+.inline-test {
+  margin: 28px 0;
+  padding: 20px 24px;
+  border-block: 1px solid var(--rule);
+  background: var(--mist);
+  border-radius: 8px;
+}
+.inline-test > div:first-child,
+.submit-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.inline-test h2 {
+  margin: 0;
+  color: var(--primary);
+  font: 600 16px / 1.6 system-ui;
+}
+.inline-test a,
+.solution a {
+  font-size: 14px;
+}
+.challenge fieldset {
+  padding: 0;
+  border: 0;
+  margin: 0;
+  min-width: 0;
+}
+.challenge legend {
+  width: 100%;
+  padding: 0;
+  margin: 14px 0 6px;
+  font-size: 1.08em;
+  font-weight: 650;
+  line-height: 1.7;
+}
+.challenge .conditions {
+  color: var(--muted);
+  font-size: 0.95em;
+  margin: 0 0 18px;
+}
+.challenge label {
+  display: flex;
+  position: relative;
+  align-items: center;
+  gap: 13px;
+  margin: 10px 0 0;
+  background: var(--white);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 11px 16px;
+  line-height: 1.55;
+  cursor: pointer;
+}
+.challenge input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.challenge label:where(:has(:focus-visible)) {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.challenge label:where(:has(:enabled):hover) {
+  border-color: var(--blue);
+}
+.challenge label > span:first-of-type {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font: 600 14px system-ui;
+  color: var(--primary);
+  background: var(--paper);
+}
+.challenge :where(fieldset:disabled) label {
+  cursor: default;
+}
+.challenge label:has(:checked),
+.challenge label[data-state="correct"] {
+  background: var(--ice);
+  border-color: var(--primary);
+}
+.challenge :is(label:has(:checked), label[data-state="correct"]) > span:first-of-type {
+  background: var(--primary);
+  color: var(--white);
+}
+.challenge label[data-state="miss"] {
+  background: var(--sand);
+  border-color: var(--accent);
+}
+.challenge label[data-state="miss"] > span:first-of-type {
+  background: var(--gold);
+  color: var(--white);
+}
+.verdict {
+  margin-left: auto;
+  color: var(--primary);
+}
+.solution b {
+  color: var(--primary);
+}
+[data-state="miss"] .verdict,
+.solution:where([data-wrong="true"]) b {
+  color: var(--gold);
+}
+.solution {
+  margin-top: 20px;
+  border-left: 3px solid var(--primary);
+  padding-left: 16px;
+}
+.solution[data-wrong="true"] {
+  border-color: var(--accent);
+}
+
+.solution p {
+  margin: 4px 0;
+}
+.solution small {
+  display: inline-block;
+  margin-left: 10px;
+  color: var(--muted);
+}
+.submit-line {
+  margin-top: 20px;
+}
+.submit-line .begin {
+  margin: 0 0 0 auto;
+  padding: 10px 19px;
+  gap: 12px;
+  font-size: 16px;
+}
+@media (max-width: 600px) {
+  .inline-test {
+    padding: 16px 12px;
+  }
+  .challenge label {
+    gap: 9px;
+    padding: 11px 10px;
+  }
+  .submit-line .begin {
+    font-size: 15px;
+    padding: 9px 14px;
+  }
+}

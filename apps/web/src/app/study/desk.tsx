@@ -9,11 +9,12 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { pathIcons as symbols } from "../path-icons";
 import { Mark, Note, StorageNotice } from "./controls";
 import { Icon } from "./icons";
 import { useStudy } from "./store";
 
-type Lesson = { id: string; title: string; chart?: string };
+type Lesson = { id: string; title: string; chart?: string; correct?: number };
 const filters = {
   recent: ["最近浏览", "读过的知识点会按日期出现在这里。"],
   saved: ["我的收藏", "在文章里点「收藏」，或在图下点「收藏图解」。"],
@@ -22,14 +23,7 @@ const filters = {
   done: ["已学完", "读完一节课，点文末的「标记为已学完」。"],
 };
 type Tab = keyof typeof filters;
-const symbols: Record<string, string> = {
-  money: "coins",
-  time: "clock",
-  stocks: "chart",
-  bonds: "stock",
-  funds: "fund",
-  risk: "shield",
-};
+
 const dateText = (day: string) => day.replace(/-/g, ".");
 function Activity({ date, pick }: { date: string; pick: (key: string) => void }) {
   const { days } = useStudy();
@@ -102,6 +96,8 @@ export default function Desk({ lessons, paths }: { lessons: Lesson[]; paths: Rou
   const last = lastLesson(data, ids);
   const byId = new Map(lessons.map((l) => [l.id, l]));
   const read = ids.filter((id) => entries[id]?.read);
+  const practiced = lessons.filter((l) => l.correct !== undefined && data.attempts?.[l.id]);
+  const mistakes = practiced.filter((l) => data.attempts?.[l.id]?.choice !== l.correct);
   const completed = ids.filter((id) => entries[id]?.done);
   const href = (id: string) => lessonUrl(id, entries[id]?.path);
   const start = paths[0];
@@ -207,6 +203,13 @@ export default function Desk({ lessons, paths }: { lessons: Lesson[]; paths: Rou
           />
         </div>
       </div>
+      <Link className="practice-row" href="/practice">
+        <Icon name="practice" />
+        <b>练习与错题</b>
+        <span>已练 {practiced.length} 题</span>
+        <span>错题 {mistakes.length} 题</span>
+        <Icon name="arrow" />
+      </Link>
       <div className="desk">
         <section className="records" aria-label="学习记录">
           <div className="record-tabs">
