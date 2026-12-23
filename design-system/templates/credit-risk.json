@@ -1,0 +1,22 @@
+{
+  "type": "compare",
+  "caption": "约定偿付与实际回收",
+  "alt": "假设债务人违约后，原本应偿还的 1,000 元本金最终只收回 650 元，未收回部分为 350 元。",
+  "items": [
+    {
+      "label": "到期应还本金",
+      "value": "1,000 元",
+      "symbol": "book"
+    },
+    {
+      "label": "最终收回",
+      "value": "650 元",
+      "symbol": "wallet"
+    },
+    {
+      "label": "未收回本金",
+      "value": "350 元",
+      "symbol": "coins"
+    }
+  ]
+}

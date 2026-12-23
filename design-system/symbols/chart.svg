@@ -1,0 +1,3 @@
+<g id="chart" stroke="{{primary}}" stroke-width="2.4" fill="{{white}}" stroke-linejoin="round" stroke-linecap="round">
+  <path fill="{{ice}}" d="M-30 9h12v21h-12zM-7-2H5v32H-7z"/><path fill="{{amber}}" d="M16-12h12v42H16z"/><path d="M-35 30h70M-31-6l20-14 11 4 24-16m-12 0h12v12" fill="none" stroke-width="3"/>
+</g>

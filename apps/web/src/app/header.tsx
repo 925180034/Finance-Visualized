@@ -5,20 +5,45 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 
-type Entry = { id: string; title: string; titleEn?: string; keywords: string };
+type Entry = { id: string; title: string; titleEn?: string; terms: string[]; keywords: string };
 
 export default function Header({ index }: { index: Entry[] }) {
   const path = usePathname();
   const modal = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
-  const matches = index.filter((item) => item.keywords.includes(query.trim().toLowerCase()));
+  const [dark, setDark] = useState(false);
+  const [menu, setMenu] = useState(false);
+  const switchMode = useCallback((value: boolean) => {
+    document.documentElement.dataset.theme = value ? "dark" : "light";
+    setDark(value);
+    try {
+      localStorage.setItem("finance-mode", value ? "dark" : "light");
+    } catch {}
+  }, []);
+  useEffect(() => {
+    try {
+      if (localStorage.getItem("finance-mode") === "dark") switchMode(true);
+    } catch {}
+  }, [switchMode]);
+  const inputText = query.trim().toLowerCase();
+  function rank(item: Entry) {
+    if (!inputText) return 0;
+    if (item.terms.includes(inputText)) return 3;
+    if (item.terms.some((term) => term.startsWith(inputText))) return 2;
+    return Number(item.terms.some((term) => term.includes(inputText)));
+  }
+  const matches = index
+    .filter((item) => inputText.split(/\s+/).every((part) => item.keywords.includes(part)))
+    .sort((a, b) => rank(b) - rank(a));
+
   const search = useCallback(() => {
-    modal.current?.showModal();
+    if (!modal.current?.open) modal.current?.showModal();
     input.current?.focus();
   }, []);
   useEffect(() => {
     function key(e: KeyboardEvent) {
+      if (e.key === "Escape") setMenu(false);
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         search();
@@ -31,28 +56,43 @@ export default function Header({ index }: { index: Entry[] }) {
     <>
       <header className="mast">
         <div className="bar">
-          <Link className="brand" href="/">
+          <Link onClick={() => setMenu(false)} className="brand" href="/">
             <Image src="/icon.svg" width={35} height={35} unoptimized alt="" />
             图解金融
           </Link>
-          <nav aria-label="主导航">
-            <Link href="/" aria-current={path === "/" ? "page" : undefined}>
-              首页
-            </Link>
-            <Link
-              href="/#lessons"
-              aria-current={path.startsWith("/learn/") ? "location" : undefined}
-            >
-              学习路径
-            </Link>
-            <Link href="/map" aria-current={path === "/map" ? "page" : undefined}>
-              知识全景
-            </Link>
-            <Link href="/gallery" aria-current={path === "/gallery" ? "page" : undefined}>
-              图解图库
-            </Link>
+          <nav aria-label="主导航" id="navigation" data-open={menu}>
+            {[
+              ["/", "首页"],
+              ["/map", "知识全景"],
+              ["/#paths", "专题学习"],
+              ["/gallery", "图解图库"],
+              ["/lab", "金融实验室"],
+            ].map(([url, name]) => (
+              <Link
+                key={url}
+                onClick={() => setMenu(false)}
+                href={url}
+                aria-current={
+                  path === url || path.startsWith(`${url}/`)
+                    ? "page"
+                    : path.startsWith("/learn/") && url === "/#paths"
+                      ? "location"
+                      : undefined
+                }
+              >
+                {name}
+              </Link>
+            ))}
           </nav>
-          <button type="button" className="search" onClick={search} aria-label="搜索知识点">
+          <button
+            type="button"
+            className="search"
+            onClick={() => {
+              setMenu(false);
+              search();
+            }}
+            aria-label="搜索知识点"
+          >
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <circle cx="10.5" cy="10.5" r="7" />
               <path d="m16 16 5 5" />
@@ -60,18 +100,36 @@ export default function Header({ index }: { index: Entry[] }) {
             <span>搜索知识点</span>
             <kbd>Ctrl K</kbd>
           </button>
-          <a
-            className="repo"
-            href="https://github.com/925180034/Finance-Visualized"
-            aria-label="打开 GitHub 仓库"
-            target="_blank"
-            rel="noreferrer"
+          <button
+            className="theme"
+            type="button"
+            aria-pressed={dark}
+            aria-label="深色模式"
+            onClick={() => switchMode(!dark)}
           >
-            GitHub
             <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M6 18 18 6M6 6h12v12" />
+              {dark ? (
+                <>
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2" />
+                </>
+              ) : (
+                <path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z" />
+              )}
             </svg>
-          </a>
+          </button>
+          <button
+            type="button"
+            className="menu"
+            aria-controls="navigation"
+            aria-expanded={menu}
+            aria-label="导航菜单"
+            onClick={() => setMenu(!menu)}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d={menu ? "M5 5L19 19M19 5L5 19" : "M2 5h20M2 12h20M2 19h20"} />
+            </svg>
+          </button>
         </div>
       </header>
       <dialog className="finder" ref={modal} onClose={() => setQuery("")} aria-label="搜索知识点">

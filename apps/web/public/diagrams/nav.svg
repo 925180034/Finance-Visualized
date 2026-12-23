@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="300" viewBox="0 0 880 300" role="img" aria-labelledby="title desc">
+  <title id="title">先算基金净资产，再算每份价值</title>
+  <desc id="desc">总资产 1,200 万元减去负债 200 万元，得到净资产 1,000 万元。若共 500 万份，每份净值为 2 元。</desc>
+  <defs><g id="fund" stroke="#234f9e" stroke-width="2.4" fill="#ffffff" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M-3-28a30 30 0 1 0 30 30H-3Z" fill="#b5c9e9"/><path d="M3-34a30 30 0 0 1 30 30H3Z" fill="#ffdc8c"/><path d="M-3 2l-21 21A30 30 0 0 0 27 2Z" fill="#e3ecff"/>
+</g>
+    <g id="book" stroke="#234f9e" stroke-width="2.4" fill="#ffffff" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M0-18Q-14-27-33-24v48q19-3 33 6 14-9 33-6v-48q-19-3-33 6Z" fill="#e3ecff"/><path d="M0-18v48M-24-12l16 4M-24-2l16 4m-16 6 16 4M9 2l15-4M9 12l15-4"/><path d="M9-22V-7l6-5 6 2v-15Z" fill="#edab40"/>
+</g>
+    <g id="wallet" stroke="#234f9e" stroke-width="2.4" fill="#ffffff" stroke-linejoin="round" stroke-linecap="round">
+  <path d="m-28-18 43-13 6 19" fill="#ffdc8c"/><rect x="-33" y="-18" width="62" height="46" rx="7" fill="#b5c9e9"/><path d="M-29-10H27M-24 19H19" stroke-dasharray="3 5"/><rect x="6" y="-5" width="28" height="19" rx="6" fill="#fff3d5"/><circle cx="15" cy="4" r="3" fill="#edab40"/>
+</g></defs>
+  <rect width="880" height="300" fill="#f6f9ff"/>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle" fill="#192841">
+    <text x="440" y="42" font-size="23" font-weight="600">先算基金净资产，再算每份价值</text>
+    <rect x="42" y="70" width="230" height="194" rx="12" fill="#ffffff" stroke="#b5c9e9" stroke-width="1.6"/>
+    <text x="298" y="180" font-size="34" font-weight="700" fill="#4975ba">−</text>
+    <use href="#fund" transform="translate(157 116) scale(0.96)"/>
+    <text x="157" y="188" font-size="22" font-weight="500" fill="#51617c">总资产</text>
+    <text x="157" y="231" font-size="28" font-weight="700" fill="#234f9e">1,200 万元</text>
+    <rect x="325" y="70" width="230" height="194" rx="12" fill="#ffffff" stroke="#b5c9e9" stroke-width="1.6"/>
+    <text x="581" y="180" font-size="34" font-weight="700" fill="#4975ba">=</text>
+    <use href="#book" transform="translate(440 116) scale(0.96)"/>
+    <text x="440" y="188" font-size="22" font-weight="500" fill="#51617c">负债</text>
+    <text x="440" y="231" font-size="29" font-weight="700" fill="#234f9e">200 万元</text>
+    <rect x="608" y="70" width="230" height="194" rx="12" fill="#fff3d5" stroke="#e3cc9c" stroke-width="1.6"/>
+    <use href="#wallet" transform="translate(723 116) scale(0.96)"/>
+    <text x="723" y="188" font-size="22" font-weight="500" fill="#51617c">基金净资产</text>
+    <text x="723" y="231" font-size="28" font-weight="700" fill="#88551a">1,000 万元</text>
+  </g>
+</svg>

@@ -1,0 +1,22 @@
+{
+  "type": "lifecycle",
+  "caption": "从发行到到期的债券生命周期",
+  "alt": "示例固定利率附息债券在发行日由投资者支付认购款，发行人按约在存续期付息，到期还本并支付最后一期利息。",
+  "items": [
+    {
+      "label": "发行日",
+      "value": "投资者出资",
+      "symbol": "person"
+    },
+    {
+      "label": "存续期",
+      "value": "发行人付息",
+      "symbol": "company"
+    },
+    {
+      "label": "到期日",
+      "value": "发行人还本",
+      "symbol": "wallet"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+<g id="coins" stroke="{{primary}}" stroke-width="2.4" fill="{{white}}" stroke-linejoin="round" stroke-linecap="round">
+  <g fill="{{honey}}" stroke="{{ochre}}"><path d="M-25-11v33a25 8 0 0 0 50 0v-33Z" fill="{{amber}}"/><path d="M-25 1a25 8 0 0 0 50 0m-50 11a25 8 0 0 0 50 0" fill="none"/><ellipse cy="-11" rx="25" ry="8"/><circle cx="9" cy="-11" r="20"/><path d="m1-19 8 8 8-8m-8 8v11M1-11h16M1-6h16"/></g>
+</g>

@@ -1,0 +1,22 @@
+{
+  "type": "multiply",
+  "caption": "同一时点的股价和股数",
+  "alt": "同一时点，股价 20 元乘以发行在外的 500 万股，股票总市值为 1 亿元。",
+  "items": [
+    {
+      "label": "每股市价",
+      "value": "20 元",
+      "symbol": "ticket"
+    },
+    {
+      "label": "发行在外",
+      "value": "500 万股",
+      "symbol": "stock"
+    },
+    {
+      "label": "股票总市值",
+      "value": "1 亿元",
+      "symbol": "company"
+    }
+  ]
+}

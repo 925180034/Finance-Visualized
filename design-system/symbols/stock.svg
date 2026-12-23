@@ -1,0 +1,3 @@
+<g id="stock" stroke="{{primary}}" stroke-width="2.4" fill="{{white}}" stroke-linejoin="round" stroke-linecap="round">
+  <g transform="rotate(-8)"><rect x="-32" y="-24" width="64" height="47" rx="4" fill="{{ice}}"/><path d="M-24-16h48v31h-48Z"/><path d="M-15-7H14M-15 1h12m-12 7h7"/><path d="m9 18-3 14 9-5 7 5-2-14" fill="{{amber}}"/><circle cx="14" cy="10" r="10" fill="{{honey}}"/></g>
+</g>

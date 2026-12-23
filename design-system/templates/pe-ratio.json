@@ -1,0 +1,22 @@
+{
+  "type": "divide",
+  "caption": "用过去四季的每股收益计算市盈率",
+  "alt": "每股价格为 20 元，过去四季每股收益合计 2 元，市盈率为 10 倍。",
+  "items": [
+    {
+      "label": "每股市价",
+      "value": "20 元",
+      "symbol": "ticket"
+    },
+    {
+      "label": "每股收益",
+      "value": "2 元",
+      "symbol": "chart"
+    },
+    {
+      "label": "市盈率",
+      "value": "10 倍",
+      "symbol": "scale"
+    }
+  ]
+}

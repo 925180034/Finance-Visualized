@@ -2,7 +2,31 @@
 
 [DESIGN.md](../DESIGN.md) 中的 `colors` 同时生成网站的 CSS 变量和可独立下载的 SVG。页面通过 `var(--primary)` 引用主色，图解中写 `{{primary}}`。图稿、符号和品牌插图都保留在这个目录。
 
-## 选图
+## 两种图稿来源
+
+`templates/` 下每个图解 ID 只选一种源文件。需要精细布局时直接编写带变量的 SVG。三项式图解用 JSON 表达数据，由 [graphic.ts](../packages/knowledge/graphic.ts) 排版，参考[市盈率](templates/pe-ratio.json)。两者均由 `npm run diagrams` 生成独立图。图题和替代文字在 JSON 与正文中保持一致。
+
+JSON 使用 `type`、`caption`、`alt` 和含三项的 `items`。每项有 `symbol`、`label`、`value`，后两个字段各不超过 11 字。标题上限 28 字。下列类型可一起用于新文章。
+
+| 场景 | 类型 | 例图 |
+| --- | --- | --- |
+| 时间轴、生命周期 | `timeline`、`lifecycle` | [普通年金](../apps/web/public/diagrams/annuity.svg)、[债券](../apps/web/public/diagrams/bond.svg) |
+| 资金流、交易流程、因果 | `flow`、`cause` | [基金](../apps/web/public/diagrams/mutual-fund.svg)、[市场风险](../apps/web/public/diagrams/market-risk.svg) |
+| 循环、层级、汇总 | `cycle`、`tree`、`split` | [信用](../apps/web/public/diagrams/credit.svg)、[指数基金](../apps/web/public/diagrams/index-fund.svg)、[流动性](../apps/web/public/diagrams/liquidity-risk.svg) |
+| 情景比较、乘除公式、资产减负债 | `compare`、`multiply`、`divide`、`balance` | [风险分散](../apps/web/public/diagrams/diversification.svg)、[股票市值](../apps/web/public/diagrams/market-cap.svg)、[利率](../apps/web/public/diagrams/interest-rate.svg)、[基金净值](../apps/web/public/diagrams/nav.svg) |
+
+可用符号名包括 `bank`、`person`、`company`、`coins`、`coin`、`basket`、`wallet`、`chart`、`stock`、`clock`、`fund`、`shield`、`book`、`ticket`、`scale`、`percent` 与 `certificate`。独立图标见 [symbols 成图](../apps/web/public/symbols/)。首页两幅场景插图保存在 [brand](brand/)。
+
+## 曲线与关系模板
+
+[plots.ts](plots.ts) 中的 `plot` 将实际数值映射到坐标轴，支持折线、散点和图例。示例数据为教学假设，不计入正式图库。
+
+- [供需交点](examples/supply-demand.svg) 演示两条曲线的均衡点，概念参照[圣路易斯联储对市场均衡的解释](https://www.stlouisfed.org/publications/regional-economist/2022/dec/employment-fluctuations-world-oil-market)。
+- [期权到期损益](examples/option-payoff.svg) 按每单位 `max(到期价 − 100, 0) − 5` 计算，忽略费用与资金时间价值。术语参照 [Investor.gov 期权入门](https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-63)。
+- [风险与收益](examples/risk-return.svg) 用三组虚构的同期间年化波动率和收益率展示散点。
+- [机构关系](examples/institutions.svg) 按存款和贷款两份合同标出资金方向，参照 [IMF 对银行职能的介绍](https://www.imf.org/en/publications/fandd/issues/series/back-to-basics/banks)。
+
+## 手工排版的原理图
 
 从一个读者问题出发，选取与数据关系相符的模板。每个模板都有一张可直接查看的成图。
 

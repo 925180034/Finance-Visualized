@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="300" viewBox="0 0 880 300" role="img" aria-labelledby="title desc">
+  <title id="title">把今天的本金推到两年后</title>
+  <desc id="desc">5,000 元按固定年利率 4% 逐年复利，无额外收支，一年后 5,200 元，两年后 5,408 元。</desc>
+  <defs><g id="wallet" stroke="#234f9e" stroke-width="2.4" fill="#ffffff" stroke-linejoin="round" stroke-linecap="round">
+  <path d="m-28-18 43-13 6 19" fill="#ffdc8c"/><rect x="-33" y="-18" width="62" height="46" rx="7" fill="#b5c9e9"/><path d="M-29-10H27M-24 19H19" stroke-dasharray="3 5"/><rect x="6" y="-5" width="28" height="19" rx="6" fill="#fff3d5"/><circle cx="15" cy="4" r="3" fill="#edab40"/>
+</g>
+    <g id="clock" stroke="#234f9e" stroke-width="2.4" fill="#ffffff" stroke-linejoin="round" stroke-linecap="round">
+  <circle r="31" fill="#e3ecff"/><circle r="25"/><path d="M0-20V0l15 9" stroke-width="3" fill="none"/><path d="M0 0V-24A24 24 0 0 1 21 12Z" fill="#ffdc8c"/><circle r="3" fill="#234f9e"/>
+</g>
+    <g id="coins" stroke="#234f9e" stroke-width="2.4" fill="#ffffff" stroke-linejoin="round" stroke-linecap="round">
+  <g fill="#ffdc8c" stroke="#98601c"><path d="M-25-11v33a25 8 0 0 0 50 0v-33Z" fill="#edab40"/><path d="M-25 1a25 8 0 0 0 50 0m-50 11a25 8 0 0 0 50 0" fill="none"/><ellipse cy="-11" rx="25" ry="8"/><circle cx="9" cy="-11" r="20"/><path d="m1-19 8 8 8-8m-8 8v11M1-11h16M1-6h16"/></g>
+</g></defs>
+  <rect width="880" height="300" fill="#f6f9ff"/>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle" fill="#192841">
+    <text x="440" y="42" font-size="23" font-weight="600">把今天的本金推到两年后</text>
+    <path d="M55 166H829l-12-8m12 8-12 8" fill="none" stroke="#4975ba" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="157" cy="166" r="7" stroke="#234f9e" stroke-width="3" fill="#ffffff"/>
+    <use href="#wallet" transform="translate(157 104) scale(1)"/>
+    <text x="157" y="211" font-size="22" font-weight="500" fill="#51617c">现在</text>
+    <text x="157" y="253" font-size="29" font-weight="700" fill="#234f9e">5,000 元</text>
+    <circle cx="440" cy="166" r="7" stroke="#234f9e" stroke-width="3" fill="#ffffff"/>
+    <use href="#clock" transform="translate(440 104) scale(1)"/>
+    <text x="440" y="211" font-size="22" font-weight="500" fill="#51617c">一年后</text>
+    <text x="440" y="253" font-size="29" font-weight="700" fill="#234f9e">5,200 元</text>
+    <circle cx="723" cy="166" r="7" stroke="#234f9e" stroke-width="3" fill="#edab40"/>
+    <use href="#coins" transform="translate(723 104) scale(1)"/>
+    <text x="723" y="211" font-size="22" font-weight="500" fill="#51617c">两年后</text>
+    <text x="723" y="253" font-size="29" font-weight="700" fill="#88551a">5,408 元</text>
+  </g>
+</svg>

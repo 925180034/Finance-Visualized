@@ -1,0 +1,22 @@
+{
+  "type": "divide",
+  "caption": "一年期利率的计算",
+  "alt": "一年到期一次还本付息，无其他费用。50 元利息除以本金 1,000 元，得到 5% 的年利率。",
+  "items": [
+    {
+      "label": "一年利息",
+      "value": "50 元",
+      "symbol": "coins"
+    },
+    {
+      "label": "借入本金",
+      "value": "1,000 元",
+      "symbol": "wallet"
+    },
+    {
+      "label": "年利率",
+      "value": "5%",
+      "symbol": "percent"
+    }
+  ]
+}

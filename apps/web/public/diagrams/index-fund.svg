@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="300" viewBox="0 0 880 300" role="img" aria-labelledby="title desc">
+  <title id="title">从目标指数到基金表现</title>
+  <desc id="desc">基金可以完整复制或抽样持有指数成分。示例中指数回报 5%，基金回报 4.8%，单期差额为负 0.2 个百分点。</desc>
+  <defs><g id="chart" stroke="#234f9e" stroke-width="2.4" fill="#ffffff" stroke-linejoin="round" stroke-linecap="round">
+  <path fill="#e3ecff" d="M-30 9h12v21h-12zM-7-2H5v32H-7z"/><path fill="#edab40" d="M16-12h12v42H16z"/><path d="M-35 30h70M-31-6l20-14 11 4 24-16m-12 0h12v12" fill="none" stroke-width="3"/>
+</g>
+    <g id="stock" stroke="#234f9e" stroke-width="2.4" fill="#ffffff" stroke-linejoin="round" stroke-linecap="round">
+  <g transform="rotate(-8)"><rect x="-32" y="-24" width="64" height="47" rx="4" fill="#e3ecff"/><path d="M-24-16h48v31h-48Z"/><path d="M-15-7H14M-15 1h12m-12 7h7"/><path d="m9 18-3 14 9-5 7 5-2-14" fill="#edab40"/><circle cx="14" cy="10" r="10" fill="#ffdc8c"/></g>
+</g>
+    <g id="fund" stroke="#234f9e" stroke-width="2.4" fill="#ffffff" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M-3-28a30 30 0 1 0 30 30H-3Z" fill="#b5c9e9"/><path d="M3-34a30 30 0 0 1 30 30H3Z" fill="#ffdc8c"/><path d="M-3 2l-21 21A30 30 0 0 0 27 2Z" fill="#e3ecff"/>
+</g></defs>
+  <rect width="880" height="300" fill="#f6f9ff"/>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle" fill="#192841">
+    <text x="440" y="42" font-size="23" font-weight="600">从目标指数到基金表现</text>
+    <rect x="50" y="127" width="320" height="86" rx="12" fill="#fff3d5" stroke="#e3cc9c" stroke-width="1.6"/>
+    <use href="#chart" transform="translate(102 171) scale(0.86)"/>
+    <text x="245" y="160" font-size="20" font-weight="500" fill="#51617c">目标指数</text>
+    <text x="245" y="193" font-size="25" font-weight="700" fill="#88551a">同期涨 5%</text>
+    <rect x="510" y="70" width="320" height="86" rx="12" fill="#ffffff" stroke="#b5c9e9" stroke-width="1.6"/>
+    <use href="#stock" transform="translate(562 114) scale(0.86)"/>
+    <text x="705" y="103" font-size="20" font-weight="500" fill="#51617c">持仓方式</text>
+    <text x="705" y="136" font-size="25" font-weight="700" fill="#234f9e">复制或抽样</text>
+    <rect x="510" y="183" width="320" height="86" rx="12" fill="#ffffff" stroke="#b5c9e9" stroke-width="1.6"/>
+    <use href="#fund" transform="translate(562 227) scale(0.86)"/>
+    <text x="705" y="216" font-size="20" font-weight="500" fill="#51617c">示例基金</text>
+    <text x="705" y="249" font-size="25" font-weight="700" fill="#234f9e">同期涨 4.8%</text>
+    <path d="M370 170H440V113H510M440 170V226H510" fill="none" stroke="#4975ba" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+</svg>

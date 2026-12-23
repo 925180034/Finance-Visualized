@@ -1,0 +1,22 @@
+{
+  "type": "flow",
+  "caption": "从投资目标到持仓调整",
+  "alt": "基金合同限定投资范围，管理人根据研究选择资产和比例，再按策略调整持仓。",
+  "items": [
+    {
+      "label": "投资约定",
+      "value": "可投哪些资产",
+      "symbol": "book"
+    },
+    {
+      "label": "管理人研究",
+      "value": "选择与定权",
+      "symbol": "person"
+    },
+    {
+      "label": "持仓组合",
+      "value": "持续调整",
+      "symbol": "fund"
+    }
+  ]
+}

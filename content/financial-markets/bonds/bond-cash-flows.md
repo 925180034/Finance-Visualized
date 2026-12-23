@@ -14,8 +14,24 @@ sources:
     locator: 一、债券要素（三）（四）
   - id: sec-coupon-payment
     locator: 票息的计算
-prerequisites: [coupon-rate]
-related: [present-value]
+prerequisites:
+  - coupon-rate
+related:
+  - present-value
+aliases:
+  - 付息
+level: 入门
+lab: bond
+exercise:
+  question: 三年总收款 10,486 元都是利息吗？
+  answer: 其中 10,000 元是本金，162 × 3 = 486 元是利息。
+review:
+  version: 1
+  date: 2026-12-23
+  status: 已复核
+  timeSensitive: false
+  method: AI 辅助核对
+  note: 核对还本日与年付息频率，第三年本金只计一次。
 ---
 
 ## 为什么最后一笔特别大？

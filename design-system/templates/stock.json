@@ -1,0 +1,22 @@
+{
+  "type": "divide",
+  "caption": "从总股数看持股比例",
+  "alt": "假设公司只有同权普通股，发行在外一万股，持有一百股对应百分之一的权益。",
+  "items": [
+    {
+      "label": "持有股数",
+      "value": "100 股",
+      "symbol": "stock"
+    },
+    {
+      "label": "发行在外",
+      "value": "10,000 股",
+      "symbol": "company"
+    },
+    {
+      "label": "持股比例",
+      "value": "1%",
+      "symbol": "person"
+    }
+  ]
+}

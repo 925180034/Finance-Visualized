@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="300" viewBox="0 0 880 300" role="img" aria-labelledby="title desc">
+  <title id="title">三个假设组合的波动与收益</title>
+  <desc id="desc">同一观察区间，甲乙两组收益率相同，乙的波动率更高。三组数据均为虚构。</desc>
+  <defs></defs>
+  <rect width="880" height="300" fill="#f6f9ff"/>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle" fill="#192841">
+    <text x="440" y="42" font-size="23" font-weight="600">三个假设组合的波动与收益</text>
+    <text x="341" y="286" fill="#192841" font-size="17">年化波动率（%）</text>
+    <text x="96" y="58" fill="#192841" font-size="17">年化收益率（%）</text>
+    <text x="63" y="239" fill="#51617c" font-size="17">0</text>
+    <path d="M96 233H586" stroke="#4975ba"/>
+    <text x="63" y="200" fill="#51617c" font-size="17">2</text>
+    <path d="M96 194H586" stroke="#d9e0ed"/>
+    <text x="63" y="161" fill="#51617c" font-size="17">4</text>
+    <path d="M96 155H586" stroke="#d9e0ed"/>
+    <text x="63" y="122" fill="#51617c" font-size="17">6</text>
+    <path d="M96 116H586" stroke="#d9e0ed"/>
+    <text x="63" y="83" fill="#51617c" font-size="17">8</text>
+    <path d="M96 77H586" stroke="#d9e0ed"/>
+    <text x="96" y="255" fill="#51617c" font-size="17">0</text>
+    <text x="218.5" y="255" fill="#51617c" font-size="17">5</text>
+    <text x="341" y="255" fill="#51617c" font-size="17">10</text>
+    <text x="463.5" y="255" fill="#51617c" font-size="17">15</text>
+    <text x="586" y="255" fill="#51617c" font-size="17">20</text>
+    <path d="M96 77V233H586" stroke="#809cc9" fill="none"/>
+    <circle cx="218.5" cy="155" r="6" fill="#234f9e"/>
+    <text x="236.5" y="146" fill="#234f9e" font-size="17">甲</text>
+    <text x="733" y="110" fill="#234f9e" font-size="17">甲 · 5% 波动，4% 收益</text>
+    <circle cx="463.5" cy="155" r="6" fill="#af6817"/>
+    <text x="481.5" y="146" fill="#af6817" font-size="17">乙</text>
+    <text x="733" y="152" fill="#af6817" font-size="17">乙 · 15% 波动，4% 收益</text>
+    <circle cx="341" cy="116" r="6" fill="#234f9e"/>
+    <text x="359" y="107" fill="#234f9e" font-size="17">丙</text>
+    <text x="733" y="194" fill="#234f9e" font-size="17">丙 · 10% 波动，6% 收益</text>
+  </g>
+</svg>

@@ -1,0 +1,22 @@
+{
+  "type": "cause",
+  "caption": "市场价格变动如何影响持仓",
+  "alt": "持有 100 股不变，市场价格从每股 20 元降到 18 元，持仓市值减少 200 元。",
+  "items": [
+    {
+      "label": "固定持仓",
+      "value": "100 股",
+      "symbol": "stock"
+    },
+    {
+      "label": "每股跌幅",
+      "value": "2 元",
+      "symbol": "ticket"
+    },
+    {
+      "label": "市值减少",
+      "value": "200 元",
+      "symbol": "wallet"
+    }
+  ]
+}

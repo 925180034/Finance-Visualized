@@ -31,6 +31,20 @@ export default function Explorer({ atlas }: { atlas: Atlas }) {
     return () => media.removeEventListener("change", sync);
   }, []);
 
+  useEffect(() => {
+    const panel = directory.current;
+    if (!panel?.open || !window.matchMedia("(min-width: 960px)").matches) return;
+    const target = panel.querySelector<HTMLAnchorElement>(`a[href="#${current.id}"]`);
+    const viewport = panel.parentElement;
+    if (!target || !viewport) return;
+    for (let node = target.parentElement; node && node !== panel; node = node.parentElement) {
+      if (node instanceof HTMLDetailsElement) node.open = true;
+    }
+    const delta = target.getBoundingClientRect().top - viewport.getBoundingClientRect().top;
+    if (delta < 46 || delta + target.offsetHeight > viewport.clientHeight)
+      viewport.scrollTop += delta - viewport.clientHeight / 2;
+  }, [current.id]);
+
   function branches(items: Branch[]) {
     return items.map(({ label, children, ids }) => (
       <details key={label} open>

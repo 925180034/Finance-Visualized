@@ -1,6 +1,6 @@
 ---
 id: present-value
-title: 现金流折现
+title: 现值与现金流折现
 titleEn: Present Value
 topic: time-value
 order: 3
@@ -14,8 +14,26 @@ sources:
     locator: 10.2 Bond Valuation，现金流现值
   - id: mof-2024-174
     locator: 一、债券要素（三）（四）
-prerequisites: [compound-interest]
-related: [bond-cash-flows]
+prerequisites:
+  - compound-interest
+related:
+  - bond-cash-flows
+aliases:
+  - 现值
+  - PV
+  - 现金流折现
+level: 入门
+lab: discount
+exercise:
+  question: 按年折现率 3%，一年后的 103 元今天值多少？
+  answer: 103 ÷ 1.03 = 100 元。
+review:
+  version: 1
+  date: 2026-12-23
+  status: 已复核
+  timeSensitive: false
+  method: AI 辅助核对
+  note: 逐期核对现值，保持同一估值日。
 ---
 
 ## 怎样把明年的钱换成今天的钱？

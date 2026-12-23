@@ -44,12 +44,15 @@
   color: var(--line);
 }
 .directory > summary {
+  position: sticky;
+  top: 0;
+  background: var(--white);
   font-size: 18px;
   margin-bottom: 10px;
   font-family: var(--book);
 }
 .directory > details + details {
-  margin-top: 14px;
+  margin-top: 12px;
 }
 .directory :where(details) div {
   padding-left: 13px;
@@ -227,6 +230,7 @@
     border-radius: 6px;
   }
   .directory > summary {
+    background: var(--paper);
     font-size: 16px;
     margin-bottom: 0;
   }
@@ -288,5 +292,52 @@
     align-items: start;
     flex-direction: column;
     margin-top: 20px;
+  }
+}
+.atlas-layout > nav {
+  max-height: 690px;
+  overflow-y: auto;
+  scrollbar-color: var(--edge) var(--white);
+  scrollbar-width: thin;
+}
+.roadmap {
+  margin-top: 34px;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+}
+.roadmap summary {
+  color: var(--primary);
+  font-weight: 600;
+}
+.roadmap :where(p) {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 10px;
+}
+.roadmap > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(186px, 1fr));
+  gap: 28px;
+  margin-top: 24px;
+}
+.roadmap section {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 7px;
+}
+.roadmap h2 {
+  font-size: 18px;
+}
+.roadmap :where(span) {
+  color: var(--muted);
+}
+.roadmap a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 959px) {
+  .atlas-layout > nav {
+    max-height: 55vh;
   }
 }

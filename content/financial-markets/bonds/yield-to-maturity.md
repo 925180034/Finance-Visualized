@@ -14,8 +14,25 @@ sources:
     locator: Yield to maturity (YTM)
   - id: mof-2024-174
     locator: 一、债券要素（三）（四）
-prerequisites: [bond-pricing]
-related: [coupon-rate, interest-rate-risk]
+prerequisites:
+  - bond-pricing
+related:
+  - coupon-rate
+  - interest-rate-risk
+aliases:
+  - YTM
+level: 进阶
+lab: bond
+exercise:
+  question: 在文中条件下，按面值买入时到期收益率是多少？
+  answer: 1.62%。按票面利率折现，现值合计恰好等于面值。
+review:
+  version: 1
+  date: 2026-12-23
+  status: 已复核
+  timeSensitive: false
+  method: AI 辅助核对
+  note: 核对 FINRA 定义，用三档利率代回核算。
 ---
 
 ## 从价格倒推利率

@@ -1,0 +1,22 @@
+{
+  "type": "timeline",
+  "caption": "把今天的本金推到两年后",
+  "alt": "5,000 元按固定年利率 4% 逐年复利，无额外收支，一年后 5,200 元，两年后 5,408 元。",
+  "items": [
+    {
+      "label": "现在",
+      "value": "5,000 元",
+      "symbol": "wallet"
+    },
+    {
+      "label": "一年后",
+      "value": "5,200 元",
+      "symbol": "clock"
+    },
+    {
+      "label": "两年后",
+      "value": "5,408 元",
+      "symbol": "coins"
+    }
+  ]
+}

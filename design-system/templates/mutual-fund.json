@@ -1,0 +1,22 @@
+{
+  "type": "flow",
+  "caption": "从投资者到基金组合",
+  "alt": "投资者申购基金份额，基金汇集资金并按约投资股票、债券等资产。持有人按份额参与组合损益。",
+  "items": [
+    {
+      "label": "投资者",
+      "value": "申购份额",
+      "symbol": "person"
+    },
+    {
+      "label": "基金",
+      "value": "汇集资金",
+      "symbol": "fund"
+    },
+    {
+      "label": "投资组合",
+      "value": "持有多种资产",
+      "symbol": "stock"
+    }
+  ]
+}

@@ -6,6 +6,7 @@
   "exports": {
     ".": "./index.ts",
     "./atlas": "./atlas.ts",
+    "./lab": "./lab.ts",
     "./bond": "./bond.ts"
   },
   "dependencies": {

@@ -1,0 +1,22 @@
+{
+  "type": "flow",
+  "caption": "一笔零花钱的三种用途",
+  "alt": "手里有 100 元。书的标价是 30 元，用货币结账，余下 70 元留待以后使用。",
+  "items": [
+    {
+      "label": "计价单位",
+      "value": "一本书 30 元",
+      "symbol": "ticket"
+    },
+    {
+      "label": "交换媒介",
+      "value": "支付 30 元",
+      "symbol": "person"
+    },
+    {
+      "label": "价值储藏",
+      "value": "留下 70 元",
+      "symbol": "wallet"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "type": "multiply",
+  "caption": "从公司分配到股东收款",
+  "alt": "每股现金股息为 0.30 元，符合分配条件的股份共 200 股，税前合计 60 元。",
+  "items": [
+    {
+      "label": "符合条件的股份",
+      "value": "200 股",
+      "symbol": "stock"
+    },
+    {
+      "label": "每股现金股息",
+      "value": "0.30 元",
+      "symbol": "coin"
+    },
+    {
+      "label": "税前合计",
+      "value": "60 元",
+      "symbol": "wallet"
+    }
+  ]
+}

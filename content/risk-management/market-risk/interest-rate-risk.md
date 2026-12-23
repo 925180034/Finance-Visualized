@@ -4,8 +4,11 @@ title: 利率风险
 titleEn: Interest Rate Risk
 topic: market-risk
 summary: 每年收到的票息没有变，为什么债券的转手价格可能下跌？
-prerequisites: [bond-pricing]
-related: [yield-to-maturity]
+prerequisites:
+  - bond-pricing
+related:
+  - market-risk
+  - yield-to-maturity
 diagram:
   id: interest-rate-risk
   caption: 同一估值日，两种市场利率情景
@@ -17,6 +20,20 @@ sources:
     locator: 一、债券要素（三）（四）
   - id: openstax-bonds
     locator: 10.2 Bond Valuation
+aliases:
+  - 利率敏感性
+level: 进阶
+lab: bond
+exercise:
+  question: 1.62% 升到 3% 相差多少个百分点？
+  answer: 相差 1.38 个百分点，即 138 个基点。
+review:
+  version: 1
+  date: 2026-12-23
+  status: 已复核
+  timeSensitive: false
+  method: AI 辅助核对
+  note: 对照同日不变现金流，核实 390.35 元价差。
 ---
 
 ## 价格为什么会下降？

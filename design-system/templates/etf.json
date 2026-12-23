@@ -1,0 +1,22 @@
+{
+  "type": "compare",
+  "caption": "一份 ETF 的两种价格",
+  "alt": "假设按可比时点的每份净值 2 元和市场价格 2.04 元计算，溢价率为 2%。",
+  "items": [
+    {
+      "label": "每份净值",
+      "value": "2.00 元",
+      "symbol": "book"
+    },
+    {
+      "label": "市场成交价",
+      "value": "2.04 元",
+      "symbol": "ticket"
+    },
+    {
+      "label": "相对净值",
+      "value": "溢价 2%",
+      "symbol": "percent"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+<g id="wallet" stroke="{{primary}}" stroke-width="2.4" fill="{{white}}" stroke-linejoin="round" stroke-linecap="round">
+  <path d="m-28-18 43-13 6 19" fill="{{honey}}"/><rect x="-33" y="-18" width="62" height="46" rx="7" fill="{{edge}}"/><path d="M-29-10H27M-24 19H19" stroke-dasharray="3 5"/><rect x="6" y="-5" width="28" height="19" rx="6" fill="{{sand}}"/><circle cx="15" cy="4" r="3" fill="{{amber}}"/>
+</g>

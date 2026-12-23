@@ -1,0 +1,22 @@
+{
+  "type": "compare",
+  "caption": "用同一篮子商品比较物价",
+  "alt": "同数量、同品质的一篮子商品去年花 100 元，今年同月花 105 元。这只示例篮子的同比涨幅为 5%。",
+  "items": [
+    {
+      "label": "去年同月",
+      "value": "100 元",
+      "symbol": "basket"
+    },
+    {
+      "label": "今年同月",
+      "value": "105 元",
+      "symbol": "basket"
+    },
+    {
+      "label": "同比涨幅",
+      "value": "5%",
+      "symbol": "percent"
+    }
+  ]
+}

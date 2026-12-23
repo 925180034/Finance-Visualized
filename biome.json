@@ -5,6 +5,8 @@
       "!!**/.next",
       "!!**/node_modules",
       "!!**/.agents",
+      "!!drafts",
+      "!!private",
       "!!**/.taste-skill",
       "!!**/.impeccable",
       "!!**/next-env.d.ts",

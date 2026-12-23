@@ -14,7 +14,24 @@ sources:
     locator: 票息的计算
   - id: mof-2024-174
     locator: 一、债券要素（一）（三）（四）
-related: [yield-to-maturity]
+related:
+  - yield-to-maturity
+prerequisites:
+  - bond
+aliases:
+  - 票息率
+level: 入门
+lab: bond
+exercise:
+  question: 面值 5,000 元，年票息率 1.62%，一年利息多少？
+  answer: 5,000 × 1.62% = 81 元。
+review:
+  version: 1
+  date: 2026-12-23
+  status: 已复核
+  timeSensitive: false
+  method: AI 辅助核对
+  note: 核对财政部发行条款，面值乘票面利率。
 ---
 
 ## 利息按什么金额计算？

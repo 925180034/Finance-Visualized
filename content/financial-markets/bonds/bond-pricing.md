@@ -14,7 +14,23 @@ sources:
     locator: 10.2 Bond Valuation，图 10.4
   - id: mof-2024-174
     locator: 一、债券要素（三）（四）
-prerequisites: [bond-cash-flows, present-value]
+prerequisites:
+  - bond-cash-flows
+  - present-value
+aliases:
+  - 债券估值
+level: 进阶
+lab: bond
+exercise:
+  question: 折现率为零时，这三笔收款合计值多少？
+  answer: 162 + 162 + 10,162 = 10,486 元。
+review:
+  version: 1
+  date: 2026-12-23
+  status: 已复核
+  timeSensitive: false
+  method: AI 辅助核对
+  note: 逐期折现与年金加本金交叉计算。
 ---
 
 ## 每一笔收款值多少？

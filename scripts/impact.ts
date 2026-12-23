@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { readLibrary } from "@finance-visualized/knowledge";
 import { findImpact } from "../packages/knowledge/impact.ts";
 
@@ -16,7 +17,9 @@ if (!id) {
     }
   }
   for (const entry of matches) {
-    const template = entry.diagram ? `design-system/templates/${entry.diagram}.svg` : "无图解";
+    const template = entry.diagram
+      ? `design-system/templates/${entry.diagram}.${existsSync(`design-system/templates/${entry.diagram}.json`) ? "json" : "svg"}`
+      : "无图解";
     console.log(
       `[${entry.reviewOnly ? "建议对照" : "核查"}] ${entry.title} /learn/${entry.id}  ${entry.reasons.join("、")}  ${template}`,
     );

@@ -1,0 +1,22 @@
+{
+  "type": "compare",
+  "caption": "同一笔钱可以买多少份",
+  "alt": "预算始终为 100 元。单价从 10 元涨到 12.50 元后，可购买的数量从 10 份降到 8 份，减少 20%。",
+  "items": [
+    {
+      "label": "手中预算",
+      "value": "100 元",
+      "symbol": "wallet"
+    },
+    {
+      "label": "每份 10 元",
+      "value": "买 10 份",
+      "symbol": "basket"
+    },
+    {
+      "label": "每份 12.50 元",
+      "value": "买 8 份",
+      "symbol": "basket"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="300" viewBox="0 0 880 300" role="img" aria-labelledby="title desc">
+  <title id="title">一年期利率的计算</title>
+  <desc id="desc">一年到期一次还本付息，无其他费用。50 元利息除以本金 1,000 元，得到 5% 的年利率。</desc>
+  <defs><g id="coins" stroke="#234f9e" stroke-width="2.4" fill="#ffffff" stroke-linejoin="round" stroke-linecap="round">
+  <g fill="#ffdc8c" stroke="#98601c"><path d="M-25-11v33a25 8 0 0 0 50 0v-33Z" fill="#edab40"/><path d="M-25 1a25 8 0 0 0 50 0m-50 11a25 8 0 0 0 50 0" fill="none"/><ellipse cy="-11" rx="25" ry="8"/><circle cx="9" cy="-11" r="20"/><path d="m1-19 8 8 8-8m-8 8v11M1-11h16M1-6h16"/></g>
+</g>
+    <g id="wallet" stroke="#234f9e" stroke-width="2.4" fill="#ffffff" stroke-linejoin="round" stroke-linecap="round">
+  <path d="m-28-18 43-13 6 19" fill="#ffdc8c"/><rect x="-33" y="-18" width="62" height="46" rx="7" fill="#b5c9e9"/><path d="M-29-10H27M-24 19H19" stroke-dasharray="3 5"/><rect x="6" y="-5" width="28" height="19" rx="6" fill="#fff3d5"/><circle cx="15" cy="4" r="3" fill="#edab40"/>
+</g>
+    <g id="percent" stroke="#234f9e" stroke-width="2.4" fill="#ffffff" stroke-linejoin="round" stroke-linecap="round">
+  <circle r="31" fill="#ffdc8c"/><circle cx="-10" cy="-10" r="6"/><circle cx="10" cy="10" r="6"/><path d="M-12 15 12-15" stroke-width="4"/>
+</g></defs>
+  <rect width="880" height="300" fill="#f6f9ff"/>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle" fill="#192841">
+    <text x="440" y="42" font-size="23" font-weight="600">一年期利率的计算</text>
+    <rect x="42" y="70" width="230" height="194" rx="12" fill="#ffffff" stroke="#b5c9e9" stroke-width="1.6"/>
+    <text x="298" y="180" font-size="34" font-weight="700" fill="#4975ba">÷</text>
+    <use href="#coins" transform="translate(157 116) scale(0.96)"/>
+    <text x="157" y="188" font-size="22" font-weight="500" fill="#51617c">一年利息</text>
+    <text x="157" y="231" font-size="29" font-weight="700" fill="#234f9e">50 元</text>
+    <rect x="325" y="70" width="230" height="194" rx="12" fill="#ffffff" stroke="#b5c9e9" stroke-width="1.6"/>
+    <text x="581" y="180" font-size="34" font-weight="700" fill="#4975ba">=</text>
+    <use href="#wallet" transform="translate(440 116) scale(0.96)"/>
+    <text x="440" y="188" font-size="22" font-weight="500" fill="#51617c">借入本金</text>
+    <text x="440" y="231" font-size="29" font-weight="700" fill="#234f9e">1,000 元</text>
+    <rect x="608" y="70" width="230" height="194" rx="12" fill="#fff3d5" stroke="#e3cc9c" stroke-width="1.6"/>
+    <use href="#percent" transform="translate(723 116) scale(0.96)"/>
+    <text x="723" y="188" font-size="22" font-weight="500" fill="#51617c">年利率</text>
+    <text x="723" y="231" font-size="29" font-weight="700" fill="#88551a">5%</text>
+  </g>
+</svg>

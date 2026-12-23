@@ -6,16 +6,28 @@ import Header from "./header";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: { default: "图解金融 · 债券入门", template: "%s · 图解金融" },
+  title: { default: "图解金融 · 用图解，读懂金融", template: "%s · 图解金融" },
   description: "用可视化图解和有据可查的案例学习金融知识。",
 };
 
 export default function Layout({ children }: { children: ReactNode }) {
-  const index = getLibrary().lessons.map(({ id, title, titleEn, summary, body }) => ({
+  const { lessons, topics } = getLibrary();
+  const index = lessons.map(({ id, title, titleEn, summary, body, aliases, topic, diagram }) => ({
     id,
     title,
     titleEn,
-    keywords: [title, titleEn, summary, body].join(" ").toLowerCase(),
+    terms: [title, titleEn ?? "", ...(aliases ?? [])].map((x) => x.toLowerCase()),
+    keywords: [
+      title,
+      titleEn,
+      ...(aliases ?? []),
+      summary,
+      body,
+      ...topics[topic],
+      diagram?.caption,
+    ]
+      .join(" ")
+      .toLowerCase(),
   }));
   return (
     <html lang="zh-CN">
@@ -25,6 +37,18 @@ export default function Layout({ children }: { children: ReactNode }) {
         </a>
         <Header index={index} />
         {children}
+        <div className="site-end">
+          <div>
+            图解金融 <span>案例仅供学习，计算结果基于页面列出的假设。</span>
+            <a
+              href="https://github.com/925180034/Finance-Visualized"
+              rel="noreferrer"
+              target="_blank"
+            >
+              GitHub ↗
+            </a>
+          </div>
+        </div>
       </body>
     </html>
   );

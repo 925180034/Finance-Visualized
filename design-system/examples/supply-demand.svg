@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="300" viewBox="0 0 880 300" role="img" aria-labelledby="title desc">
+  <title id="title">供需交点 · 假设市场</title>
+  <desc id="desc">数量为 5 件、单价为 5 元时，示例需求量与供给量相等。</desc>
+  <defs></defs>
+  <rect width="880" height="300" fill="#f6f9ff"/>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle" fill="#192841">
+    <text x="440" y="42" font-size="23" font-weight="600">供需交点 · 假设市场</text>
+    <text x="341" y="286" fill="#192841" font-size="17">数量（件）</text>
+    <text x="96" y="58" fill="#192841" font-size="17">单价（元）</text>
+    <text x="63" y="239" fill="#51617c" font-size="17">0</text>
+    <path d="M96 233H586" stroke="#4975ba"/>
+    <text x="63" y="200" fill="#51617c" font-size="17">2.5</text>
+    <path d="M96 194H586" stroke="#d9e0ed"/>
+    <text x="63" y="161" fill="#51617c" font-size="17">5</text>
+    <path d="M96 155H586" stroke="#d9e0ed"/>
+    <text x="63" y="122" fill="#51617c" font-size="17">7.5</text>
+    <path d="M96 116H586" stroke="#d9e0ed"/>
+    <text x="63" y="83" fill="#51617c" font-size="17">10</text>
+    <path d="M96 77H586" stroke="#d9e0ed"/>
+    <text x="96" y="255" fill="#51617c" font-size="17">0</text>
+    <text x="218.5" y="255" fill="#51617c" font-size="17">2.5</text>
+    <text x="341" y="255" fill="#51617c" font-size="17">5</text>
+    <text x="463.5" y="255" fill="#51617c" font-size="17">7.5</text>
+    <text x="586" y="255" fill="#51617c" font-size="17">10</text>
+    <path d="M96 77V233H586" stroke="#809cc9" fill="none"/>
+    <polyline points="96,77 341,155 586,233" fill="none" stroke="#234f9e" stroke-width="3" />
+    <circle cx="96" cy="77" r="6" fill="#234f9e"/>
+    <circle cx="341" cy="155" r="6" fill="#234f9e"/>
+    <circle cx="586" cy="233" r="6" fill="#234f9e"/>
+    <text x="733" y="110" fill="#234f9e" font-size="17">需求 · 价格 = 10 − 数量</text>
+    <polyline points="96,233 341,155 586,77" fill="none" stroke="#af6817" stroke-width="3" stroke-dasharray="7 4"/>
+    <circle cx="96" cy="233" r="6" fill="#af6817"/>
+    <circle cx="341" cy="155" r="6" fill="#af6817"/>
+    <circle cx="586" cy="77" r="6" fill="#af6817"/>
+    <text x="733" y="152" fill="#af6817" font-size="17">供给 · 价格 = 数量</text>
+  </g>
+</svg>

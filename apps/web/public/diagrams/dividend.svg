@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="300" viewBox="0 0 880 300" role="img" aria-labelledby="title desc">
+  <title id="title">从公司分配到股东收款</title>
+  <desc id="desc">每股现金股息为 0.30 元，符合分配条件的股份共 200 股，税前合计 60 元。</desc>
+  <defs><g id="stock" stroke="#234f9e" stroke-width="2.4" fill="#ffffff" stroke-linejoin="round" stroke-linecap="round">
+  <g transform="rotate(-8)"><rect x="-32" y="-24" width="64" height="47" rx="4" fill="#e3ecff"/><path d="M-24-16h48v31h-48Z"/><path d="M-15-7H14M-15 1h12m-12 7h7"/><path d="m9 18-3 14 9-5 7 5-2-14" fill="#edab40"/><circle cx="14" cy="10" r="10" fill="#ffdc8c"/></g>
+</g>
+    <g id="cash">
+  <g id="coin" stroke="#98601c" stroke-width="1.6" stroke-linejoin="round">
+    <path fill="#edab40" d="M-35 0v10a35 13 0 0 0 70 0V0"/>
+    <path stroke="#98601c" stroke-width="1.3" d="M-27 8v9m9-6v9m9-7v9m9-9v9m9-9v9m9-11v9m9-12v9"/>
+    <ellipse rx="35" ry="13" fill="#ffdc8c"/>
+    <ellipse rx="27" ry="9" stroke-width="1" stroke="#98601c" fill="#ffdc8c"/>
+    <path d="M-10-5 0 0 10-5M0 0v6M-9 0h18M-9 3h18" fill="none"/>
+  </g>
+  <g id="interest">
+    <use href="#coin" y="12"/>
+    <use href="#coin"/>
+    <use href="#coin" y="-12"/>
+  </g>
+  <g id="note" stroke="#234f9e" stroke-width="1.8" stroke-linejoin="round">
+    <path d="m-73-3 92-33 54 22v10L-19 30-73 7Z" fill="#809cc9"/>
+    <path d="M-73-3v10l54 23V19Z" fill="#4975ba"/>
+    <path d="m-73-3 92-33 54 22-92 33Z" fill="#b5c9e9"/>
+    <path d="m-56-3 75-27 38 16-76 27Z" fill="#b5c9e9" stroke-width="1.2"/>
+    <ellipse rx="16" ry="7" cy="-8" fill="#f6f9ff"/>
+    <path d="m-6-10 6 2 6-2m-6 2v4m-5-3h10"/>
+  </g>
+</g>
+    <g id="wallet" stroke="#234f9e" stroke-width="2.4" fill="#ffffff" stroke-linejoin="round" stroke-linecap="round">
+  <path d="m-28-18 43-13 6 19" fill="#ffdc8c"/><rect x="-33" y="-18" width="62" height="46" rx="7" fill="#b5c9e9"/><path d="M-29-10H27M-24 19H19" stroke-dasharray="3 5"/><rect x="6" y="-5" width="28" height="19" rx="6" fill="#fff3d5"/><circle cx="15" cy="4" r="3" fill="#edab40"/>
+</g></defs>
+  <rect width="880" height="300" fill="#f6f9ff"/>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle" fill="#192841">
+    <text x="440" y="42" font-size="23" font-weight="600">从公司分配到股东收款</text>
+    <rect x="42" y="70" width="230" height="194" rx="12" fill="#ffffff" stroke="#b5c9e9" stroke-width="1.6"/>
+    <text x="298" y="180" font-size="34" font-weight="700" fill="#4975ba">×</text>
+    <use href="#stock" transform="translate(157 116) scale(0.96)"/>
+    <text x="157" y="188" font-size="22" font-weight="500" fill="#51617c">符合条件的股份</text>
+    <text x="157" y="231" font-size="29" font-weight="700" fill="#234f9e">200 股</text>
+    <rect x="325" y="70" width="230" height="194" rx="12" fill="#ffffff" stroke="#b5c9e9" stroke-width="1.6"/>
+    <text x="581" y="180" font-size="34" font-weight="700" fill="#4975ba">=</text>
+    <use href="#coin" transform="translate(440 116) scale(0.96)"/>
+    <text x="440" y="188" font-size="22" font-weight="500" fill="#51617c">每股现金股息</text>
+    <text x="440" y="231" font-size="29" font-weight="700" fill="#234f9e">0.30 元</text>
+    <rect x="608" y="70" width="230" height="194" rx="12" fill="#fff3d5" stroke="#e3cc9c" stroke-width="1.6"/>
+    <use href="#wallet" transform="translate(723 116) scale(0.96)"/>
+    <text x="723" y="188" font-size="22" font-weight="500" fill="#51617c">税前合计</text>
+    <text x="723" y="231" font-size="29" font-weight="700" fill="#88551a">60 元</text>
+  </g>
+</svg>

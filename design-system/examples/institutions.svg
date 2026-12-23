@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="300" viewBox="0 0 880 300" role="img" aria-labelledby="title desc">
+  <title id="title">借贷关系 · 简化示意</title>
+  <desc id="desc">储户将钱存入银行，银行向企业贷款。银行对储户承担存款债务，企业对银行承担还款义务。</desc>
+  <defs><g id="person" stroke="#234f9e" stroke-width="2.4" fill="#ffffff" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M-29 29q2-24 29-24t29 24v3h-58Z" fill="#b5c9e9"/><circle cy="-14" r="15"/><path d="M-14-17q12 4 21-9l8 10Q14-30 0-30t-14 13" fill="#234f9e"/><path d="m-6 6 6 7 6-7-2 25h-8Z" fill="#ffdc8c"/>
+</g><g id="bank" stroke="#234f9e" stroke-width="2.4" fill="#ffffff" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M-31 23H31V29H-31Z M-36 29H36V34H-36Z M-31-11H31V-5H-31Z"/><path fill="#b5c9e9" d="M-26-5h8v28h-8zm14 0h8v28h-8zM4-5h8v28H4zm14 0h8v28h-8z"/><path fill="#e3ecff" d="M-36-11 0-32 36-11Z"/><circle cy="-19" r="4.5" fill="#edab40"/>
+</g><g id="company" stroke="#234f9e" stroke-width="2.4" fill="#ffffff" stroke-linejoin="round" stroke-linecap="round">
+  <path fill="#b5c9e9" d="M-31 30v-42h26v42zm25 0v-60h32v60Z"/><path d="M-6 30v-60H5v60Z" fill="#e3ecff"/><path d="M-36 30h72M-23-2h9m-9 10h9m-9 10h9M12-19h7m-7 10h7M12 1h7m-7 10h7m-7 10h7" fill="none"/>
+</g></defs>
+  <rect width="880" height="300" fill="#f6f9ff"/>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle" fill="#192841">
+    <text x="440" y="42" font-size="23" font-weight="600">借贷关系 · 简化示意</text>
+    <use href="#person" x="135" y="147"/><use href="#bank" x="440" y="147"/><use href="#company" x="745" y="147"/>
+   <g font-size="21"><text x="135" y="222">储户</text><text x="440" y="222">商业银行</text><text x="745" y="222">企业</text></g>
+   <path d="M202 127H371l-10-8m10 8-10 8M510 127H675l-10-8m10 8-10 8" stroke="#234f9e" fill="none" stroke-width="3"/>
+   <path d="M371 167H202l10-8m-10 8 10 8M675 167H510l10-8m-10 8 10 8" stroke="#af6817" fill="none" stroke-width="3"/>
+   <g font-size="19" fill="#234f9e"><text x="286" y="105">存入资金</text><text x="592" y="105">发放贷款</text></g>
+   <g font-size="19" fill="#88551a"><text x="286" y="202">按约兑付</text><text x="592" y="202">还本付息</text></g>
+  </g>
+</svg>

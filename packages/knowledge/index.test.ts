@@ -20,7 +20,7 @@ sources: [{ id: book, locator: 第一章 }]
 const lesson = parseLesson(markdown);
 
 test("同一来源可被多篇知识点引用，相关知识可以相互引用", () => {
-  const other = { ...lesson, id: "coupon", related: [lesson.id] };
+  const other = { ...lesson, id: "coupon", title: "票息", related: [lesson.id] };
   checkLinks([{ ...lesson, related: [other.id] }, other], catalog);
 });
 
@@ -65,4 +65,22 @@ test("前置关系禁止循环与失效引用，同领域同层级的节点不�
   assert.throws(() => buildAtlas([a], catalog.topics), /未知前置/);
   const { nodes } = buildAtlas([lesson, { ...lesson, id: "other" }], catalog.topics);
   assert.notEqual(nodes[0].row, nodes[1].row);
+});
+
+test("拦截别名碰撞、空路径引用和重复课节", () => {
+  const paths = [{ id: "intro", title: "入门", summary: "介绍", ids: ["unknown"] }];
+  assert.throws(() => checkLinks([lesson], { ...catalog, paths }), /未知课程/);
+  assert.throws(
+    () =>
+      checkLinks([lesson], { ...catalog, paths: [{ ...paths[0], ids: [lesson.id, lesson.id] }] }),
+    /重复/,
+  );
+  assert.throws(
+    () =>
+      checkLinks(
+        [lesson, { ...lesson, id: "other", title: "新名称", aliases: ["现金 流"] }],
+        catalog,
+      ),
+    /知识名称重复/,
+  );
 });

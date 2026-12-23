@@ -1,0 +1,4 @@
+interface:
+  display_name: "金融图解创作与发布"
+  short_description: "按主题批量编写有出处的金融图解，用教学案例、自测题和复核记录验证草稿"
+  default_prompt: "请用 $finance-publishing 从选题、核查来源到图文预览完成一批图解金融草稿，列出未核实项。"

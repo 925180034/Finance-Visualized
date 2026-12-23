@@ -1,0 +1,22 @@
+{
+  "type": "balance",
+  "caption": "每股价格与账面价值对照",
+  "alt": "在简化资产负债表中，平均每股资产 13 元，减去每股负债 5 元，得到每股净资产 8 元。",
+  "items": [
+    {
+      "label": "每股资产",
+      "value": "13 元",
+      "symbol": "book"
+    },
+    {
+      "label": "每股负债",
+      "value": "5 元",
+      "symbol": "bank"
+    },
+    {
+      "label": "每股净资产",
+      "value": "8 元",
+      "symbol": "company"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+<g id="person" stroke="{{primary}}" stroke-width="2.4" fill="{{white}}" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M-29 29q2-24 29-24t29 24v3h-58Z" fill="{{edge}}"/><circle cy="-14" r="15"/><path d="M-14-17q12 4 21-9l8 10Q14-30 0-30t-14 13" fill="{{primary}}"/><path d="m-6 6 6 7 6-7-2 25h-8Z" fill="{{honey}}"/>
+</g>

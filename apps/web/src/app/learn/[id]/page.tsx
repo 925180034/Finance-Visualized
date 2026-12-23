@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Markdown, { type Components } from "react-markdown";
 import { getLibrary } from "../../../library";
 import { Figure } from "../../figure";
+import { Navigation } from "./navigation";
 
 type Props = { params: Promise<{ id: string }> };
 export const dynamicParams = false;
@@ -28,19 +29,24 @@ export default async function LessonPage({ params }: Props) {
   const { course, topics, sources, atlas, lessons: allLessons } = getLibrary();
   const lesson = findLesson((await params).id);
   const { id, title, titleEn, summary, topic, diagram, body } = lesson;
-  const inCourse = course.some((item) => item.id === id);
-  const levels = new Map(atlas.nodes.map((node) => [node.id, node.col]));
-  const lessons = inCourse
-    ? course
-    : allLessons
-        .filter((item) => item.topic === topic)
-        .sort((a, b) => (levels.get(a.id) ?? 0) - (levels.get(b.id) ?? 0));
+  const compact = ({ id, title }: { id: string; title: string }) => ({ id, title });
+  const paths = getLibrary()
+    .paths.filter((path) => path.ids.includes(id))
+    .map((path) => ({
+      id: path.id,
+      title: path.title,
+      items: path.ids.map((key) => compact(findLesson(key))),
+    }));
+  if (lesson.order) paths.unshift({ id: "", title: "债券学习路径", items: course.map(compact) });
+  if (!paths.length)
+    paths.push({
+      id: topic,
+      title: topics[topic].at(-1) ?? topic,
+      items: allLessons.filter((item) => item.topic === topic).map(compact),
+    });
   const related = atlas.edges
     .filter((edge) => edge.from === id || edge.to === id)
     .map((edge) => (edge.from === id ? edge.to : edge.from));
-  const index = lessons.findIndex((item) => item.id === id);
-  const prev = lessons[index - 1],
-    next = lessons[index + 1];
   const contents = body.split("\n").map((line, i) =>
     line.startsWith("## ") ? (
       <a key={line} href={`#section-${i + 1}`}>
@@ -48,30 +54,11 @@ export default async function LessonPage({ params }: Props) {
       </a>
     ) : null,
   );
-  const directory = lessons.map((item, i) => (
-    <Link
-      key={item.id}
-      aria-current={item.id === id ? "page" : undefined}
-      href={`/learn/${item.id}`}
-    >
-      <span>{String(i + 1).padStart(2, "0")}</span>
-      {item.title}
-    </Link>
-  ));
   return (
     <main id="main" className="reader">
-      <nav className="tree" aria-label="学习路径">
-        <h2>{inCourse ? "债券学习路径" : topics[topic].at(-1)}</h2>
-        {directory}
-      </nav>
+      <Navigation id={id} paths={paths} position="side" />
       <article>
-        <details className="compact">
-          <summary>
-            {inCourse ? "学习路径" : topics[topic].at(-1)} · 第 {index + 1} 节，共 {lessons.length}{" "}
-            节
-          </summary>
-          {directory}
-        </details>
+        <Navigation id={id} paths={paths} position="compact" />
         <p className="trail">
           <Link href={`/map#${id}`}>知识全景　/　{topics[topic].join("　/　")}</Link>
         </p>
@@ -87,6 +74,19 @@ export default async function LessonPage({ params }: Props) {
         <Markdown skipHtml components={components}>
           {body}
         </Markdown>
+        {lesson.lab && (
+          <Link className="try-example" href={`/lab/${lesson.lab}`}>
+            在实验室试算 →
+          </Link>
+        )}
+        {lesson.exercise && (
+          <details className="exercise">
+            <summary>
+              <b>随堂自测</b> {lesson.exercise.question}
+            </summary>
+            <p>{lesson.exercise.answer}</p>
+          </details>
+        )}
         <section className="sources" id="sources">
           <h2>参考来源</h2>
           <ol>
@@ -99,6 +99,10 @@ export default async function LessonPage({ params }: Props) {
               </li>
             ))}
           </ol>
+          <small>
+            {lesson.level} · {lesson.review?.method} · {lesson.review?.date} · 第{" "}
+            {lesson.review?.version} 版
+          </small>
         </section>
         {related.length > 0 && (
           <div className="related">
@@ -113,26 +117,7 @@ export default async function LessonPage({ params }: Props) {
         <Link className="map-return" href={`/map#${id}`}>
           在全景图中查看「{title}」的关联
         </Link>
-        <footer>
-          {prev ? (
-            <Link href={`/learn/${prev.id}`}>
-              <small>上一节</small>
-              {prev.title}
-            </Link>
-          ) : (
-            <Link href="/#lessons">返回学习路径</Link>
-          )}
-          {next ? (
-            <Link href={`/learn/${next.id}`}>
-              <small>下一节</small>
-              {next.title}
-            </Link>
-          ) : inCourse ? (
-            <Link href="/#yield">试算债券价格</Link>
-          ) : (
-            <Link href="/gallery">浏览图解</Link>
-          )}
-        </footer>
+        <Navigation id={id} paths={paths} position="bottom" />
       </article>
       <nav className="toc" aria-label="本页目录">
         <h2>本页目录</h2>

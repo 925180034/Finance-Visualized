@@ -11,6 +11,22 @@ diagram:
 sources:
   - id: sec-compound
     locator: Compound Interest 定义
+prerequisites:
+  - interest-rate
+aliases:
+  - 复息
+level: 入门
+lab: compound
+exercise:
+  question: 如果第一年取走全部利息，第二年还能收到 309 元吗？
+  answer: 不能。剩下的本金只有 10,000 元，按 3% 计息仍为 300 元。
+review:
+  version: 1
+  date: 2026-12-23
+  status: 已复核
+  timeSensitive: false
+  method: AI 辅助核对
+  note: 逐年计息与复利幂次结果一致。
 ---
 
 ## 第二年的 9 元从哪里来？

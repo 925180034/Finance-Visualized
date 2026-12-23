@@ -1,0 +1,3 @@
+<g id="fund" stroke="{{primary}}" stroke-width="2.4" fill="{{white}}" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M-3-28a30 30 0 1 0 30 30H-3Z" fill="{{edge}}"/><path d="M3-34a30 30 0 0 1 30 30H3Z" fill="{{honey}}"/><path d="M-3 2l-21 21A30 30 0 0 0 27 2Z" fill="{{ice}}"/>
+</g>

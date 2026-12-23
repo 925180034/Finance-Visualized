@@ -1,0 +1,22 @@
+{
+  "type": "timeline",
+  "caption": "单利下每年的利息相同",
+  "alt": "一万元按年利率 3% 计单利，每年增加 300 元，第二年末本息累计 10,600 元。",
+  "items": [
+    {
+      "label": "期初本金",
+      "value": "10,000 元",
+      "symbol": "wallet"
+    },
+    {
+      "label": "第 1 年末",
+      "value": "10,300 元",
+      "symbol": "coin"
+    },
+    {
+      "label": "第 2 年末",
+      "value": "10,600 元",
+      "symbol": "coin"
+    }
+  ]
+}

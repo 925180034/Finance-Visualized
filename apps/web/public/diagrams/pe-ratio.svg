@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="300" viewBox="0 0 880 300" role="img" aria-labelledby="title desc">
+  <title id="title">用过去四季的每股收益计算市盈率</title>
+  <desc id="desc">每股价格为 20 元，过去四季每股收益合计 2 元，市盈率为 10 倍。</desc>
+  <defs><g id="ticket" stroke="#234f9e" stroke-width="2.4" fill="#ffffff" stroke-linejoin="round" stroke-linecap="round">
+  <g transform="rotate(-16)"><path d="M-34-19H9L35 0 9 19h-43Z" fill="#fff3d5"/><circle cx="19" r="4"/><path d="m-21-9 8 8 8-8m-8 8v12m-8-11h16m-16 5h16"/></g>
+</g>
+    <g id="chart" stroke="#234f9e" stroke-width="2.4" fill="#ffffff" stroke-linejoin="round" stroke-linecap="round">
+  <path fill="#e3ecff" d="M-30 9h12v21h-12zM-7-2H5v32H-7z"/><path fill="#edab40" d="M16-12h12v42H16z"/><path d="M-35 30h70M-31-6l20-14 11 4 24-16m-12 0h12v12" fill="none" stroke-width="3"/>
+</g>
+    <g id="scale" stroke="#234f9e" stroke-width="2.4" fill="#ffffff" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M0-29v56M-20 30h40M-28-17h56M-33 8l10-25 10 25M13 8l10-25L33 8" fill="none"/><path fill="#ffdc8c" d="M-35 8h24a12 10 0 0 1-24 0M11 8h24a12 10 0 0 1-24 0"/><circle cy="-17" r="5"/>
+</g></defs>
+  <rect width="880" height="300" fill="#f6f9ff"/>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle" fill="#192841">
+    <text x="440" y="42" font-size="23" font-weight="600">用过去四季的每股收益计算市盈率</text>
+    <rect x="42" y="70" width="230" height="194" rx="12" fill="#ffffff" stroke="#b5c9e9" stroke-width="1.6"/>
+    <text x="298" y="180" font-size="34" font-weight="700" fill="#4975ba">÷</text>
+    <use href="#ticket" transform="translate(157 116) scale(0.96)"/>
+    <text x="157" y="188" font-size="22" font-weight="500" fill="#51617c">每股市价</text>
+    <text x="157" y="231" font-size="29" font-weight="700" fill="#234f9e">20 元</text>
+    <rect x="325" y="70" width="230" height="194" rx="12" fill="#ffffff" stroke="#b5c9e9" stroke-width="1.6"/>
+    <text x="581" y="180" font-size="34" font-weight="700" fill="#4975ba">=</text>
+    <use href="#chart" transform="translate(440 116) scale(0.96)"/>
+    <text x="440" y="188" font-size="22" font-weight="500" fill="#51617c">每股收益</text>
+    <text x="440" y="231" font-size="29" font-weight="700" fill="#234f9e">2 元</text>
+    <rect x="608" y="70" width="230" height="194" rx="12" fill="#fff3d5" stroke="#e3cc9c" stroke-width="1.6"/>
+    <use href="#scale" transform="translate(723 116) scale(0.96)"/>
+    <text x="723" y="188" font-size="22" font-weight="500" fill="#51617c">市盈率</text>
+    <text x="723" y="231" font-size="29" font-weight="700" fill="#88551a">10 倍</text>
+  </g>
+</svg>

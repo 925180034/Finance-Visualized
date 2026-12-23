@@ -1,5 +1,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { parse } from "yaml";
+import { examples } from "../design-system/plots.ts";
+import { graphicSchema, graphicTemplate } from "../packages/knowledge/graphic.ts";
 import { checkSvg, renderSvg } from "./svg.ts";
 
 const check = process.argv.includes("--check");
@@ -16,6 +18,14 @@ function collection(dir: string): Record<string, string> {
 }
 const symbols = collection("symbols"),
   templates = collection("templates");
+for (const file of readdirSync("design-system/templates").filter((name) =>
+  name.endsWith(".json"),
+)) {
+  const key = file.slice(0, -5);
+  if (Object.hasOwn(templates, key)) throw new Error(`图解源重复：${key}`);
+  const spec = graphicSchema.parse(JSON.parse(read(`design-system/templates/${file}`)));
+  templates[key] = graphicTemplate(spec);
+}
 const files = new Map<string, string>();
 const vars = Object.entries(colors).map(([key, value]) => {
   if (!/^[a-z][a-z0-9-]*$/.test(key) || !/^#[0-9a-f]{6}$/.test(value))
@@ -35,10 +45,26 @@ function add(path: string, template: string, icon = false) {
     throw new Error(`${path}：${error}`, { cause: error });
   }
 }
+for (const [id, template] of Object.entries(examples))
+  add(`design-system/examples/${id}.svg`, template);
 for (const [id, template] of Object.entries(templates)) add(`${target}/${id}.svg`, template);
 add("apps/web/src/app/icon.svg", read("design-system/brand/icon.svg"), true);
 add("apps/web/public/bond.svg", read("design-system/brand/bond.svg"));
-if (!check) mkdirSync(target, { recursive: true });
+for (const side of ["left", "right"])
+  add(`apps/web/public/${side}.svg`, read(`design-system/brand/${side}.svg`));
+if (!check) {
+  mkdirSync("design-system/examples", { recursive: true });
+  mkdirSync(target, { recursive: true });
+  mkdirSync("apps/web/public/symbols", { recursive: true });
+}
+for (const [name, fragment] of Object.entries(symbols)) {
+  if (["dots", "arrow", "cash"].includes(name)) continue;
+  add(
+    `apps/web/public/symbols/${name}.svg`,
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-40 -40 80 80"><title>${name}</title>${fragment}</svg>\n`,
+    true,
+  );
+}
 for (const file of readdirSync(target)) {
   if (file.endsWith(".svg") && !files.has(`${target}/${file}`))
     throw new Error(`${file} 缺少对应的源模板`);

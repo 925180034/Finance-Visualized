@@ -1,0 +1,3 @@
+<g id="bank" stroke="{{primary}}" stroke-width="2.4" fill="{{white}}" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M-31 23H31V29H-31Z M-36 29H36V34H-36Z M-31-11H31V-5H-31Z"/><path fill="{{edge}}" d="M-26-5h8v28h-8zm14 0h8v28h-8zM4-5h8v28H4zm14 0h8v28h-8z"/><path fill="{{ice}}" d="M-36-11 0-32 36-11Z"/><circle cy="-19" r="4.5" fill="{{amber}}"/>
+</g>

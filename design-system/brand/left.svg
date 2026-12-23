@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 370">
+<title>金融街</title><desc>古典银行立面、城市轮廓和金币</desc>
+<defs>
+ <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M-1 1 1-1M0 5 5 0M4 6 6 4" stroke="{{blue}}" stroke-width=".65"/></pattern>
+ <pattern id="glass" width="10" height="14" patternUnits="userSpaceOnUse"><path d="M1 1h8v12H1Z" fill="{{edge}}"/><path d="M1 1v12" stroke="{{line}}"/></pattern>
+ <pattern id="engrave" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M1 0v4" stroke="{{blue}}" stroke-width="1.5"/></pattern>
+ <g id="disc" stroke="{{ochre}}" stroke-width="1.5"><path d="M-47 0v9a47 13 0 0 0 94 0V0" fill="{{amber}}"/><ellipse rx="47" ry="13" fill="{{honey}}"/><ellipse rx="37" ry="9" fill="{{sand}}"/><path d="M-40 7v8 M-36 8v8 M-32 10v8 M-28 10v8 M-24 11v8 M-20 12v8 M-16 12v8 M-12 13v8 M-8 13v8 M-4 13v8 M0 13v8 M4 13v8 M8 13v8 M12 13v8 M16 12v8 M20 12v8 M24 11v8 M28 10v8 M32 10v8 M36 8v8 M40 7v8" stroke-width="1"/></g>
+ <g id="cross" stroke="{{blue}}" fill="none" stroke-width="1.4"><path d="M-5 0H5M0-5V5"/></g>
+</defs>
+<circle cx="141" cy="214" r="153" fill="{{ice}}"/>
+<g fill="none" stroke="{{line}}" stroke-dasharray="4 6"><circle cx="141" cy="214" r="169"/><path d="M16 79H334M214 22V352M57 25v296M16 288H420"/></g>
+<g fill="{{mist}}" stroke="{{line}}" stroke-width="1.2">
+ <path d="M-5 310V97h37v28h10V68h6V50h30v18h6v128h96v-88h39v35h23V95h35v80h9v-38h24v66h27v116Z"/>
+ <path d="M0 310V107h31v45h15V72h34v208h149V154h18v-49h26v86h17v-46h15v62h25v104Z" fill="url(#glass)" stroke="none"/>
+ <path d="M57 50V33m9 17V18m194 77V66m43 71v-16"/>
+</g>
+<g transform="matrix(1 -.085 0 1 14 55)" stroke="{{primary}}" stroke-width="1.8" stroke-linejoin="round" fill="{{white}}">
+ <path d="M231 255V94L121 22l43 5 112 73v165Z" fill="{{edge}}"/>
+ <path d="M231 255V94l45 6v165Z" fill="url(#hatch)"/>
+ <path d="M25 100h200v144H25Z" fill="{{edge}}"/><path d="M25 100h200v144H25Z" fill="url(#engrave)"/>
+ <path d="M96 244v-68a26 26 0 0 1 52 0v68" fill="{{deep}}"/>
+ <path d="M104 244v-64a18 18 0 0 1 36 0v64" fill="{{primary}}" stroke="{{line}}"/>
+ <path d="M6 95 121 22l118 73v9H6ZM27 88l94-55 96 55Z" fill="{{ice}}"/>
+ <path d="M38 85l83-46 79 46Z" fill="url(#hatch)"/>
+ <path d="M1 90 121 14l124 76v6h-6L121 23 4 98Z" fill="{{white}}"/>
+ <path d="M244 90l41 11-1 8-45-13M121 14l47 8 117 79-41-11Z" fill="{{selection}}"/>
+ <path d="M14 104h218v17H14Z"/><path d="M232 104l47 9v16l-47-8Z" fill="{{line}}"/>
+ <path d="M24 111h195" stroke-width="4" stroke-dasharray="3 5"/>
+ <g transform="translate(122 68) scale(.31)"><g stroke="{{ochre}}" stroke-width="1.8">
+ <circle r="53" cx="-5" fill="{{amber}}"/><circle r="53" fill="{{honey}}"/><circle r="46" fill="{{sand}}"/><circle r="41" stroke-dasharray="2 3" fill="{{honey}}"/>
+ <path stroke-width="5.5" stroke-linecap="round" d="m-18-20 18 19 18-19M0-1v26M-17 0h34M-17 11h34" fill="none"/></g></g>
+ <g transform="translate(31 120)"><path d="M-9 6H9l2 103h-22Z"/><path d="M3 6h6l2 103H3Z" fill="{{edge}}"/><path d="M-5 12v90M0 12v90M5 12v90" stroke-width="1"/><path d="M-14 1h28v6H10v4H-10V7h-4ZM-13 106h26v7h-26Z" fill="{{ice}}"/></g> <g transform="translate(67 120)"><path d="M-9 6H9l2 103h-22Z"/><path d="M3 6h6l2 103H3Z" fill="{{edge}}"/><path d="M-5 12v90M0 12v90M5 12v90" stroke-width="1"/><path d="M-14 1h28v6H10v4H-10V7h-4ZM-13 106h26v7h-26Z" fill="{{ice}}"/></g> <g transform="translate(103 120)"><path d="M-9 6H9l2 103h-22Z"/><path d="M3 6h6l2 103H3Z" fill="{{edge}}"/><path d="M-5 12v90M0 12v90M5 12v90" stroke-width="1"/><path d="M-14 1h28v6H10v4H-10V7h-4ZM-13 106h26v7h-26Z" fill="{{ice}}"/></g> <g transform="translate(139 120)"><path d="M-9 6H9l2 103h-22Z"/><path d="M3 6h6l2 103H3Z" fill="{{edge}}"/><path d="M-5 12v90M0 12v90M5 12v90" stroke-width="1"/><path d="M-14 1h28v6H10v4H-10V7h-4ZM-13 106h26v7h-26Z" fill="{{ice}}"/></g> <g transform="translate(175 120)"><path d="M-9 6H9l2 103h-22Z"/><path d="M3 6h6l2 103H3Z" fill="{{edge}}"/><path d="M-5 12v90M0 12v90M5 12v90" stroke-width="1"/><path d="M-14 1h28v6H10v4H-10V7h-4ZM-13 106h26v7h-26Z" fill="{{ice}}"/></g> <g transform="translate(211 120)"><path d="M-9 6H9l2 103h-22Z"/><path d="M3 6h6l2 103H3Z" fill="{{edge}}"/><path d="M-5 12v90M0 12v90M5 12v90" stroke-width="1"/><path d="M-14 1h28v6H10v4H-10V7h-4ZM-13 106h26v7h-26Z" fill="{{ice}}"/></g>
+ <path d="M10 233h224v8H10Z" fill="{{white}}"/> <path d="M4 241h236v8H4Z" fill="{{ice}}"/> <path d="M-2 249h248v8H-2Z" fill="{{white}}"/> <path d="M-8 257h260v8H-8Z" fill="{{ice}}"/>
+</g>
+<g stroke="{{line}}" fill="none" opacity=".55" stroke-width=".8"><path d="M-20 324Q110 278 250 337T490 337"/> <path d="M-20 327Q110 284 250 340T490 338.4"/> <path d="M-20 330Q110 290 250 343T490 339.8"/> <path d="M-20 333Q110 296 250 346T490 341.2"/> <path d="M-20 336Q110 302 250 349T490 342.6"/> <path d="M-20 339Q110 308 250 352T490 344"/> <path d="M-20 342Q110 314 250 355T490 345.4"/> <path d="M-20 345Q110 320 250 358T490 346.8"/> <path d="M-20 348Q110 326 250 361T490 348.2"/> <path d="M-20 351Q110 332 250 364T490 349.6"/> <path d="M-20 354Q110 338 250 367T490 351"/> <path d="M-20 357Q110 344 250 370T490 352.4"/> <path d="M-20 360Q110 350 250 373T490 353.8"/> <path d="M-20 363Q110 356 250 376T490 355.2"/></g>
+<g transform="translate(282 312) scale(0.94)"><use href="#disc" y="0"/> <use href="#disc" y="-10"/> <use href="#disc" y="-20"/> <use href="#disc" y="-30"/></g><g transform="translate(357 331) scale(0.72)"><use href="#disc" y="0"/> <use href="#disc" y="-10"/></g>
+<g transform="translate(222 294) rotate(-16) scale(.9)"><g stroke="{{ochre}}" stroke-width="1.8">
+ <circle r="53" cx="-5" fill="{{amber}}"/><circle r="53" fill="{{honey}}"/><circle r="46" fill="{{sand}}"/><circle r="41" stroke-dasharray="2 3" fill="{{honey}}"/>
+ <path stroke-width="5.5" stroke-linecap="round" d="m-18-20 18 19 18-19M0-1v26M-17 0h34M-17 11h34" fill="none"/></g></g>
+<use href="#cross" x="299" y="84"/><use href="#cross" x="389" y="273"/>
+<g stroke="{{primary}}" stroke-width="1.5" fill="{{amber}}"><circle cx="215" cy="79" r="4"/><circle cx="337" cy="212" r="3"/></g>
+</svg>
