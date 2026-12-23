@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "@fontsource/noto-serif-sc/chinese-simplified-700.css";
 import { getLibrary } from "../library";
+import BackToTop from "./back-to-top";
 import Header from "./header";
 import "./globals.css";
+import "./reading-controls.css";
 
 export const metadata: Metadata = {
   title: { default: "图解金融 · 用图解，读懂金融", template: "%s · 图解金融" },
@@ -30,7 +32,11 @@ export default function Layout({ children }: { children: ReactNode }) {
       .toLowerCase(),
   }));
   return (
-    <html lang="zh-CN">
+    <html lang="zh-CN" suppressHydrationWarning>
+      <head>
+        {/* 在首次绘制前恢复主题，避免深色阅读时刷新闪白。 */}
+        <script>{`try{if(localStorage.getItem("finance-mode")==="dark")document.documentElement.dataset.theme="dark"}catch{}`}</script>
+      </head>
       <body>
         <a className="skip" href="#main">
           跳到正文
@@ -49,6 +55,7 @@ export default function Layout({ children }: { children: ReactNode }) {
             </a>
           </div>
         </div>
+        <BackToTop />
       </body>
     </html>
   );

@@ -174,14 +174,10 @@ footer,
   border-radius: 4px;
   background: var(--white);
 }
-.theme,
 .menu {
-  display: grid;
   place-items: center;
   color: var(--ink);
   padding: 8px;
-}
-.menu {
   display: none;
 }
 .begin {

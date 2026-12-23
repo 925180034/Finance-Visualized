@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
+import ThemeSwitch from "./theme-switch";
 
 type Entry = { id: string; title: string; titleEn?: string; terms: string[]; keywords: string };
 
@@ -12,20 +13,7 @@ export default function Header({ index }: { index: Entry[] }) {
   const modal = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
-  const [dark, setDark] = useState(false);
   const [menu, setMenu] = useState(false);
-  const switchMode = useCallback((value: boolean) => {
-    document.documentElement.dataset.theme = value ? "dark" : "light";
-    setDark(value);
-    try {
-      localStorage.setItem("finance-mode", value ? "dark" : "light");
-    } catch {}
-  }, []);
-  useEffect(() => {
-    try {
-      if (localStorage.getItem("finance-mode") === "dark") switchMode(true);
-    } catch {}
-  }, [switchMode]);
   const inputText = query.trim().toLowerCase();
   function rank(item: Entry) {
     if (!inputText) return 0;
@@ -100,24 +88,7 @@ export default function Header({ index }: { index: Entry[] }) {
             <span>搜索知识点</span>
             <kbd>Ctrl K</kbd>
           </button>
-          <button
-            className="theme"
-            type="button"
-            aria-pressed={dark}
-            aria-label="深色模式"
-            onClick={() => switchMode(!dark)}
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              {dark ? (
-                <>
-                  <circle cx="12" cy="12" r="4" />
-                  <path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2" />
-                </>
-              ) : (
-                <path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z" />
-              )}
-            </svg>
-          </button>
+          <ThemeSwitch />
           <button
             type="button"
             className="menu"

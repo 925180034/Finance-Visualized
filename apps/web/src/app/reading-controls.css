@@ -1,0 +1,189 @@
+.theme {
+  display: grid;
+  place-items: center;
+  flex: none;
+  min-height: 44px;
+  border-radius: 12px;
+}
+.theme svg {
+  width: 60px;
+  height: 30px;
+  stroke: none;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--edge);
+  box-shadow: inset 0 1px 3px #10295436;
+}
+.theme .disc {
+  fill: var(--amber);
+  stroke: var(--cream);
+  stroke-width: 1.5;
+}
+.theme .stars {
+  opacity: 0;
+  transform: translateY(9px);
+}
+.theme .shadow-disc {
+  transform: translate(20px, -12px);
+}
+:where([data-theme="dark"]) .theme svg {
+  background: var(--ice);
+  box-shadow: inset 0 0 0 1px var(--edge);
+}
+[data-theme="dark"] .luminary {
+  transform: translateX(32px);
+}
+[data-theme="dark"] .disc {
+  fill: var(--honey);
+  stroke: var(--honey);
+}
+[data-theme="dark"] .shadow-disc {
+  transform: translate(5px, -4px);
+}
+[data-theme="dark"] .stars {
+  opacity: 1;
+  transform: none;
+}
+[data-theme="dark"] .clouds {
+  opacity: 0;
+  transform: translateX(24px);
+}
+.theme:where(:hover) svg {
+  outline: 1px solid var(--blue);
+  outline-offset: 2px;
+}
+
+/* 只在手动切换时从开关向最远的屏幕角展开，页面位置保持不变。 */
+:root[data-switching]::view-transition {
+  pointer-events: none;
+}
+:root[data-switching]::view-transition-old(root),
+:root[data-switching]::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: none;
+}
+:root[data-switching]::view-transition-new(root) {
+  animation: sky-reveal 560ms cubic-bezier(0.22, 0.55, 0.25, 1) both;
+}
+@keyframes sky-reveal {
+  from {
+    clip-path: circle(34px at var(--sky-origin));
+  }
+  to {
+    clip-path: circle(var(--sky-radius) at var(--sky-origin));
+  }
+}
+
+.back-top {
+  position: fixed;
+  z-index: 3;
+  bottom: calc(28px + env(safe-area-inset-bottom));
+  right: calc(28px + env(safe-area-inset-right));
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--white);
+  box-shadow: 0 4px 16px #10295429;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+.back-top svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.back-top[data-visible] {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+}
+body:has(dialog[open]) .back-top {
+  display: none;
+}
+@media (hover: hover) {
+  .back-top::before {
+    content: attr(aria-label);
+    position: absolute;
+    right: calc(100% + 10px);
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--ink);
+    color: var(--white);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+  }
+  .back-top:is(:hover, :focus-visible)::before {
+    opacity: 1;
+  }
+  .back-top:hover path {
+    transform: translateY(-2px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .theme svg,
+  .theme .disc {
+    transition:
+      background-color 360ms,
+      fill 360ms,
+      stroke 360ms;
+  }
+  .theme .luminary,
+  .theme .shadow-disc,
+  .theme .stars,
+  .theme .clouds {
+    transition:
+      transform 420ms cubic-bezier(0.2, 0.65, 0.25, 1),
+      opacity 240ms;
+  }
+  .back-top {
+    transform: translateY(8px);
+    transition:
+      opacity 160ms,
+      transform 200ms,
+      visibility 0s 200ms;
+  }
+  .back-top[data-visible] {
+    transform: none;
+    transition-delay: 0s;
+  }
+  .back-top::before,
+  .back-top path {
+    transition:
+      opacity 150ms,
+      transform 180ms;
+  }
+  .back-top:active path {
+    transform: translateY(-4px);
+  }
+}
+@media (max-width: 1320px) {
+  :root {
+    scroll-padding-bottom: calc(72px + env(safe-area-inset-bottom));
+  }
+  .back-top {
+    width: 46px;
+    height: 46px;
+    right: calc(14px + env(safe-area-inset-right));
+    bottom: calc(18px + env(safe-area-inset-bottom));
+  }
+  .site-end > div {
+    padding-right: 56px;
+  }
+}
+@media (max-width: 780px) {
+  .theme svg {
+    width: 52px;
+    height: 26px;
+  }
+}
+@media print {
+  .back-top,
+  .theme {
+    display: none;
+  }
+}
